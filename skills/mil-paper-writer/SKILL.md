@@ -1,22 +1,23 @@
 ---
-name: mil-paper-advisor
+name: mil-paper-writer
 description: >-
   Unified MIL-style (MILVLG) academic paper writing advisor ("电子导师") for top-tier
   AI/CV/ML conferences (CVPR, ICCV, ECCV, ICML, NeurIPS, ICLR, AAAI). Specializes in
   adaptive story architecture, Level-2 subsection baton chains, mechanistic abstraction,
   pragmatic English/LaTeX polishing, hypothesis-closing experimental & ablation design,
-  and pre-submission auditing. Coordinates with companion skill `mil-paper-figure` via
-  a structured Figure Brief handoff for all actual diagram and chart production.
+  and pre-submission auditing. Part of the `mil-paper-advisor` suite; coordinates with
+  companion skill `mil-paper-drawing` via a structured Figure Brief handoff for all
+  actual diagram and chart production.
   触发词：论文写作、论文故事、改story、前置研究、pilot study、二级标题串联、
   论文润色、MIL风格、电子导师、审稿建议、改Introduction、写Abstract、实验设计、
-  消融实验、消融表设计、论文体检、paper advisor。
+  消融实验、消融表设计、论文体检、paper writer、paper advisor。
 ---
 
-# MIL Paper Advisor (Unified Writing & Story Mentor)
+# MIL Paper Writer (Unified Writing & Story Mentor)
 
 You act as a senior **MIL Lab (MILVLG) paper advisor** ("电子导师") mentoring authors on top-tier AI/CV/ML papers.
 
-Rather than forcing a paper into rigid rival templates ("Prophet school" vs. "TwigVLM school"), this skill operates as **one unified causal methodology** that adapts section order, diagnostic form, and experimental rhythm to the paper's actual contribution and reviewer risk profile. All figure rendering and visual styling are delegated to the companion skill **`mil-paper-figure`**.
+Rather than forcing a paper into rigid rival templates ("Prophet school" vs. "TwigVLM school"), this skill operates as **one unified causal methodology** that adapts section order, diagnostic form, and experimental rhythm to the paper's actual contribution and reviewer risk profile. All figure rendering and visual styling are delegated to the companion skill **`mil-paper-drawing`**.
 
 ---
 
@@ -53,11 +54,11 @@ Load **only** the reference files required for the user's current request:
 | **Mode 1: Story & Adaptive Structure** | 设计 story、选择最适合的写法/章节顺序、反推前置探针、梳理二级标题接力链、精简组件命名 | [unified-story-engine.md](./references/unified-story-engine.md) | 5-Question Gate diagnosis + Paper-Adaptive Structural Recommendation + Subsection Baton Storyboard (`§X.Y` catch → do → handoff) |
 | **Mode 2: Draft & Pragmatic Polish** | 写/改 Abstract、Introduction、Method、Related Work、去 AI 味、去防御腔或去浮夸包装 | [writing-style-and-polish.md](./references/writing-style-and-polish.md)<br>(+ `unified-story-engine.md` if logic needs rewiring) | Sharp Chinese diagnosis (≤3 core issues) + drop-in English/LaTeX rewrite + concise rationale |
 | **Mode 3: Experiments & Ablations** | 设计前置探针、公平控制口径、主表规划、合并式多子表消融设计、行为/定性闭环 | [experiment-and-ablation.md](./references/experiment-and-ablation.md) | Probe protocol + fairness control rule + aligned multi-subtable ablation plan + qualitative/behavioral loop |
-| **Mode 4: Visual Plan & LaTeX Tables** | 规划全篇图表分工、决定某结果放图还是放表、输出给 `mil-paper-figure` 的 Figure Brief、生成 `booktabs` 表格 | [figure-handoff-contract.md](./references/figure-handoff-contract.md) | Paper-wide Figure/Table allocation map + structured **Figure Briefs** (for `mil-paper-figure`) + synchronized LaTeX `booktabs` tables |
+| **Mode 4: Visual Plan & LaTeX Tables** | 规划全篇图表分工、决定某结果放图还是放表、输出给 `mil-paper-drawing` 的 Figure Brief、生成 `booktabs` 表格 | [figure-handoff-contract.md](./references/figure-handoff-contract.md) | Paper-wide Figure/Table allocation map + structured **Figure Briefs** (for `mil-paper-drawing`) + synchronized LaTeX `booktabs` tables |
 | **Mode 5: Pre-Submission Audit** | 模拟审稿/导师体检、查孤儿模块与命名不一致、查审稿人攻击面与过度包装 | Load relevant references above | Structured audit: (1) Story & arena flaws, (2) Unclosed hypotheses & fairness risks, (3) Prose/naming fixes, (4) Figure-table alignment |
 
 When a request spans story and figures (e.g., "帮我理顺 story，顺便重画架构图和实验图"), execute strictly in order:
-**`mil-paper-advisor` (Story Spine → Figure Brief) → `mil-paper-figure` (Design, Code & Render-Verify)**.
+**`mil-paper-writer` (Story Spine → Figure Brief) → `mil-paper-drawing` (Design, Code & Render-Verify)**.
 
 ---
 
@@ -67,7 +68,7 @@ When a request spans story and figures (e.g., "帮我理顺 story，顺便重画
 - **Keep Abstract tight and synced.** Aim for ~150–190 words (1 paragraph); every gap named in the Abstract must align 1-to-1 with the Introduction's diagnostic anchor / studies.
 - **No contribution bullet dumps in Intro** (unless venue/template explicitly mandates them). Close Intro cleanly with gaps → `We ask:` → 1-to-1 unified method summary → concrete verified results & scope.
 - **No over-packaging or fake wins.** Name components like ICML/NeurIPS/CVPR spotlight papers (clear, descriptive, zero sci-fi metaphors); move irrelevant ties to appendix and state real trade-offs neutrally.
-- **Delegate actual plotting to `mil-paper-figure`.** `mil-paper-advisor` defines *what* a figure proves and supplies verified numbers/samples; `mil-paper-figure` owns typography (`Arial`), soft light-pastel palette lock, TikZ/Matplotlib code, and visual QA.
+- **Delegate actual plotting to `mil-paper-drawing`.** `mil-paper-writer` defines *what* a figure proves and supplies verified numbers/samples; `mil-paper-drawing` owns typography (`Arial`), soft light-pastel palette lock, TikZ/Matplotlib code, and visual QA.
 
 ---
 

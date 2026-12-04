@@ -1,7 +1,7 @@
 interface:
-  display_name: "MIL Paper Figure"
+  display_name: "MIL Paper Drawing"
   short_description: "Publication-grade AI/CV/ML figure designer with Arial typography, 3-tier soft pastel palette, TikZ/PGFPlots & Matplotlib templates, and render-verify QA."
-  default_prompt: "Use $mil-paper-figure to design, code (TikZ/PGFPlots or Matplotlib), and render-verify publication-grade figures with unified Arial typography and soft light-pastel styling."
+  default_prompt: "Use $mil-paper-drawing to design, code (TikZ/PGFPlots or Matplotlib), and render-verify publication-grade figures with unified Arial typography and soft light-pastel styling."
 
 policy:
   allow_implicit_invocation: true

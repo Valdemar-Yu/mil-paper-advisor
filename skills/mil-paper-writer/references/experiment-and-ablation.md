@@ -61,7 +61,7 @@ Neutralize the top 5 reviewer objections before they can be written:
 3. **Consistent Logical Row Ordering**:
    - *Subtractive / Replacement subtables*: Place our **default full method on Row 1** (or consistently on the bottom highlighted row across ALL subtables), descending systematically as one mechanism is removed or replaced — never scramble order arbitrarily.
    - *Additive build-up subtables*: Start from the base/window baseline (`SWA` / `Base`) and stack `+ Component 1 → + Component 2 → + Component 3 (Full)`.
-   - Lock the **same default highlight row** (`\rowcolor{mildefault}`, synced to `mil-paper-figure`'s signature pastel tint!) across EVERY subtable.
+   - Lock the **same default highlight row** (`\rowcolor{mildefault}`, synced to `mil-paper-drawing`'s signature pastel tint!) across EVERY subtable.
 4. **Do NOT Waste Ablation Slots on Pure Engineering Helpers**: Engineering optimizations like async CUDA stream overlap belong in `§3` Implementation Details / runtime breakdown, not as a standalone ablation subtable (unless a reviewer explicitly questions them in rebuttal).
 5. **Include Intermediate Diagnostic Metrics When Possible**: Pairing a diagnostic column (`hit rate`, `Stage-1 acc`, `ms/video-s`, `RelSpd`) alongside final accuracy makes causal attribution airtight.
 6. **3-Step Prose Discussion per Subtable** (1 compact `\paragraph{Title.}` per subtable):
@@ -73,7 +73,7 @@ Neutralize the top 5 reviewer objections before they can be written:
 
 ## 5. Deep Behavioral & Qualitative Closure
 
-Pair aggregate tables with **one** high-leverage visual/behavioral proof (handed to `mil-paper-figure` for rendering):
+Pair aggregate tables with **one** high-leverage visual/behavioral proof (handed to `mil-paper-drawing` for rendering):
 - **Controlled Stress / Scaling Visual**: Delay-forgetting curve (`0–256s`), memory scaling (`2K–8K` showing `2K ours > 8K baseline`), or speed–accuracy Pareto frontier.
 - **Behavioral Partition Pair**: Split test cases by base-model outcome (`keep top-1` / `top 2–K` / `beyond top-K`) to prove gains concentrate on genuinely hard rescues rather than luck.
 - **Contrastive Failure-Case Visual Grid**: 2 clean cases (`Image + Prompt | Rival 1 | Rival 2 | Ours`) overlaying attention/kept tokens with explicit predicted answer + `✗`/`✓`.

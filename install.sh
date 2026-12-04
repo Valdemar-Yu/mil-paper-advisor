@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# install.sh — Install `mil-paper-advisor` + `mil-paper-figure` companion skills
-# via safe idempotent symlinks for Antigravity, Claude Code, and Codex.
+# install.sh — Install `mil-paper-writer` + `mil-paper-drawing` companion skills
+# (from the `mil-paper-advisor` suite) via safe idempotent symlinks for
+# Antigravity, Claude Code, and Codex.
 #
 # Usage:
 #   ./install.sh             Install both skills to Antigravity, Claude Code, and Codex (default)
@@ -12,7 +13,8 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILLS=(mil-paper-advisor mil-paper-figure)
+SKILLS=(mil-paper-writer mil-paper-drawing)
+LEGACY_SKILLS=(mil-paper-advisor mil-paper-figure)
 
 AGY_DIR="${AGY_SKILLS_DIR:-${HOME}/.gemini/config/skills}"
 CLAUDE_DIR="${CLAUDE_SKILLS_DIR:-${HOME}/.claude/skills}"
@@ -100,7 +102,26 @@ unlink_one() {
   fi
 }
 
-chmod +x "${REPO}/skills/mil-paper-figure/scripts/render_and_check.sh" 2>/dev/null || true
+cleanup_legacy_one() {
+  local label="$1" target_dir="$2" old_skill="$3"
+  local dst="${target_dir}/${old_skill}"
+  if [[ -L "${dst}" ]]; then
+    local cur
+    cur="$(readlink "${dst}" 2>/dev/null || true)"
+    if [[ "${cur}" == "${REPO}/skills/${old_skill}" ]]; then
+      rm -f "${dst}"
+      echo "CLEAN[${label}]: removed legacy symlink ${dst}"
+    fi
+  fi
+}
+
+chmod +x "${REPO}/skills/mil-paper-drawing/scripts/render_and_check.sh" 2>/dev/null || true
+
+for old_skill in "${LEGACY_SKILLS[@]}"; do
+  [[ ${DO_AGY} -eq 1 ]]    && cleanup_legacy_one "Antigravity" "${AGY_DIR}" "${old_skill}"
+  [[ ${DO_CLAUDE} -eq 1 ]] && cleanup_legacy_one "Claude Code" "${CLAUDE_DIR}" "${old_skill}"
+  [[ ${DO_CODEX} -eq 1 ]]  && cleanup_legacy_one "Codex"       "${CODEX_DIR}" "${old_skill}"
+done
 
 for skill in "${SKILLS[@]}"; do
   if [[ ${UNINSTALL} -eq 1 ]]; then
@@ -116,7 +137,7 @@ done
 
 if [[ ${UNINSTALL} -eq 0 ]]; then
   echo ""
-  echo "Environment check (for mil-paper-figure):"
+  echo "Environment check (for mil-paper-drawing):"
   if command -v xelatex >/dev/null 2>&1 || [[ -x /Library/TeX/texbin/xelatex ]]; then
     echo "  xelatex    : found"
   else

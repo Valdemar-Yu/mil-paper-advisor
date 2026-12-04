@@ -1,6 +1,6 @@
-# Figure Handoff Contract (`mil-paper-advisor` → `mil-paper-figure`) & LaTeX Table Blueprints
+# Figure Handoff Contract (`mil-paper-writer` → `mil-paper-drawing`) & LaTeX Table Blueprints
 
-`mil-paper-advisor` owns the **narrative role, claim verification, and table structure**. Once the story spine and data are locked, hand off every visual figure to the companion skill **`mil-paper-figure`** using the contract below.
+`mil-paper-writer` owns the **narrative role, claim verification, and table structure**. Once the story spine and data are locked, hand off every visual figure to the companion skill **`mil-paper-drawing`** using the contract below.
 
 ---
 
@@ -20,9 +20,9 @@ Before commissioning figures, decide whether each piece of evidence belongs in a
 
 ---
 
-## 2. The Structured Figure Brief (Handoff Payload to `mil-paper-figure`)
+## 2. The Structured Figure Brief (Handoff Payload to `mil-paper-drawing`)
 
-Whenever `mil-paper-advisor` finishes planning or revising a paper's figures, output one concise **Figure Brief** per figure for `mil-paper-figure` to execute:
+Whenever `mil-paper-writer` finishes planning or revising a paper's figures, output one concise **Figure Brief** per figure for `mil-paper-drawing` to execute:
 
 ```markdown
 ### Figure Brief — Fig. X: [Short Descriptive Title]
@@ -44,14 +44,14 @@ Whenever `mil-paper-advisor` finishes planning or revising a paper's figures, ou
 
 ## 3. Synchronized LaTeX `booktabs` Table Blueprints
 
-Keep table highlight colors **100% locked** to `mil-paper-figure`'s chosen paper accent (default: Botanical Sage `#E1F0EA`, matching `s1Header` in `common_preamble.tex`).
+Keep table highlight colors **100% locked** to `mil-paper-drawing`'s chosen paper accent (default: Botanical Sage `#E1F0EA`, matching `s1Header` in `common_preamble.tex`).
 
 ### Blueprint A: Consolidated 2×3 Aligned Ablation Grid (`booktabs` + `subcaption` + `colortbl`)
 
 Rules: **ZERO vertical lines (`|`)**, identical font size across all subtables, matched row counts per row, canonical §3 component names, default row highlighted identically in every subtable.
 
 ```latex
-\definecolor{mildefault}{HTML}{E1F0EA} % Locked to mil-paper-figure s1Header (Botanical Sage)
+\definecolor{mildefault}{HTML}{E1F0EA} % Locked to mil-paper-drawing s1Header (Botanical Sage)
 \newcommand{\defaultrow}{\rowcolor{mildefault}}
 
 \begin{table*}[t]

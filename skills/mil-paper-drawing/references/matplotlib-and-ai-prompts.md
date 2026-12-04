@@ -13,7 +13,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 
-# === MIL Paper Figure: Arial + 3-Tier Soft Light-Pastel Style ===
+# === MIL Paper Drawing: Arial + 3-Tier Soft Light-Pastel Style ===
 mpl.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "Nimbus Sans", "DejaVu Sans"],
