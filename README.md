@@ -1,39 +1,28 @@
-# MIL Paper Advisor (`mil-paper-advisor`)
+# MIL Paper Suite (`mil-paper-advisor` + `mil-paper-figure`)
 
-An Agent Skill ("电子导师") for **MIL-style** (MILVLG, Hangzhou Dianzi University) top-tier AI/CV academic paper storytelling, LaTeX polishing, hypothesis-closing experimental design, and figure/table prompt engineering — compatible with **Antigravity**, **Claude Code**, and **Codex**.
+A paired two-skill Agent Suite for top-tier AI/CV/ML papers (CVPR, ICCV, ECCV, ICML, NeurIPS, ICLR, AAAI) — compatible with **Antigravity**, **Claude Code**, and **Codex**:
 
-Distilled from flagship MILVLG publications — **Prophet (CVPR 2023)** and **TwigVLM (ICCV 2025)** — this skill goes far beyond generic Level-1 boilerplate (`Intro / Related / Method / Exp`). Its core focus is the **MIL Story Engine**: threading Level-2 subsections into a tight causal detective chain so the proposed method feels *inevitable*.
-
-```text
-[Symptom / 2 Orthogonal Gaps (i), (ii)]
-                 │
-                 ▼
-[Controlled Pre-Study / Pipeline Anatomy]   ("We ask: ...?")
-                 │
-                 ▼
-[Mechanistic Abstraction Leap]              (e.g., "closer to prediction head",
-                 │                           "latent answer space")
-                 ▼
-[One Simple Carrier -> Dual Payoff]         (1 lightweight module / base model
-                 │                           solves (i) & (ii) 1-to-1)
-                 ▼
-[Closed-Loop Hypothesis Verification]       (2x3 Kaiming-style ablation grid +
-                                             single-accent visual lock)
-```
+1. **`mil-paper-advisor`** — Story architecture, Paper-Adaptive structural routing, Level-2 subsection baton chains, pragmatic English/LaTeX polishing (neither defensive nor over-packaged), fairness-hardened experimental & consolidated ablation design, and pre-submission audits.
+2. **`mil-paper-figure`** — Scientific paper figure studio with locked **`Arial`** typography (verified against TwigVLM/TwigVLM++), a paper-wide **3-tier soft light-pastel palette**, macro-to-micro zoom-cone architecture layouts, decluttered pastel data charts with curved callouts, reproducible **XeLaTeX TikZ/PGFPlots** & **Matplotlib** vector PDF templates, structured AI visual-asset prompts, and a mandatory **render-then-verify** visual QA loop.
 
 ---
 
-## What It Does (5 Advisor Modes)
+## How the Two Skills Work Together
 
-The skill uses **progressive disclosure** (`SKILL.md` loads only the needed files under `references/` on demand):
+```text
+  [mil-paper-advisor]                                   [mil-paper-figure]
+  ───────────────────                                   ──────────────────
+  1. Unified 5-Question Story Gate                      1. Lock Arial font + 3-tier soft pastel palette
+  2. Paper-Adaptive Structural Router                      (synced with advisor's LaTeX table highlight)
+     (Pre-Study vs. Anatomy vs. Hybrid;                 2. Pick best backend per figure:
+      Main->Ablation vs. Ablation->Main)                   • XeLaTeX TikZ/PGFPlots (primary vector PDF)
+  3. Pragmatic Prose & Aligned Ablations                   • Matplotlib Vector PDF (CSV/JSON/heatmaps)
+  4. Output Structured Figure Briefs ──── handoff ────►    • Editable SVG / AI visual-asset strips
+                                                        3. Compile -> Rasterize PNG -> 10-Point Visual QA
+```
 
-| Mode | Trigger Examples | What You Get |
-| :--- | :--- | :--- |
-| **1. Story & Subsection Spine** | 设计 story、反推前置 Pilot Study、梳理二级标题因果链 | 5-Question Story Gate diagnosis + 4 reusable Pre-Study probe archetypes + **Subsection-by-Subsection Baton Storyboard** (`Catch -> Do -> Pass`) |
-| **2. Draft & MIL Polish** | 润色英文/LaTeX、去 AI 味、反防御性改写 | Sharp Chinese mentor critique + drop-in academic English/LaTeX rewrite using MIL restraint (`conceptually simple`, `We ask:`, `Without bells and whistles`) |
-| **3. Experiments & Ablations** | 设计前置探针、公平控制公式、2x3 消融矩阵 | Decoupled probe protocol + fairness control equation + **2x3 six-subtable ablation blueprint** separating hypothesis-closure slots from hyperparameter sweeps |
-| **4. Figures, Tables & Prompts** | 设计 Fig. 1 Teaser / 架构图 / 画图 prompt / Matplotlib | Paper-wide **Single-Accent Color Lock** (HEX palettes) + anti-AI-slop diagram prompts + editable SVG specs + publication-grade Matplotlib & LaTeX `booktabs` templates |
-| **5. Pre-Submission Audit** | 模拟导师审稿、查孤儿模块、交稿体检 | Audit report flagging orphan subsections, unverified hypotheses, defensive leaks, and figure/table inconsistencies |
+### Why One Unified Writing School (Instead of Two Split Factions)
+Earlier versions split `mil-paper-advisor` into separate "Prophet" vs. "TwigVLM" templates. Now both are fused into **one unified causal methodology** (`Arena & Tension → Diagnostic Anchor → Mechanistic Abstraction → Minimal Unified Design → Hypothesis Closure`) with a **Paper-Adaptive Structural Router** that recommends the right section order, probe type, and experiment rhythm based on each paper's actual contribution and where reviewers will push back first.
 
 ---
 
@@ -41,80 +30,73 @@ The skill uses **progressive disclosure** (`SKILL.md` loads only the needed file
 
 ```text
 mil-paper-advisor/
-├── SKILL.md                                 # Entry point: advisor persona, 5-Question Gate, mode routing
-├── agents/
-│   └── openai.yaml                          # Codex UI & invocation metadata
-├── references/
-│   ├── argumentation-and-structure.md       # MIL Story Engine, Mechanistic Abstraction, Subsection Baton Chains
-│   ├── writing-style-and-polish.md          # Linguistic fingerprint, phrasebank, anti-defensive rules, LaTeX style
-│   ├── experiment-and-ablation.md           # Pilot probes, fairness controls, 2x3 hypothesis-closing ablation grid
-│   ├── figure-and-table-design.md           # Single-accent color lock, HEX palettes, figure archetypes, booktabs tables
-│   └── drawing-prompts.md                   # AI diagram prompts, editable SVG specs, Matplotlib publication boilerplate
+├── README.md
 ├── LICENSE
-└── README.md
+├── install.sh                                       # Safe idempotent symlink installer
+└── skills/
+    ├── mil-paper-advisor/                           # Skill 1: Story, Prose, Experiments & Tables
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   └── references/
+    │       ├── unified-story-engine.md              # Unified spine + Paper-Adaptive Router + probe archetypes
+    │       ├── writing-style-and-polish.md          # Pragmatic prose, anti-defensive + anti-overpackaging, LaTeX style
+    │       ├── experiment-and-ablation.md           # Fairness controls, aligned 2x2/2x3 ablation rules
+    │       └── figure-handoff-contract.md           # Figure Brief handoff + synchronized booktabs tables
+    └── mil-paper-figure/                            # Skill 2: Diagrams, Data Charts & Visual QA
+        ├── SKILL.md
+        ├── agents/openai.yaml
+        ├── references/
+        │   ├── visual-identity-and-typography.md    # Arial lock, 3-tier soft pastel palette, iconography
+        │   ├── framework-and-teaser-blueprints.md   # Macro-to-micro zoom-cone architecture & teaser lanes
+        │   ├── data-chart-and-pilot-craft.md        # Small pastel dots, curved callouts, decluttering, hybrid pilots
+        │   ├── tikz-pgfplots-templates.md           # Shared XeLaTeX Arial + pastel common_preamble.tex & build_all.sh
+        │   └── matplotlib-and-ai-prompts.md         # Vector PDF Matplotlib module, SVG spec, AI asset prompts
+        └── scripts/
+            └── render_and_check.sh                  # Compile .tex / rasterize .pdf -> .png for visual inspection
 ```
 
 ---
 
 ## Install
 
-Clone directly into the skills directory of your coding agent:
-
-### Antigravity (Workspace or Global)
+Clone the repository and run `./install.sh` to mount both skills cleanly via symlinks:
 
 ```bash
-# Workspace-level (recommended for sharing inside a paper repo)
-git clone https://github.com/Valdemar-Yu/mil-paper-advisor.git .agents/skills/mil-paper-advisor
-```
+git clone https://github.com/Valdemar-Yu/mil-paper-advisor.git ~/mil-paper-advisor
+cd ~/mil-paper-advisor
 
-### Claude Code
+# Install both skills to Antigravity, Claude Code, and Codex (default)
+./install.sh
 
-```bash
-git clone https://github.com/Valdemar-Yu/mil-paper-advisor.git ~/.claude/skills/mil-paper-advisor
-```
+# Or target a single tool
+./install.sh --agy      # ~/.gemini/config/skills/
+./install.sh --claude   # ~/.claude/skills/
+./install.sh --codex    # ~/.codex/skills/
 
-### Codex
-
-```bash
-git clone https://github.com/Valdemar-Yu/mil-paper-advisor.git ~/.codex/skills/mil-paper-advisor
-```
-
-To update an existing installation:
-
-```bash
-git -C <path-to-skill>/mil-paper-advisor pull
+# Cleanly remove symlinks managed by this repo
+./install.sh --uninstall
 ```
 
 ---
 
 ## Usage Examples
 
-- **Restructure a draft's story & subsections**
+- **Adaptive Story & Subsection Restructuring (`mil-paper-advisor`)**
   ```text
-  Use mil-paper-advisor (Mode 1) to diagnose this paper draft, design 1–2 pre-studies from our existing diagnostics, and build a Level-2 subsection baton storyboard.
+  用 mil-paper-advisor 诊断这篇论文的 story，根据论文类型推荐最合适的章节顺序和实验节奏，梳理二级标题因果链，并把组件收敛到 2–3 个清晰命名。
   ```
-- **Polish a section in MIL style**
+- **Pragmatic Polishing & Aligned Ablations (`mil-paper-advisor`)**
   ```text
-  用 mil-paper-advisor 润色这段 Introduction，去掉防御性表达和 Contribution 列表，补上 (i)/(ii) 短板和 We ask 设问。
+  用 mil-paper-advisor 精简润色 Abstract 和 Introduction（去防御腔也去过度包装），把零散消融整理成一张字体和行数对齐的 2×3 合并消融表，再输出各图的 Figure Brief。
   ```
-- **Plan a 2x3 ablation grid**
+- **Unified Pastel Vector Figures (`mil-paper-figure`)**
   ```text
-  用 mil-paper-advisor 帮我设计一个 2x3 六子表消融矩阵，确保前两格直接闭环我们在 Section 2 提出的机理假说。
+  用 mil-paper-figure 按 Figure Brief 生成统一 Arial 字体 + 浅色系三层配色的 TikZ/PGFPlots 源码（含共享 common_preamble.tex），编译并渲染 PNG 自查无遮挡后给我预览。
   ```
-- **Generate figure drawing prompts & Matplotlib plots**
+- **Polishing Existing Charts (`mil-paper-figure`)**
   ```text
-  用 mil-paper-advisor 给 Fig. 1 Teaser 和 Method 架构图生成 MIL 风格（鼠尾草绿主色）的绘图 Prompt，并给 Pilot Study 生成 300-DPI 矢量 PDF Matplotlib 代码。
+  用 mil-paper-figure 优化这组 Pareto 散点图和预算曲线：缩小数据点、用弯曲箭头清晰指向簇内各点、去掉冗余图例和重复涨跌幅标注，并把颜色统一到框架图的浅绿/浅紫/浅蓝色系。
   ```
-
----
-
-## Reference Corpus & Extensibility
-
-Initial methodology and visual design patterns are distilled from two open-access MILVLG papers:
-- **Prophet (CVPR 2023)** — Zhenwei Shao, Zhou Yu, Meng Wang, Jun Yu, *Prompting Large Language Models with Answer Heuristics for Knowledge-based Visual Question Answering* ([GitHub](https://github.com/MILVLG/prophet))
-- **TwigVLM (ICCV 2025)** — Zhenwei Shao, Mingyang Wang, Zhou Yu, et al., *Growing a Twig to Accelerate Large Vision-Language Models* ([GitHub](https://github.com/MILVLG/twigvlm))
-
-The skill includes a built-in **Style Corpus Extension Protocol** in `SKILL.md`: feed additional MIL or target-lab papers to extract only net-new storytelling patterns, probe archetypes, or visual layouts without bloating the entrypoint.
 
 ---
 
