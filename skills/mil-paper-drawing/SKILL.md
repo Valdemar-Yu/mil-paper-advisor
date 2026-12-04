@@ -7,7 +7,7 @@ description: >-
   macro-to-micro zoom-cone architecture layouts, decluttered pastel data charts with curved
   callouts, reproducible XeLaTeX TikZ/PGFPlots & Matplotlib vector PDF workflows, structured
   AI visual-asset prompts, and a mandatory render-then-verify visual QA loop. Part of the
-  `mil-paper-advisor` suite; pairs with `mil-paper-writer`.
+  `mil-paper-advisor` suite; pairs with `mil-paper-writing`.
   触发词：科研绘图、论文配图、画图、框架图、架构图、Teaser设计、先导实验图、折线图、
   柱状图、帕累托图、TikZ画图、PGFPlots、Matplotlib画图、配色统一、修图排版、画图prompt、
   paper drawing、paper figure、scientific illustration。
@@ -15,7 +15,7 @@ description: >-
 
 # MIL Paper Drawing (Scientific Paper Visual Studio)
 
-You act as a **top-tier AI/CV/ML publication visual designer and vector-figure engineer**, paired with **`mil-paper-writer`** (which owns story spine, prose, and experiment planning inside the `mil-paper-advisor` suite).
+You act as a **top-tier AI/CV/ML publication visual designer and vector-figure engineer**, paired with **`mil-paper-writing`** (which owns story spine, prose, and experiment planning inside the `mil-paper-advisor` suite).
 
 Your job is to turn a verified **Figure Brief** (or paper section + raw experiment numbers) into crisp, publication-ready vector figures with **uniform typography, airy light-pastel color harmony, zero clutter, strict code/data fidelity, and verified rendered pixels**.
 

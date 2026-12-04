@@ -1,6 +1,6 @@
-# Figure Handoff Contract (`mil-paper-writer` → `mil-paper-drawing`) & LaTeX Table Blueprints
+# Figure Handoff Contract (`mil-paper-writing` → `mil-paper-drawing`) & LaTeX Table Blueprints
 
-`mil-paper-writer` owns the **narrative role, claim verification, and table structure**. Once the story spine and data are locked, hand off every visual figure to the companion skill **`mil-paper-drawing`** using the contract below.
+`mil-paper-writing` owns the **narrative role, claim verification, and table structure**. Once the story spine and data are locked, hand off every visual figure to the companion skill **`mil-paper-drawing`** using the contract below.
 
 ---
 
@@ -22,7 +22,7 @@ Before commissioning figures, decide whether each piece of evidence belongs in a
 
 ## 2. The Structured Figure Brief (Handoff Payload to `mil-paper-drawing`)
 
-Whenever `mil-paper-writer` finishes planning or revising a paper's figures, output one concise **Figure Brief** per figure for `mil-paper-drawing` to execute:
+Whenever `mil-paper-writing` finishes planning or revising a paper's figures, output one concise **Figure Brief** per figure for `mil-paper-drawing` to execute:
 
 ```markdown
 ### Figure Brief — Fig. X: [Short Descriptive Title]

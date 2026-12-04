@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install.sh — Install `mil-paper-writer` + `mil-paper-drawing` companion skills
+# install.sh — Install `mil-paper-writing` + `mil-paper-drawing` companion skills
 # (from the `mil-paper-advisor` suite) via safe idempotent symlinks for
 # Antigravity, Claude Code, and Codex.
 #
@@ -13,8 +13,8 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILLS=(mil-paper-writer mil-paper-drawing)
-LEGACY_SKILLS=(mil-paper-advisor mil-paper-figure)
+SKILLS=(mil-paper-writing mil-paper-drawing)
+LEGACY_SKILLS=(mil-paper-advisor mil-paper-figure mil-paper-writer)
 
 AGY_DIR="${AGY_SKILLS_DIR:-${HOME}/.gemini/config/skills}"
 CLAUDE_DIR="${CLAUDE_SKILLS_DIR:-${HOME}/.claude/skills}"

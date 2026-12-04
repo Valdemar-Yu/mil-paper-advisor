@@ -1,8 +1,8 @@
-# MIL Paper Advisor (`mil-paper-writer` + `mil-paper-drawing`)
+# MIL Paper Advisor (`mil-paper-writing` + `mil-paper-drawing`)
 
 A paired two-skill Agent Suite for top-tier AI/CV/ML papers (CVPR, ICCV, ECCV, ICML, NeurIPS, ICLR, AAAI) — compatible with **Antigravity**, **Claude Code**, and **Codex**:
 
-1. **`mil-paper-writer`** — Story architecture, Paper-Adaptive structural routing, Level-2 subsection baton chains, pragmatic English/LaTeX polishing (neither defensive nor over-packaged), fairness-hardened experimental & consolidated ablation design, and pre-submission audits.
+1. **`mil-paper-writing`** — Story architecture, Paper-Adaptive structural routing, Level-2 subsection baton chains, pragmatic English/LaTeX polishing (neither defensive nor over-packaged), fairness-hardened experimental & consolidated ablation design, and pre-submission audits.
 2. **`mil-paper-drawing`** — Scientific paper figure studio with locked **`Arial`** typography (verified against TwigVLM/TwigVLM++), a paper-wide **3-tier soft light-pastel palette**, macro-to-micro zoom-cone architecture layouts, decluttered pastel data charts with curved callouts, reproducible **XeLaTeX TikZ/PGFPlots** & **Matplotlib** vector PDF templates, structured AI visual-asset prompts, and a mandatory **render-then-verify** visual QA loop.
 
 ---
@@ -10,10 +10,10 @@ A paired two-skill Agent Suite for top-tier AI/CV/ML papers (CVPR, ICCV, ECCV, I
 ## How the Two Skills Work Together
 
 ```text
-  [mil-paper-writer]                                    [mil-paper-drawing]
+  [mil-paper-writing]                                    [mil-paper-drawing]
   ──────────────────                                    ───────────────────
   1. Unified 5-Question Story Gate                      1. Lock Arial font + 3-tier soft pastel palette
-  2. Paper-Adaptive Structural Router                      (synced with writer's LaTeX table highlight)
+  2. Paper-Adaptive Structural Router                      (synced with writing's LaTeX table highlight)
      (Pre-Study vs. Anatomy vs. Hybrid;                 2. Pick best backend per figure:
       Main->Ablation vs. Ablation->Main)                   • XeLaTeX TikZ/PGFPlots (primary vector PDF)
   3. Pragmatic Prose & Aligned Ablations                   • Matplotlib Vector PDF (CSV/JSON/heatmaps)
@@ -22,7 +22,7 @@ A paired two-skill Agent Suite for top-tier AI/CV/ML papers (CVPR, ICCV, ECCV, I
 ```
 
 ### Why One Unified Writing School (Instead of Two Split Factions)
-Earlier versions of `mil-paper-advisor` split writing guidance into separate "Prophet" vs. "TwigVLM" templates. Now `mil-paper-writer` fuses both into **one unified causal methodology** (`Arena & Tension → Diagnostic Anchor → Mechanistic Abstraction → Minimal Unified Design → Hypothesis Closure`) with a **Paper-Adaptive Structural Router** that recommends the right section order, probe type, and experiment rhythm based on each paper's actual contribution and where reviewers will push back first.
+Earlier versions of `mil-paper-advisor` split writing guidance into separate "Prophet" vs. "TwigVLM" templates. Now `mil-paper-writing` fuses both into **one unified causal methodology** (`Arena & Tension → Diagnostic Anchor → Mechanistic Abstraction → Minimal Unified Design → Hypothesis Closure`) with a **Paper-Adaptive Structural Router** that recommends the right section order, probe type, and experiment rhythm based on each paper's actual contribution and where reviewers will push back first.
 
 ---
 
@@ -34,7 +34,7 @@ mil-paper-advisor/
 ├── LICENSE
 ├── install.sh                                       # Safe idempotent symlink installer
 └── skills/
-    ├── mil-paper-writer/                            # Skill 1: Story, Prose, Experiments & Tables
+    ├── mil-paper-writing/                            # Skill 1: Story, Prose, Experiments & Tables
     │   ├── SKILL.md
     │   ├── agents/openai.yaml
     │   └── references/
@@ -81,13 +81,13 @@ cd ~/mil-paper-advisor
 
 ## Usage Examples
 
-- **Adaptive Story & Subsection Restructuring (`mil-paper-writer`)**
+- **Adaptive Story & Subsection Restructuring (`mil-paper-writing`)**
   ```text
-  用 mil-paper-writer 诊断这篇论文的 story，根据论文类型推荐最合适的章节顺序和实验节奏，梳理二级标题因果链，并把组件收敛到 2–3 个清晰命名。
+  用 mil-paper-writing 诊断这篇论文的 story，根据论文类型推荐最合适的章节顺序和实验节奏，梳理二级标题因果链，并把组件收敛到 2–3 个清晰命名。
   ```
-- **Pragmatic Polishing & Aligned Ablations (`mil-paper-writer`)**
+- **Pragmatic Polishing & Aligned Ablations (`mil-paper-writing`)**
   ```text
-  用 mil-paper-writer 精简润色 Abstract 和 Introduction（去防御腔也去过度包装），把零散消融整理成一张字体和行数对齐的 2×3 合并消融表，再输出各图的 Figure Brief。
+  用 mil-paper-writing 精简润色 Abstract 和 Introduction（去防御腔也去过度包装），把零散消融整理成一张字体和行数对齐的 2×3 合并消融表，再输出各图的 Figure Brief。
   ```
 - **Unified Pastel Vector Figures (`mil-paper-drawing`)**
   ```text
