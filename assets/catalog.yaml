@@ -1,5 +1,5 @@
 # MIL Paper Assets Catalog — Machine-Readable Index for mil-paper-diagram / mil-paper-chart / mil-paper-assets
-version: 2.0
+version: 2.1
 
 themes:
   - id: theme_sage
@@ -33,7 +33,24 @@ framework:
     - id: tikz_icons
       path: framework/icons/mil_icons.tex
       backend: tikz
-      items: [milSnowflake, milFlame, milCheckBadge, milCrossBadge, milLock, milScissors, milRouter, milClock, milGpuChip, milZoomCone]
+      items:
+        - milSnowflake
+        - milFlame
+        - milCheckBadge
+        - milCrossBadge
+        - milLock
+        - milScissors
+        - milRouter
+        - milClock
+        - milGpuChip
+        - milZoomCone
+        - milAgentBot
+        - milGlobeEnv
+        - milFunnel
+        - milTrophy
+        - milStarBadge
+        - milScaleBalance
+        - milDocSkill
     - id: svg_icons
       path: framework/icons/svg/
       backend: svg
@@ -42,7 +59,23 @@ framework:
     - id: tikz_primitives
       path: framework/primitives/mil_primitives.tex
       backend: tikz
-      items: [milStagePanel, milModuleBox, milTokenStrip, milKvCacheGrid, milPatchMaskGrid, milAttentionMatrix, milFooterStrip]
+      items:
+        - milStagePanel
+        - milAccentPanel
+        - milDashedColumn
+        - milModuleBox
+        - milHatchedToken
+        - milSolidToken
+        - milTokenStrip
+        - milTrajectoryChain
+        - milKvCacheGrid
+        - milPatchMaskGrid
+        - milAttentionMatrix
+        - milVectorPillar
+        - milMicroSigmoid
+        - milMicroDecayBars
+        - milMicroGaussian
+        - milFooterStrip
     - id: svg_starter
       path: framework/primitives/svg_defs_template.svg
       backend: svg
@@ -83,6 +116,72 @@ framework:
       backend: tikz
       tags: [lifecycle, training-vs-inference, 3-panel, speculative]
       summary: "Equal-height 3-panel lifecycle routing one concrete input across Training and Inference phases"
+    - id: T8_twostage_contrast_intervene
+      path: framework/topologies/T8_twostage_contrast_intervene.tex
+      backend: tikz
+      tags: [two-stage, dashed-split, hatched-tokens, kv-intervention, steering, contrastive, bottom-legend]
+      summary: "Vertical-dashed 2-stage split (Extraction | Intervention) with hatched visual vs. solid textual tokens and unified bottom legend"
+    - id: T9_sidebar_workspace_objective
+      path: framework/topologies/T9_sidebar_workspace_objective.tex
+      backend: tikz
+      tags: [sidebar, rl, distillation, trajectory-chain, skills, micro-sigmoid, objective-footer]
+      summary: "Left initialization sidebar + right 1-top/2-bottom workspace (trajectory chains, salient ★ skills, micro sigmoid) + bottom joint objective bar"
+    - id: T10_stacked_loop_with_bridge
+      path: framework/topologies/T10_stacked_loop_with_bridge.tex
+      backend: tikz
+      tags: [two-tier, bridge-card, section-anchors, step-rl, credit-assignment, outer-loop]
+      summary: "Top-bottom two-stage bands with §X.Y section tags, overlapping center bridge card, worked step example, and outer Next-batch loop"
+    - id: T11_three_column_evolution_loop
+      path: framework/topologies/T11_three_column_evolution_loop.tex
+      backend: tikz
+      tags: [three-column, dashed-cards, agent-evolution, safety-harness, funnel, return-loop]
+      summary: "3 equal-height dashed pastel vertical columns (Interaction | Evolution | Policy Opt.) closed by a full-width bottom return arrow"
+    - id: T12_header_dual_workspace_footer
+      path: framework/topologies/T12_header_dual_workspace_footer.tex
+      backend: tikz
+      tags: [sandwich, top-strip, dual-workspace, accent-bar, heatmap, span-segmentation, hierarchy-tree]
+      summary: "Top macro pipeline strip + two left-accent-bar workspaces (alignment heatmap, decision spans, tree) + bottom policy loss + right return loop"
+    - id: T13_three_zone_microchart_stack
+      path: framework/topologies/T13_three_zone_microchart_stack.tex
+      backend: tikz
+      tags: [three-zone, borderless-tint, agent-loop, micro-charts, gaussian, decay-bars, sigmoid, vector-pillars, grpo]
+      summary: "Borderless soft-tint 3-zone layout: Left Agent Loop | Center 3 stacked micro-chart cards | Right parallel τ/R/A vector pillars -> combined loss"
+  references:
+    - id: ref_01_twostage_contrastive_kv
+      path: framework/references/ref_01_twostage_contrastive_kv.jpg
+      maps_to: [T8_twostage_contrast_intervene]
+      tags: [two-stage, hatched-tokens, kv-intervention, legend-bar]
+      summary: "Stage I Extraction | Stage II Intervention split with hatched visual vs. solid textual KV legend and red/green output contrast"
+    - id: ref_02_compact_decoder_zoom_compare
+      path: framework/references/ref_02_compact_decoder_zoom_compare.jpg
+      maps_to: [T3_macro_micro_zoom, T8_twostage_contrast_intervene]
+      tags: [compact-teaser, decoder-zoom, baseline-vs-ours, hatched-tokens]
+      summary: "1-column Decoder Layer schematic with dual zoom cones contrasting Decoding-Time (Hidden) vs. Prefill-Time (KV Cache) intervention"
+    - id: ref_03_sidebar_workspace_distill_rl
+      path: framework/references/ref_03_sidebar_workspace_distill_rl.jpg
+      maps_to: [T9_sidebar_workspace_objective]
+      tags: [sidebar, trajectory-dots, salient-stars, token-bars, micro-sigmoid, rl]
+      summary: "Left Analyzer Init sidebar + Right 3-module Selective Distillation/GRPO workspace with salient error stars and bottom joint loss"
+    - id: ref_04_twotier_loop_bridge_pricing
+      path: framework/references/ref_04_twotier_loop_bridge_pricing.jpg
+      maps_to: [T10_stacked_loop_with_bridge]
+      tags: [two-tier, section-anchors, bridge-card, worked-example, outer-loop, rl]
+      summary: "Stage I Cold Start + Stage II Self-Evolving RL with §2.2/§2.3/§2.4 anchors, overlapping center pricing bridge, and worked example"
+    - id: ref_05_three_col_evolution_loop
+      path: framework/references/ref_05_three_col_evolution_loop.jpg
+      maps_to: [T11_three_column_evolution_loop]
+      tags: [three-column, dashed-borders, agent-env, funnel, balance-scale, evolution-loop]
+      summary: "3 dashed vertical pastel columns (Interaction | Safety Harness Evolution | Policy Opt.) with full-width bottom Next-Round return arrow"
+    - id: ref_06_sandwich_dual_workspace_credit
+      path: framework/references/ref_06_sandwich_dual_workspace_credit.jpg
+      maps_to: [T12_header_dual_workspace_footer]
+      tags: [sandwich, top-overview, dual-workspace, alignment-heatmap, change-point-spans, hierarchy-tree]
+      summary: "Top macro pipeline + dual left-accent-bar workspaces (supervision rectification & semi-Markov credit) + bottom Policy Opt. strip"
+    - id: ref_07_three_zone_microchart_stack
+      path: framework/references/ref_07_three_zone_microchart_stack.jpg
+      maps_to: [T13_three_zone_microchart_stack]
+      tags: [three-zone, agent-loop, decay-bars, gaussian, trend-gating, vector-pillars, grpo]
+      summary: "Borderless 3-zone layout (Agent Loop | 3 stacked white micro-chart cards | τ/R/A GRPO pillars) converging into combined loss"
 
 experiments:
   - id: E1_scaling_curves
@@ -99,7 +198,7 @@ experiments:
     path: experiments/tikz/E3_stacked_latency_bar.tex
     backend: tikz
     tags: [stacked-bar, latency, breakdown, profiling]
-    summary: "Horizontal stage-latency stacked bars with vertical baseline reference and borderless inline chip key"
+    summary: "Horizontal stage-latency stacked bars with vertical baseline reference and clean legend"
   - id: E4_incremental_hbars
     path: experiments/tikz/E4_incremental_hbars.tex
     backend: tikz
@@ -160,10 +259,3 @@ ai_prompts:
     summary: "Structured prompts strictly for clean text-free illustrative strips and rough layout ideation"
 
 custom: []
-# Append user-contributed entries under `custom:` via `mil-paper-assets`, e.g.:
-# - id: C_my_custom_module
-#   category: framework # framework | experiments | visualization
-#   path: custom/framework/C_my_custom_module.tex
-#   backend: tikz
-#   tags: [custom]
-#   summary: "Short description of what this module depicts"

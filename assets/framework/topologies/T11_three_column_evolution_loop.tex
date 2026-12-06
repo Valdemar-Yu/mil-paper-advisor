@@ -1,0 +1,85 @@
+% T11_three_column_evolution_loop.tex — 3 Equal-Height Dashed Pastel Columns + Bottom Return Loop
+% Inspired by ref_05: airy dashed containers, Agent-Env bidirectional loop, funnel distill, balance reward.
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_terracotta}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % --- Column 1 (Left): Agent-Environment Interaction ---
+  \milDashedColumn{0.0}{0.55}{3.75}{5.28}{mBaseBg}{mBaseLine}{mBaseDark}{Agent--Environment\\Interaction}
+  \milModuleBox{task}{at (1.88,4.05)}{3.15cm}{0.54cm}{mCanvas}{mBaseLine}{mInk}{\textbf{User Task \& Constraints}}
+  \fill[mCanvas, draw=mBaseLine, densely dashed, rounded corners=2.2pt, line width=0.58pt] (0.30,2.15) rectangle (3.45,3.38);
+  \milAgentBot[0.85]{(0.85,2.76)}
+  \node[font=\sffamily\bfseries\fontsize{5.7}{6.5}\selectfont, text=mBaseDark, anchor=west] at (1.22,2.98) {Policy Model};
+  \node[fill=mBaseBg, draw=mBaseLine, rounded corners=1.2pt, inner sep=1.8pt,
+        font=\sffamily\fontsize{5.2}{5.8}\selectfont, text=mBaseDark, anchor=west] at (1.22,2.52) {Rules + Skills};
+  \draw[mil flow] (task.south) -- (1.88,3.38);
+
+  % Bidirectional Action / Observation loop
+  \draw[mil flow, draw=mBaseDark] (1.35,2.15) -- (1.35,1.52)
+    node[midway, left=2pt, font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted, align=right] {Action};
+  \draw[mil flow, draw=mBaseDark] (2.40,1.52) -- (2.40,2.15)
+    node[midway, right=2pt, font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted, align=left] {Obs.};
+
+  \fill[mCanvas, draw=mBaseLine, rounded corners=2.2pt, line width=0.60pt] (0.30,0.75) rectangle (3.45,1.50);
+  \milGlobeEnv[0.82]{(0.82,1.12)}
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.6}\selectfont, text=mInk, anchor=west, align=left]
+    at (1.18,1.12) {Environment\\[-1pt]\normalfont\fontsize{5.0}{5.6}\selectfont\color{mMuted}Tools $\cdot$ Files $\cdot$ Web};
+
+  % --- Column 2 (Center): Stage 1 Experience / Harness Evolution ---
+  \milDashedColumn{4.55}{0.55}{8.75}{5.28}{mPriBg}{mPriLine}{mPriDark}{Stage 1: Structure\\Evolution}
+  % Sub-card 1: Trajectory evidence
+  \fill[mCanvas, draw=mPriBorder, densely dashed, rounded corners=2pt, line width=0.55pt] (4.82,3.45) rectangle (8.48,4.24);
+  \node[font=\sffamily\bfseries\fontsize{5.5}{6.2}\selectfont, text=mPriDark] at (6.65,4.04) {Trajectory \& Evidence};
+  \milTrajectoryChain{5.15}{3.70}{6}{0.46}{2,5}{0}
+
+  % Sub-card 2: Failure attribution
+  \fill[mCanvas, draw=mPriBorder, densely dashed, rounded corners=2pt, line width=0.55pt] (4.82,2.52) rectangle (8.48,3.26);
+  \milModuleBox{rd}{at (5.72,2.89)}{1.55cm}{0.52cm}{mAlertBg}{mAlertLine}{mAlertDark}{\textbf{Discovery}}
+  \milModuleBox{fa}{at (7.58,2.89)}{1.55cm}{0.52cm}{mWarmBg}{mWarmLine}{mWarmDark}{\textbf{Attribution}}
+
+  % Sub-card 3: Distill with funnel icon
+  \fill[mCanvas, draw=mPriBorder, densely dashed, rounded corners=2pt, line width=0.55pt] (4.82,1.60) rectangle (8.48,2.34);
+  \milFunnel[0.92]{(5.32,1.95)}
+  \draw[mil flow, draw=mPriLine] (5.66,1.95) -- (6.08,1.95);
+  \node[mil card, fill=mPriHeader, draw=mPriLine, minimum width=1.92cm, minimum height=0.48cm,
+        font=\sffamily\bfseries\fontsize{5.7}{6.5}\selectfont, text=mPriDark]
+    at (7.22,1.95) {Reusable Exp.};
+
+  % Sub-card 4: Bounded Edit & Validation
+  \fill[mCanvas, draw=mPriBorder, densely dashed, rounded corners=2pt, line width=0.55pt] (4.82,0.75) rectangle (8.48,1.42);
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.4}\selectfont, text=mPriDark] at (6.30,1.08) {Bounded Edit $\to$ Verify};
+  \milCheckBadge[0.75]{(8.08,1.08)}
+
+  % --- Column 3 (Right): Stage 2 Augmented Policy Optimization ---
+  \milDashedColumn{9.55}{0.55}{13.35}{5.28}{mSecBg}{mSecLine}{mSecDark}{Stage 2: Augmented\\Policy Optimization}
+  \fill[mCanvas, draw=mSecBorder, densely dashed, rounded corners=2pt, line width=0.55pt] (9.82,3.45) rectangle (13.08,4.24);
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.4}\selectfont, text=mSecDark] at (11.45,3.85) {Task Curation \& Sampling};
+
+  \fill[mCanvas, draw=mSecBorder, densely dashed, rounded corners=2pt, line width=0.55pt] (9.82,2.52) rectangle (13.08,3.26);
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.4}\selectfont, text=mSecDark, align=center] at (11.45,2.89) {Cold-Start SFT\\[-1pt]\normalfont\fontsize{5.0}{5.6}\selectfont\color{mMuted}Use evolved structure};
+
+  \fill[mCanvas, draw=mSecBorder, densely dashed, rounded corners=2pt, line width=0.55pt] (9.82,1.54) rectangle (13.08,2.34);
+  \milScaleBalance[0.90]{(10.28,1.94)}
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.4}\selectfont, text=mSecDark, anchor=west, align=left]
+    at (10.65,1.94) {Multi-Obj. RL\\[-1pt]\normalfont\fontsize{5.2}{5.8}\selectfont $R = f(\text{safe}, \text{util})$};
+
+  \fill[mSecFill, draw=mSecLine, rounded corners=2.2pt, line width=0.65pt] (9.82,0.75) rectangle (13.08,1.38);
+  \milAgentBot[0.78]{(10.35,1.06)}
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=mSecDark, anchor=west] at (10.72,1.06) {Evolved Policy $\pi'$};
+
+  % Inter-column arrows
+  \draw[mil flow, line width=0.90pt] (3.75,2.75) -- (4.55,2.75)
+    node[midway, above=2pt, font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mInk, align=center] {Rollout\\Traj.};
+  \draw[mil flow, line width=0.90pt] (8.75,2.75) -- (9.55,2.75)
+    node[midway, above=2pt, font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mInk, align=center] {Evolved\\Module};
+
+  % Full-Width Bottom Evolutionary Return Loop
+  \draw[mil flow, line width=0.88pt] (11.45,0.55) -- (11.45,0.14) -- (-0.28,0.14) -- (-0.28,2.75) -- (0.0,2.75);
+  \node[fill=mCanvas, inner sep=2pt, font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=mInk]
+    at (6.65,0.14) {\emph{Next-Round Rollout}};
+\end{tikzpicture}
+\end{document}

@@ -7,7 +7,7 @@
 | 目录 | 对应类别 | 收录内容 |
 | :--- | :--- | :--- |
 | [`themes/`](./themes/) | **全篇主题色板（5 套）** | `Arial` 字体锁 + 5 套三阶淡彩主题（TikZ `.tex` + Matplotlib `paper_plot_style.py` + LaTeX 表格行高亮同步），换一行即可全篇统一换肤 |
-| [`framework/`](./framework/) | **框架图素材** | 10 个 TikZ 矢量图标 + 8 个 SVG 图标 + 7 个参数化结构图元 + 7 种不同机制的架构骨架（`T1`–`T7`，彻底打破单一模板） |
+| [`framework/`](./framework/) | **框架图素材** | **13 种不同机制的架构骨架（`T1`–`T13`）** + **7 张精选视觉参考图（`references/`）** + 17 个 TikZ 矢量图标 + 8 个 SVG 图标 + 13 类参数化结构图元（含斜线/纯色模态 Token、轨迹链、微图等） |
 | [`experiments/`](./experiments/) | **实验图素材** | 5 套 XeLaTeX PGFPlots 模板（`E1`–`E5`：缩放曲线、帕累托、堆叠延迟、增量柱、分组柱）+ 2 套 Matplotlib 脚本（`E6`–`E7`：CI 误差棒、雷达+热图） |
 | [`visualization/`](./visualization/) | **可视化分析素材** | 4 套 TikZ 分析模板（`V1`–`V4`：双问题探针、定性对比网格、行为分桶图、Prompt 解剖盒）+ 2 套 Matplotlib 脚本（`V5`–`V6`：注意力/Patch 掩码叠加、t-SNE 聚类） |
 | [`ai_prompts/`](./ai_prompts/) | **辅助底图 Prompt** | 仅用于生成干净无字的场景缩略图条（嵌入矢量框）或粗略构图发散 |

@@ -1,0 +1,99 @@
+% T9_sidebar_workspace_objective.tex — Left Init Sidebar + Right Multi-Module Workspace + Bottom Objective Bar
+% Inspired by ref_03: trajectory dot-chains, salient error stars + skills, micro sigmoid curve, bottom objective.
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_slate_blue}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % --- Left Sidebar (~26% width): Initialization / Cold Start ---
+  \fill[mSecBg, draw=mSecLine, rounded corners=3.0pt, line width=0.80pt] (0.0,0.0) rectangle (3.35,5.25);
+  \node[fill=mSecDark, text=white, rounded corners=2.0pt, minimum width=2.85cm, inner sep=3.2pt,
+        font=\sffamily\bfseries\fontsize{6.8}{7.6}\selectfont] at (1.68,5.25) {Phase 1: Initialization};
+
+  \milAgentBot[0.85]{(0.88,4.45)}
+  \milGlobeEnv[0.85]{(2.48,4.45)}
+  \draw[mil flow, draw=mSecLine] (1.12,4.55) -- (2.22,4.55) node[midway, above=1pt, font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mMuted] {Action};
+  \draw[mil flow, draw=mSecLine] (2.22,4.35) -- (1.12,4.35) node[midway, below=1pt, font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mMuted] {Obs.};
+
+  % Offline Trajectories card
+  \fill[mCanvas, draw=mSecBorder, dashed, rounded corners=2pt, line width=0.55pt] (0.24,2.82) rectangle (3.11,3.92);
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.4}\selectfont, text=mSecDark] at (1.68,3.72) {Offline Trajectories};
+  \milTrajectoryChain{0.52}{3.38}{6}{0.36}{2,5}{0}
+  \milTrajectoryChain{0.52}{3.04}{6}{0.36}{}{1}
+
+  % Annotator + SFT Initialization
+  \milModuleBox{ann}{at (1.68,2.08)}{2.82cm}{0.66cm}{mWarmBg}{mWarmLine}{mWarmDark}{\textbf{Failure Attribution}\\[-1pt]\fontsize{5.2}{6.0}\selectfont Error steps + skills}
+  \milModuleBox{initp}{at (1.68,0.68)}{2.82cm}{0.68cm}{mSecFill}{mSecLine}{mSecDark}{\textbf{Initialized Policy $\pi_0$}\\[-1pt]\fontsize{5.2}{6.0}\selectfont Lightweight SFT}
+  \milFlame[0.72]{(2.85,0.92)}
+  \draw[mil flow, draw=mSecLine] (1.68,2.82) -- (ann.north);
+  \draw[mil flow, draw=mSecLine] (ann.south) -- (initp.north);
+
+  % --- Right Main Workspace (~74% width): 1-Top + 2-Bottom Grid + Bottom Objective Bar ---
+  \fill[mPriBg, draw=mPriLine, rounded corners=3.0pt, line width=0.80pt] (3.75,0.0) rectangle (13.35,5.25);
+  \node[fill=mPriDark, text=white, rounded corners=2.0pt, minimum width=6.20cm, inner sep=3.2pt,
+        font=\sffamily\bfseries\fontsize{7.0}{7.8}\selectfont] at (8.55,5.25) {Phase 2: Self-Bootstrapped Selective Optimization};
+
+  % Top Full-Width Module Card (1. Salient Step Analysis)
+  \fill[mCanvas, draw=mPriBorder, rounded corners=2.2pt, line width=0.60pt] (3.98,2.98) rectangle (13.12,4.88);
+  \node[fill=mPriHeader, text=mPriDark, rounded corners=1.4pt, inner sep=2.2pt, anchor=west,
+        font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont] at (4.12,4.64) {1. On-Policy Rollout \& Salient Error Selection};
+
+  \milTrajectoryChain{4.35}{4.12}{6}{0.44}{3}{1}
+  \milTrajectoryChain{4.35}{3.68}{6}{0.44}{2,5}{0}
+  \milTrajectoryChain{4.35}{3.24}{6}{0.44}{4}{1}
+  \node[font=\sffamily\fontsize{5.2}{6.0}\selectfont, text=mMuted] at (5.60,4.36) {On-policy group ($N$ rollouts)};
+
+  \draw[mil flow, draw=mPriLine, line width=0.85pt] (7.25,3.70) -- (7.85,3.70);
+
+  % Sparse error steps with stars pointing down to extracted skills
+  \draw[mSpine, line width=0.9pt] (8.25,4.05) -- (12.65,4.05);
+  \foreach \i/\lbl in {0/$a_0$, 1/$a_1$, 2/$a_2$, 3/$a_3$, 4/$a_4$, 5/$a_5$}{%
+    \pgfmathsetmacro{\nx}{8.40 + \i*0.82}
+    \ifnum\i=2
+      \fill[mAlertFill, draw=mAlertDark, line width=0.62pt] (\nx,4.05) circle (0.18);
+      \milStarBadge[0.75]{(\nx,4.36)}
+      \draw[mil flow, draw=mSecLine] (\nx,3.85) -- (\nx,3.52);
+      \milDocSkill[0.85]{(\nx,3.28)}
+      \node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mSecDark, anchor=west] at ({\nx+0.16},3.28) {$S_2$};
+    \else\ifnum\i=4
+      \fill[mAlertFill, draw=mAlertDark, line width=0.62pt] (\nx,4.05) circle (0.18);
+      \milStarBadge[0.75]{(\nx,4.36)}
+      \draw[mil flow, draw=mSecLine] (\nx,3.85) -- (\nx,3.52);
+      \milDocSkill[0.85]{(\nx,3.28)}
+      \node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mSecDark, anchor=west] at ({\nx+0.16},3.28) {$S_4$};
+    \else
+      \fill[mBaseFill, draw=mBaseLine, line width=0.55pt] (\nx,4.05) circle (0.16);
+    \fi\fi
+    \node[font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mInk] at (\nx,4.05) {\lbl};
+  }
+
+  % Bottom-Left Module Card (2. Selective Distillation)
+  \fill[mCanvas, draw=mPriBorder, rounded corners=2.2pt, line width=0.60pt] (3.98,0.88) rectangle (8.72,2.78);
+  \node[fill=mPriHeader, text=mPriDark, rounded corners=1.4pt, inner sep=2.2pt, anchor=west,
+        font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont] at (4.12,2.54) {2. Selective Distillation};
+  \milModuleBox{stu}{at (5.05,1.98)}{1.72cm}{0.44cm}{mBaseBg}{mBaseLine}{mBaseDark}{\textbf{Student} ($h$)}
+  \milModuleBox{tea}{at (5.05,1.32)}{1.72cm}{0.44cm}{mSecBg}{mSecLine}{mSecDark}{\textbf{Teacher} ($h{+}s_t$)}
+  \milTokenStrip{6.18}{1.85}{6}{0.26}{0.24}{1,3,5}
+  \milTokenStrip{6.18}{1.19}{6}{0.26}{0.24}{1,3,5}
+  \node[font=\sffamily\fontsize{5.1}{5.8}\selectfont, text=mMuted] at (7.38,2.24) {Step-selection mask $M_{i,t}$};
+
+  % Bottom-Right Module Card (3. Efficiency-Aware Advantage + Micro Sigmoid)
+  \fill[mCanvas, draw=mPriBorder, rounded corners=2.2pt, line width=0.60pt] (8.94,0.88) rectangle (13.12,2.78);
+  \node[fill=mPriHeader, text=mPriDark, rounded corners=1.4pt, inner sep=2.2pt, anchor=west,
+        font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont] at (9.08,2.54) {3. Length-Aware Advantage};
+  \milMicroSigmoid{9.28}{1.16}{1.45}{1.02}{mPriLine}
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mMuted] at (10.00,1.02) {$\log(T_j/T_i)$};
+  \milModuleBox{adv}{at (11.96,1.68)}{1.95cm}{0.92cm}{mWarmBg}{mWarmLine}{mWarmDark}{%
+    $\hat{R}_i = R_i + \lambda b_i$\\[2pt]\fontsize{5.2}{6.0}\selectfont Advantage est.}
+  \draw[mil flow, draw=mWarmLine] (10.72,1.68) -- (adv.west);
+
+  % Full-Width Bottom Joint Training Objective Strip
+  \fill[mCanvas, draw=mPriLine, rounded corners=2.0pt, line width=0.62pt] (3.98,0.18) rectangle (13.12,0.68);
+  \node[font=\sffamily\bfseries\fontsize{6.2}{7.0}\selectfont, text=mPriDark, anchor=west] at (4.16,0.43) {Joint Objective:};
+  \node[font=\sffamily\fontsize{6.0}{6.8}\selectfont, text=mInk, anchor=west]
+    at (6.05,0.43) {$\mathcal{L}_{\text{total}}(\theta) = \mathcal{L}_{\text{RL}}(\theta) + \beta D_{\text{KL}}(\pi_\theta \,\|\, \pi_{\text{ref}}) + \lambda \mathcal{L}_{\text{distill}}(\theta)$};
+\end{tikzpicture}
+\end{document}

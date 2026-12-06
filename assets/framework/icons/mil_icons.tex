@@ -1,8 +1,8 @@
 % mil_icons.tex — Theme-Parameterized Minimalist Vector Icons for TikZ Diagrams
 % Requires: mil_theme_base.tex + one theme_*.tex loaded first.
-% All icons take coordinate (x,y) and optional scale (default 1.0) so they compose cleanly anywhere.
+% All icons take optional [scale] (default 1.0) and coordinate {(x,y)}.
 
-% 1. Frozen weights snowflake: \milSnowflake{(x,y)}{scale}
+% 1. Frozen weights snowflake: \milSnowflake[scale]{(x,y)}
 \newcommand{\milSnowflake}[2][1.0]{%
   \begin{scope}[shift={#2}, scale=#1, draw=mBaseLine, line width=0.55pt, line cap=round]
     \foreach \ang in {0,60,120,180,240,300}{
@@ -102,4 +102,75 @@
   \fill[#1!75, opacity=0.42] #3 -- #5 -- #6 -- #4 -- cycle;
   \draw[#2!90, densely dotted, line width=0.72pt] #3 -- #5;
   \draw[#2!90, densely dotted, line width=0.72pt] #4 -- #6;
+}
+
+% 11. Minimalist Agent / Policy Bot icon (ref_03, ref_05, ref_06, ref_07): \milAgentBot[scale]{(x,y)}
+\newcommand{\milAgentBot}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \draw[mBaseDark, line width=0.58pt] (0,0.12) -- (0,0.18);
+    \fill[mBaseLine] (0,0.20) circle (0.028);
+    \fill[mBaseFill, draw=mBaseDark, line width=0.58pt, rounded corners=1.2pt] (-0.15,-0.11) rectangle (0.15,0.12);
+    \fill[mCanvas, draw=mBaseLine, line width=0.40pt, rounded corners=0.6pt] (-0.11,-0.05) rectangle (0.11,0.07);
+    \fill[mBaseDark] (-0.05,0.01) circle (0.024) (0.05,0.01) circle (0.024);
+    \draw[mBaseDark, line width=0.45pt] (-0.04,-0.08) -- (0.04,-0.08);
+  \end{scope}%
+}
+
+% 12. Environment Globe icon (ref_03, ref_05, ref_06, ref_07): \milGlobeEnv[scale]{(x,y)}
+\newcommand{\milGlobeEnv}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \fill[mPriBg, draw=mPriDark, line width=0.58pt] (0,0) circle (0.16);
+    \draw[mPriLine, line width=0.46pt] (0,0) ellipse (0.075 and 0.16);
+    \draw[mPriLine, line width=0.46pt] (-0.16,0) -- (0.16,0);
+    \draw[mPriLine, line width=0.42pt] (-0.13,0.08) -- (0.13,0.08) (-0.13,-0.08) -- (0.13,-0.08);
+  \end{scope}%
+}
+
+% 13. Distillation Funnel icon (ref_05): \milFunnel[scale]{(x,y)}
+\newcommand{\milFunnel}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \fill[mSecFill, draw=mSecDark, line width=0.55pt, line join=round]
+      (-0.16,0.14) -- (0.16,0.14) -- (0.04,-0.02) -- (0.04,-0.15) -- (-0.04,-0.12) -- (-0.04,-0.02) -- cycle;
+    \fill[mPriLine] (-0.06,0.20) circle (0.025) (0.05,0.21) circle (0.022) (0.0,0.17) circle (0.020);
+  \end{scope}%
+}
+
+% 14. Reward Trophy icon (ref_06, ref_07): \milTrophy[scale]{(x,y)}
+\newcommand{\milTrophy}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \fill[mWarmFill, draw=mWarmDark, line width=0.55pt, line join=round]
+      (-0.11,0.14) -- (0.11,0.14) .. controls (0.10,-0.01) and (0.05,-0.05) .. (0,-0.05)
+      .. controls (-0.05,-0.05) and (-0.10,-0.01) .. (-0.11,0.14) -- cycle;
+    \draw[mWarmDark, line width=0.50pt] (-0.11,0.11) .. controls (-0.18,0.10) and (-0.18,0.01) .. (-0.09,0.01);
+    \draw[mWarmDark, line width=0.50pt] (0.11,0.11) .. controls (0.18,0.10) and (0.18,0.01) .. (0.09,0.01);
+    \draw[mWarmDark, line width=0.60pt] (0,-0.05) -- (0,-0.13) (-0.08,-0.13) -- (0.08,-0.13);
+  \end{scope}%
+}
+
+% 15. Salient Step Star Badge (ref_03): \milStarBadge[scale]{(x,y)}
+\newcommand{\milStarBadge}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \node[star, star points=5, star point ratio=2.1, fill=mWarmFill, draw=mWarmDark,
+          line width=0.55pt, inner sep=1.1pt] at (0,0) {};
+  \end{scope}%
+}
+
+% 16. Balance Scale icon (multi-objective / safety-utility reward, ref_05): \milScaleBalance[scale]{(x,y)}
+\newcommand{\milScaleBalance}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \draw[mWarmDark, line width=0.60pt] (0,-0.14) -- (0,0.13) (-0.10,-0.14) -- (0.10,-0.14);
+    \draw[mWarmDark, line width=0.58pt] (-0.15,0.09) -- (0.15,0.09);
+    \draw[mWarmLine, line width=0.45pt] (-0.15,0.09) -- (-0.19,-0.02) (-0.15,0.09) -- (-0.11,-0.02);
+    \draw[mWarmLine, line width=0.45pt] (0.15,0.09) -- (0.11,-0.02) (0.15,0.09) -- (0.19,-0.02);
+    \fill[mWarmFill, draw=mWarmDark, line width=0.45pt] (-0.20,-0.02) arc (180:360:0.05) -- cycle;
+    \fill[mWarmFill, draw=mWarmDark, line width=0.45pt] (0.10,-0.02) arc (180:360:0.05) -- cycle;
+  \end{scope}%
+}
+
+% 17. Skill / Context Document icon (ref_03, ref_06): \milDocSkill[scale]{(x,y)}
+\newcommand{\milDocSkill}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \fill[mSecFill, draw=mSecDark, line width=0.52pt, rounded corners=0.7pt] (-0.11,-0.14) rectangle (0.11,0.14);
+    \draw[mCanvas, line width=0.55pt, line cap=round] (-0.06,0.06) -- (0.06,0.06) (-0.06,0.00) -- (0.06,0.00) (-0.06,-0.06) -- (0.02,-0.06);
+  \end{scope}%
 }

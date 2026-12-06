@@ -1,0 +1,109 @@
+% T10_stacked_loop_with_bridge.tex — Top-Bottom Two-Stage Band Architecture + Overlapping Bridge Card + Section Tags
+% Inspired by ref_04: §X.Y anchors, cross-stage bridge overlay card, worked step example, outer Next-batch loop.
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_sage}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % --- Top Band: Stage I Cold Start (§2.2) ---
+  \milAccentPanel{0.0}{4.05}{13.2}{5.75}{mBaseBg}{mBaseLine}{mBaseDark}{Stage I: Cold-Start Initialization}{\S 2.2}
+  \milAgentBot[0.85]{(0.65,4.78)}
+  \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mBaseDark] at (0.65,4.34) {Policy $\pi_0$};
+  \draw[mil flow] (1.02,4.78) -- (1.58,4.78);
+
+  \fill[mCanvas, draw=mRule, rounded corners=2pt, line width=0.55pt] (1.62,4.28) rectangle (4.22,5.24);
+  \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mMuted] at (2.92,5.08) {Initial Rollouts};
+  \milTrajectoryChain{1.85}{4.82}{5}{0.44}{3}{1}
+  \milTrajectoryChain{1.85}{4.50}{5}{0.44}{2,4}{0}
+  \draw[mil flow] (4.22,4.78) -- (4.80,4.78);
+
+  \milModuleBox{ver}{at (6.35,4.78)}{2.95cm}{0.88cm}{mCanvas}{mBaseLine}{mInk}{%
+    \textbf{Verified Error Taxonomy}\\[-1pt]\fontsize{5.2}{6.0}\selectfont\color{mAlertDark}$c_1, c_2, c_3$ \color{mMuted}mapped cleanly}
+  \draw[mil flow] (ver.east) -- (8.42,4.78);
+
+  \milModuleBox{sft}{at (9.78,4.78)}{2.55cm}{0.82cm}{mPriFill}{mPriLine}{mPriDark}{\textbf{Diagnosis SFT}\\[-1pt]\fontsize{5.2}{6.0}\selectfont Shared weights $\theta_0$}
+  \draw[mil flow] (sft.east) -- (11.75,4.78);
+  \milAgentBot[0.85]{(12.35,4.78)}
+  \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mPriDark] at (12.35,4.34) {Shared $\theta_0$};
+
+  % --- Bottom Band: Stage II Self-Evolving Loop (§2.4) ---
+  \milAccentPanel{0.0}{0.45}{13.2}{3.72}{mPriBg}{mPriLine}{mPriDark}{Stage II: Self-Evolving RL}{\S 2.4}
+
+  % Left Actor/Diagnoser shared column
+  \milAgentBot[0.82]{(0.95,2.70)}
+  \node[font=\sffamily\bfseries\fontsize{5.5}{6.2}\selectfont, text=mPriDark] at (0.95,2.28) {Actor};
+  \node[font=\sffamily\fontsize{5.1}{5.8}\selectfont, text=mMuted] at (0.95,1.94) {Shared $\theta$};
+  \milAgentBot[0.82]{(0.95,1.42)}
+  \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mSecDark] at (0.95,0.98) {Diagnoser};
+
+  % Step-by-step worked example card (Left-Bottom)
+  \fill[mCanvas, draw=mPriBorder, rounded corners=2pt, line width=0.58pt] (1.68,0.68) rectangle (4.65,2.35);
+  \node[fill=mPriHeader, text=mPriDark, rounded corners=1.2pt, inner sep=1.6pt, anchor=west,
+        font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont] at (1.80,2.14) {Diagnose Errors};
+  \node[font=\sffamily\fontsize{5.2}{6.5}\selectfont, text=mInk, anchor=north west, align=left] at (1.80,1.94) {%
+    $t_1$ Observe state\\
+    $t_2$ \color{mAlertDark}\textbf{$c_1$:} Wrong target $\times$\\
+    \color{mInk}$t_3$ Recover action\\
+    $t_4$ \color{mWarmDark}\textbf{$c_2$:} Order error $\times$};
+
+  % Redistribute to steps card (Center-Bottom)
+  \fill[mCanvas, draw=mPriBorder, rounded corners=2pt, line width=0.58pt] (5.10,0.68) rectangle (8.75,2.35);
+  \node[fill=mPriHeader, text=mPriDark, rounded corners=1.2pt, inner sep=1.6pt, anchor=west,
+        font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont] at (5.22,2.14) {Redistribute Credit};
+  \node[font=\sffamily\fontsize{5.4}{6.2}\selectfont, text=mInk] at (6.92,1.82) {$P_i = \sum_k w_k x_{i,k}$};
+  % Proportional stacked penalty bar
+  \fill[mAlertFill, draw=mAlertLine, line width=0.5pt] (5.55,1.38) rectangle (6.75,1.58);
+  \fill[mWarmFill, draw=mWarmLine, line width=0.5pt] (6.75,1.38) rectangle (8.30,1.58);
+  \node[font=\sffamily\bfseries\fontsize{4.9}{5.5}\selectfont, text=mAlertDark] at (6.15,1.48) {$w_1 x_1$};
+  \node[font=\sffamily\bfseries\fontsize{4.9}{5.5}\selectfont, text=mWarmDark] at (7.52,1.48) {$w_2 x_2$};
+  % Timeline spikes
+  \draw[mSpine, line width=0.6pt] (5.45,0.88) -- (8.45,0.88);
+  \fill[mAlertFill, draw=mAlertDark, line width=0.45pt] (6.10,0.88) rectangle (6.34,1.18);
+  \fill[mWarmFill, draw=mWarmDark, line width=0.45pt] (7.65,0.88) rectangle (7.89,1.28);
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mMuted] at (6.22,0.77) {$t_2$};
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mMuted] at (7.77,0.77) {$t_4$};
+
+  % Policy Update card (Right-Bottom)
+  \fill[mCanvas, draw=mPriBorder, rounded corners=2pt, line width=0.58pt] (9.20,0.68) rectangle (12.15,2.35);
+  \node[fill=mPriHeader, text=mPriDark, rounded corners=1.2pt, inner sep=1.6pt, anchor=west,
+        font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont] at (9.32,2.14) {Step-Level Update};
+  \milTrajectoryChain{9.48}{1.65}{4}{0.52}{2}{1}
+  \milTrajectoryChain{9.48}{1.28}{4}{0.52}{2,4}{0}
+  \node[font=\sffamily\fontsize{5.1}{5.8}\selectfont, text=mPriDark] at (10.68,0.88) {Push tokens $\uparrow$ better / $\downarrow$ worse};
+
+  \milAgentBot[0.80]{(12.68,1.52)}
+  \node[font=\sffamily\bfseries\fontsize{5.3}{6.0}\selectfont, text=mPriDark] at (12.68,1.08) {New $\theta$};
+
+  % Flow arrows inside Stage II
+  \draw[mil flow, draw=mPriLine] (1.28,1.52) -- (1.68,1.52);
+  \draw[mil flow, draw=mPriLine] (4.65,1.52) -- (5.10,1.52);
+  \draw[mil flow, draw=mPriLine] (8.75,1.52) -- (9.20,1.52);
+  \draw[mil flow, draw=mPriLine] (12.15,1.52) -- (12.42,1.52);
+
+  % --- Center Overlapping Cross-Stage Bridge Card (§2.3) ---
+  \fill[mWarmBg, draw=mWarmLine, rounded corners=2.4pt, line width=0.82pt] (4.80,2.75) rectangle (9.80,4.28);
+  \node[font=\sffamily\bfseries\fontsize{6.3}{7.0}\selectfont, text=mWarmDark, anchor=west] at (4.96,4.05) {Bridge: Price Errors from Outcomes};
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=mWarmLine, anchor=east] at (9.65,4.05) {\S 2.3};
+  \milTrajectoryChain{5.10}{3.56}{4}{0.44}{2}{1}
+  \milTrajectoryChain{5.10}{3.20}{4}{0.44}{2,4}{0}
+  % Horizontal error price bars
+  \fill[mAlertFill, draw=mAlertLine, line width=0.45pt] (7.45,3.54) rectangle (8.30,3.70);
+  \fill[mWarmFill, draw=mWarmLine, line width=0.45pt] (7.45,3.26) rectangle (9.25,3.42);
+  \fill[mSecFill, draw=mSecLine, line width=0.45pt] (7.45,2.98) rectangle (8.60,3.14);
+  \node[font=\sffamily\bfseries\fontsize{5.0}{5.6}\selectfont, text=mMuted, anchor=east] at (7.40,3.62) {$w_1$};
+  \node[font=\sffamily\bfseries\fontsize{5.0}{5.6}\selectfont, text=mMuted, anchor=east] at (7.40,3.34) {$w_2$};
+  \node[font=\sffamily\bfseries\fontsize{5.0}{5.6}\selectfont, text=mMuted, anchor=east] at (7.40,3.06) {$w_3$};
+
+  % Bridge feed down to Redistribute card
+  \draw[mil flow, draw=mWarmLine, line width=0.80pt] (7.10,2.75) -- (7.10,2.35);
+
+  % Outer Dashed Feedback Loop ("Next batch")
+  \draw[mil guide, draw=mPriDark, line width=0.72pt]
+    (12.68,0.88) -- (12.68,0.12) -- (0.24,0.12) -- (0.24,2.70) -- (0.66,2.70);
+  \node[fill=mCanvas, inner sep=1.8pt, font=\sffamily\bfseries\fontsize{5.5}{6.2}\selectfont, text=mPriDark]
+    at (6.60,0.12) {Next training batch};
+\end{tikzpicture}
+\end{document}

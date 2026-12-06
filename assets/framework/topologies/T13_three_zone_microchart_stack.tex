@@ -1,0 +1,99 @@
+% T13_three_zone_microchart_stack.tex — Borderless Soft-Tint 3-Zone Layout + Embedded Micro-Charts + Vector Pillars
+% Inspired by ref_07: Left Agent Loop | Center 3 Stacked Micro-Chart Cards | Right Parallel Vector Pillars -> Loss.
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_slate_blue}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % --- Zone 1 (Left ~22%, Soft Borderless Tint): Multi-Turn Agent Loop ---
+  \fill[mBaseBg, rounded corners=4pt] (0.0,0.65) rectangle (2.95,5.35);
+  \node[font=\sffamily\bfseries\fontsize{7.4}{8.2}\selectfont, text=mBaseDark] at (1.48,5.08) {Agent Loop};
+  \milModuleBox{pr}{at (1.48,4.35)}{2.42cm}{0.76cm}{mCanvas}{mBaseLine}{mInk}{\textbf{Task Prompt}\\[-1pt]\fontsize{5.1}{5.8}\selectfont\color{mMuted}Env instructions}
+  \node[fill=mCanvas, draw=mBaseLine, rounded corners=1.4pt, inner sep=1.8pt,
+        font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mBaseDark] (t1) at (1.48,3.60) {Turn 1};
+  \fill[mCanvas, draw=mBaseLine, rounded corners=2.4pt, line width=0.60pt] (0.28,2.10) rectangle (2.68,3.25);
+  \milGlobeEnv[0.72]{(0.62,2.92)}
+  \node[fill=mBaseBg, draw=mBaseLine, rounded corners=1.2pt, minimum width=1.45cm, inner sep=1.5pt,
+        font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mBaseDark] at (1.72,2.92) {Observation};
+  \node[fill=mBaseBg, draw=mBaseLine, rounded corners=1.2pt, minimum width=1.45cm, inner sep=1.5pt,
+        font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mBaseDark] at (1.12,2.42) {Action};
+  \milAgentBot[0.72]{(2.30,2.42)}
+  \node[font=\sffamily\bfseries\fontsize{5.4}{5.4}\selectfont, text=mBaseDark] at (1.48,1.82) {$\vdots$};
+  \node[fill=mCanvas, draw=mBaseLine, rounded corners=1.4pt, inner sep=1.8pt,
+        font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mBaseDark] (tk) at (1.48,1.50) {Turn $K$};
+  \milModuleBox{trj}{at (1.48,0.95)}{2.42cm}{0.42cm}{mPriHeader}{mPriLine}{mPriDark}{\textbf{Trajectory $\tau_k$}}
+  \draw[mil flow, draw=mBaseLine] (pr.south) -- (t1.north);
+  \draw[mil flow, draw=mBaseLine] (t1.south) -- (1.48,3.25);
+  \draw[mil flow, draw=mBaseLine] (tk.south) -- (trj.north);
+
+  % --- Zone 2 (Center ~52%, Soft Borderless Tint): 3 Stacked Micro-Chart Cards ---
+  \fill[mPriBg, rounded corners=4pt] (3.30,0.65) rectangle (10.10,5.35);
+  \node[font=\sffamily\bfseries\fontsize{7.4}{8.2}\selectfont, text=mPriDark] at (6.70,5.08) {Core Signal-Processing Stack};
+
+  % Card 1 (Top): Exponential-Decay Weights
+  \fill[mCanvas, draw=mPriLine, rounded corners=2.4pt, line width=0.62pt] (3.55,3.58) rectangle (9.85,4.82);
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=mPriDark, anchor=west] at (3.72,4.60) {1. Consistency Assessment \& Decay Weights $\alpha^j$};
+  \milTokenStrip{3.82}{3.86}{6}{0.34}{0.32}{}
+  \node[font=\sffamily\fontsize{5.1}{5.8}\selectfont, text=mMuted] at (5.00,3.72) {Token gaps $\delta_t, \delta_{t+1}, \dots$};
+  \node[font=\sffamily\bfseries\fontsize{7.5}{8.0}\selectfont, text=mPriDark] at (6.52,4.08) {$\times$};
+  \milMicroDecayBars{6.98}{3.72}{2.45}{0.72}{mPriFill}{mPriLine}
+
+  % Card 2 (Middle): Adaptive Window via Variance Bell Curve
+  \fill[mCanvas, draw=mPriLine, rounded corners=2.4pt, line width=0.62pt] (3.55,2.18) rectangle (9.85,3.42);
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=mPriDark, anchor=west] at (3.72,3.20) {2. Adaptive Aggregation via Variance};
+  % Mini line plot on left
+  \draw[mSpine, line width=0.45pt] (3.82,2.46) -- (5.95,2.46) (3.82,2.46) -- (3.82,3.04);
+  \draw[mSecLine, line width=0.85pt] (3.92,2.58) -- (4.42,2.94) -- (4.92,2.68) -- (5.42,2.90) -- (5.85,2.74);
+  \node[font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted] at (4.88,2.31) {Gap sequence};
+  \draw[mil flow, draw=mPriLine] (6.15,2.72) -- (6.65,2.72);
+  % Micro Gaussian bell curve on right
+  \milMicroGaussian{6.95}{2.46}{2.55}{0.60}{mSecFill}{mSecLine}
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mSecDark] at (8.22,2.31) {Low var $\to$ short $\cdot$ High var $\to$ long};
+
+  % Card 3 (Bottom): Trend Modulation + Continuous Sigmoid Gate
+  \fill[mCanvas, draw=mPriLine, rounded corners=2.4pt, line width=0.62pt] (3.55,0.82) rectangle (9.85,2.02);
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=mPriDark, anchor=west] at (3.72,1.80) {3. Trend Modulation \& Continuous Gating};
+  % Trend arrows
+  \draw[mPriLine, densely dashed, line width=0.78pt, ->] (3.85,1.08) -- (5.15,1.52)
+    node[midway, above=1pt, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=mPriDark] {$\uparrow$ keep};
+  \draw[mAlertLine, densely dashed, line width=0.78pt, ->] (3.85,1.52) -- (5.15,1.08)
+    node[midway, below=1pt, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=mAlertDark] {$\downarrow$ suppress};
+  \draw[mil flow, draw=mPriLine] (5.38,1.30) -- (5.82,1.30);
+  % Weight gradient strip
+  \foreach \i/\sh in {0/85, 1/65, 2/45, 3/25}{\fill[mPriLine!\sh!mPriBg] ({5.95+\i*0.30},1.18) rectangle ({6.25+\i*0.30},1.44);}
+  \node[font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted] at (6.55,1.04) {$w_{k,1} \dots w_{k,n}$};
+  % Micro Sigmoid Gate
+  \milMicroSigmoid{7.58}{1.02}{1.90}{0.66}{mPriDark}
+  \node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mPriDark, anchor=west] at (7.74,1.58) {$\sigma(\cdot)$};
+
+  % --- Zone 3 (Right ~24%, Soft Borderless Tint): Parallel Vector Pillars ---
+  \fill[mWarmBg, rounded corners=4pt] (10.45,0.65) rectangle (13.60,5.35);
+  \node[font=\sffamily\bfseries\fontsize{7.4}{8.2}\selectfont, text=mWarmDark] at (12.02,5.08) {Group RL};
+  \milModuleBox{trw}{at (12.02,4.48)}{2.74cm}{0.44cm}{mCanvas}{mWarmLine}{mWarmDark}{\hspace{10pt}\textbf{Trajectory Reward}}
+  \milTrophy[0.60]{(10.86,4.48)}
+
+  \milVectorPillar{10.68}{2.12}{0.78}{1.95}{mSecBg}{mSecLine}{mSecDark}{\tau}
+  \milVectorPillar{11.63}{2.12}{0.78}{1.95}{mPriBg}{mPriLine}{mPriDark}{R}
+  \milVectorPillar{12.58}{2.12}{0.78}{1.95}{mAlertBg}{mAlertLine}{mAlertDark}{A}
+  \node[font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted] at (11.07,1.94) {Traj.};
+  \node[font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted] at (12.02,1.94) {Reward};
+  \node[font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted] at (12.97,1.94) {Adv.};
+
+  \milModuleBox{tkadv}{at (12.02,1.12)}{2.62cm}{0.48cm}{mWarmFill}{mWarmLine}{mWarmDark}{\textbf{Token Advantage}}
+  \draw[mil flow, draw=mWarmLine] (12.02,1.80) -- (tkadv.north)
+    node[midway, right=2pt, font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mWarmDark] {broadcast};
+
+  % Horizontal connector between Zone 1 and Zone 2
+  \draw[mil flow, draw=mPriLine, line width=0.85pt] (2.95,3.00) -- (3.30,3.00);
+
+  % Bottom Combined Objective Equation
+  \draw[mil flow, draw=mPriLine, line width=0.85pt] (6.70,0.82) -- (6.70,0.28) -- (7.55,0.28);
+  \draw[mil flow, draw=mWarmLine, line width=0.85pt] (12.02,0.88) -- (12.02,0.28) -- (11.45,0.28);
+  \node[fill=mCanvas, draw=mSpine, rounded corners=2pt, inner sep=3pt,
+        font=\sffamily\bfseries\fontsize{6.6}{7.4}\selectfont, text=mInk]
+    at (9.50,0.28) {$\mathcal{L}_{\text{total}} = \lambda \mathcal{L}_{\text{distill}} + \mathcal{L}_{\text{RL}}$};
+\end{tikzpicture}
+\end{document}

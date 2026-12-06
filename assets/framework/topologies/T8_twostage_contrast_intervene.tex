@@ -1,0 +1,100 @@
+% T8_twostage_contrast_intervene.tex — Two-Stage Dashed Split (Extraction | Downstream Intervention)
+% Inspired by ref_01 & ref_02: hatched visual vs. solid textual tokens + unified bottom legend bar.
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_lavender_teal}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % Stage headers + vertical dashed divider
+  \node[font=\sffamily\bfseries\fontsize{8.0}{9.0}\selectfont, text=mInk] at (4.55,4.92) {Stage I: Contrastive Direction Extraction};
+  \node[font=\sffamily\bfseries\fontsize{8.0}{9.0}\selectfont, text=mInk] at (11.55,4.92) {Stage II: Downstream Intervention};
+  \draw[mSpine, dashed, line width=0.85pt] (9.35,0.65) -- (9.35,4.78);
+
+  % --- Stage I Left: Contrastive Pairs ---
+  \fill[mPriBg, draw=mPriBorder, dashed, rounded corners=2.4pt, line width=0.62pt] (0.0,2.78) rectangle (2.95,4.45);
+  \node[font=\sffamily\bfseries\fontsize{5.9}{6.7}\selectfont, text=mPriDark, anchor=west] at (0.12,4.24) {Visual Contrast Pair};
+  \milModuleBox{vp}{at (0.80,3.45)}{1.25cm}{0.96cm}{mSecBg}{mSecLine}{mSecDark}{\textbf{Pos. $I^+$}}
+  \milModuleBox{vn}{at (2.18,3.45)}{1.25cm}{0.96cm}{mWarmBg}{mWarmLine}{mWarmDark}{\textbf{Neg. $I^-$}}
+
+  \fill[mPriBg, draw=mPriBorder, dashed, rounded corners=2.4pt, line width=0.62pt] (0.0,0.82) rectangle (2.95,2.48);
+  \node[font=\sffamily\bfseries\fontsize{5.9}{6.7}\selectfont, text=mPriDark, anchor=west] at (0.12,2.28) {Textual Contrast Pair};
+  \milModuleBox{tp}{at (0.80,1.48)}{1.25cm}{0.96cm}{mSecBg}{mSecLine}{mSecDark}{\textbf{Pos. $T^+$}}
+  \milModuleBox{tn}{at (2.18,1.48)}{1.25cm}{0.96cm}{mWarmBg}{mWarmLine}{mWarmDark}{\textbf{Neg. $T^-$}}
+
+  % --- Stage I Center: Shared Decoder ---
+  \fill[mPanelBg, draw=mBaseLine, rounded corners=2.6pt, line width=0.68pt] (3.35,0.82) rectangle (5.25,4.45);
+  \node[font=\sffamily\bfseries\fontsize{6.6}{7.4}\selectfont, text=mBaseDark] at (4.30,4.22) {Base Decoder};
+  \milModuleBox{dtop}{at (4.30,3.62)}{1.48cm}{0.44cm}{mCanvas}{mRule}{mMuted}{Layer $\ell{+}1$}
+  \fill[mCanvas, draw=mBaseLine, rounded corners=1.8pt, line width=0.58pt] (3.56,1.88) rectangle (5.04,3.26);
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.4}\selectfont, text=mInk] at (4.30,3.04) {Layer $\ell$: FFN};
+  \node[mil card, fill=mBaseBg, draw=mBaseLine, minimum width=1.22cm, minimum height=0.34cm,
+        font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mBaseDark] at (4.30,2.56) {MHSA};
+  \fill[mPriHeader, draw=mPriLine, densely dashed, rounded corners=1.2pt, line width=0.55pt] (3.66,1.98) rectangle (4.94,2.30);
+  \node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mPriDark] at (4.30,2.14) {$Q\;\;K\;\;V$};
+  \milModuleBox{dbot}{at (4.30,1.28)}{1.48cm}{0.44cm}{mCanvas}{mRule}{mMuted}{Layer $\ell{-}1$}
+
+  % --- Stage I Right: Dual Direction Extraction (Hatched Visual vs Solid Textual) ---
+  \fill[mSecBg, draw=mSecBorder, dashed, rounded corners=2.4pt, line width=0.62pt] (5.68,2.78) rectangle (9.05,4.45);
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.6}\selectfont, text=mSecDark, anchor=west] at (5.80,4.24) {Visual Direction (Hatched KV)};
+  \foreach \k in {0,1,2}{\milHatchedToken{5.85+\k*0.38}{3.58}{0.28}{mSecFill}{mSecDark}}
+  \foreach \k in {0,1,2}{\milHatchedToken{5.85+\k*0.38}{3.02}{0.28}{mWarmFill}{mWarmDark}}
+  \milModuleBox{sub1}{at (7.60,3.44)}{0.95cm}{0.88cm}{mAlertBg}{mAlertLine}{mAlertDark}{\textbf{Diff}\\[-1pt]$\Delta_v$}
+  \milHatchedToken{8.52}{3.30}{0.32}{mAlertFill}{mAlertDark}
+  \draw[mil flow, draw=mSecLine] (6.95,3.72) -- (7.12,3.62);
+  \draw[mil flow, draw=mWarmLine] (6.95,3.16) -- (7.12,3.26);
+  \draw[mil flow, draw=mAlertLine] (8.08,3.44) -- (8.48,3.44);
+
+  \fill[mSecBg, draw=mSecBorder, dashed, rounded corners=2.4pt, line width=0.62pt] (5.68,0.82) rectangle (9.05,2.48);
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.6}\selectfont, text=mSecDark, anchor=west] at (5.80,2.28) {Textual Direction (Solid KV)};
+  \foreach \k in {0,1,2}{\milSolidToken{5.85+\k*0.38}{1.62}{0.28}{mSecFill}{mSecDark}}
+  \foreach \k in {0,1,2}{\milSolidToken{5.85+\k*0.38}{1.06}{0.28}{mWarmFill}{mWarmDark}}
+  \milModuleBox{sub2}{at (7.60,1.48)}{0.95cm}{0.88cm}{mAlertBg}{mAlertLine}{mAlertDark}{\textbf{Diff}\\[-1pt]$\Delta_t$}
+  \milSolidToken{8.52}{1.34}{0.32}{mAlertFill}{mAlertDark}
+  \draw[mil flow, draw=mSecLine] (6.95,1.76) -- (7.12,1.66);
+  \draw[mil flow, draw=mWarmLine] (6.95,1.20) -- (7.12,1.30);
+  \draw[mil flow, draw=mAlertLine] (8.08,1.48) -- (8.48,1.48);
+
+  \draw[mil flow] (2.95,3.55) -- (3.35,3.55);
+  \draw[mil flow] (2.95,1.65) -- (3.35,1.65);
+  \draw[mil flow] (5.25,3.55) -- (5.68,3.55);
+  \draw[mil flow] (5.25,1.65) -- (5.68,1.65);
+
+  % --- Stage II Right: Prefill KV Intervention + Output Contrast ---
+  \fill[mPriBg, draw=mPriLine, dashed, rounded corners=2.4pt, line width=0.68pt] (9.65,2.52) rectangle (13.45,4.45);
+  \node[font=\sffamily\bfseries\fontsize{5.9}{6.7}\selectfont, text=mPriDark, anchor=west] at (9.78,4.24) {Prefill KV Intervention};
+  \foreach \k in {0,1}{\milHatchedToken{9.95+\k*0.38}{3.62}{0.28}{mBaseFill}{mBaseDark}}
+  \foreach \k in {0,1}{\milSolidToken{11.02+\k*0.38}{3.62}{0.28}{mBaseFill}{mBaseDark}}
+  \milHatchedToken{10.14}{2.72}{0.28}{mAlertFill}{mAlertDark}
+  \milSolidToken{11.21}{2.72}{0.28}{mAlertFill}{mAlertDark}
+  \draw[mil guide, draw=mAlertDark] (10.28,3.04) -- (10.28,3.58);
+  \draw[mil guide, draw=mAlertDark] (11.35,3.04) -- (11.35,3.58);
+  \node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mAlertDark] at (10.82,3.30) {\emph{Intervene}};
+
+  % Output comparison card (Hallucinated vs Grounded)
+  \node[mil card, fill=mCanvas, draw=mRule, minimum width=1.36cm, minimum height=1.35cm, anchor=west, align=left,
+        font=\sffamily\fontsize{5.0}{6.0}\selectfont] at (11.96,3.44) {%
+    \textbf{Base:}\\[-1pt]\color{mAlertDark}halluc. $\times$\\[3pt]
+    \textbf{Ours:}\\[-1pt]\color{mSecDark}grounded $\checkmark$};
+
+  \milModuleBox{inf}{at (11.55,1.88)}{3.80cm}{0.56cm}{mBaseBg}{mBaseLine}{mBaseDark}{\textbf{Frozen LVLM} (Prefill + Decode)}
+  \milModuleBox{qry}{at (11.55,1.08)}{3.80cm}{0.50cm}{mCanvas}{mRule}{mMuted}{Test Image + User Prompt + $(\Delta_v, \Delta_t)$}
+  \draw[mil flow] (qry.north) -- (inf.south);
+  \draw[mil guide, draw=mPriLine] (inf.north) -- (11.55,2.52);
+
+  % --- Unified Bottom Horizontal Modality Legend Bar ---
+  \fill[mPanelBg, draw=mRule, rounded corners=2pt, line width=0.52pt] (0.0,0.0) rectangle (13.45,0.48);
+  \milHatchedToken{0.35}{0.12}{0.24}{mBaseFill}{mBaseDark}
+  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=mInk, anchor=west] at (0.68,0.24) {Visual KV Cache};
+  \milSolidToken{2.95}{0.12}{0.24}{mBaseFill}{mBaseDark}
+  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=mInk, anchor=west] at (3.28,0.24) {Textual KV Cache};
+  \milHatchedToken{5.65}{0.12}{0.24}{mAlertFill}{mAlertDark}
+  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=mInk, anchor=west] at (5.98,0.24) {Visual Direction $\Delta_v$};
+  \milSolidToken{8.65}{0.12}{0.24}{mAlertFill}{mAlertDark}
+  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=mInk, anchor=west] at (8.98,0.24) {Textual Direction $\Delta_t$};
+  \milSolidToken{11.60}{0.12}{0.24}{mSecFill}{mSecDark}
+  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=mInk, anchor=west] at (11.93,0.24) {Pos. / Neg.};
+\end{tikzpicture}
+\end{document}
