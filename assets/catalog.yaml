@@ -76,6 +76,10 @@ framework:
         - milMicroDecayBars
         - milMicroGaussian
         - milFooterStrip
+        - milDashedBreakPanel
+        - milWeightStack
+        - milProgressPill
+        - milMicroUcurve
     - id: svg_starter
       path: framework/primitives/svg_defs_template.svg
       backend: svg
@@ -146,6 +150,11 @@ framework:
       backend: tikz
       tags: [three-zone, borderless-tint, agent-loop, micro-charts, gaussian, decay-bars, sigmoid, vector-pillars, grpo]
       summary: "Borderless soft-tint 3-zone layout: Left Agent Loop | Center 3 stacked micro-chart cards | Right parallel τ/R/A vector pillars -> combined loss"
+    - id: T14_nested_loop_dual_unpack
+      path: framework/topologies/T14_nested_loop_dual_unpack.tex
+      backend: tikz
+      tags: [nested-loop, outer-inner, weight-editing, break-in-header, section-anchors, weight-stack, progress-bar, dual-unpack, u-curve]
+      summary: "Nested outer evolutionary + inner internalization loops with generation-by-generation stacked weights, break-in §X.Y headers, and dual bottom unpack panels ① & ②"
   references:
     - id: ref_01_twostage_contrastive_kv
       path: framework/references/ref_01_twostage_contrastive_kv.jpg
@@ -182,6 +191,11 @@ framework:
       maps_to: [T13_three_zone_microchart_stack]
       tags: [three-zone, agent-loop, decay-bars, gaussian, trend-gating, vector-pillars, grpo]
       summary: "Borderless 3-zone layout (Agent Loop | 3 stacked white micro-chart cards | τ/R/A GRPO pillars) converging into combined loss"
+    - id: ref_08_nested_loop_dual_unpack
+      path: framework/references/ref_08_nested_loop_dual_unpack.jpg
+      maps_to: [T14_nested_loop_dual_unpack]
+      tags: [nested-loop, break-in-header, weight-stack, progress-bar, dual-unpack, rank-r, u-curve, section-anchors]
+      summary: "Nested recursive outer/inner loops with generation-by-generation checkpoint stacks + dual bottom dashed unpack panels (§4.1–§4.3)"
 
 experiments:
   - id: E1_scaling_curves

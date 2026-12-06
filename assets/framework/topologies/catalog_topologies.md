@@ -1,6 +1,6 @@
-# Framework Diagram Topology Catalog (`T1`–`T13`)
+# Framework Diagram Topology Catalog (`T1`–`T14`)
 
-Never force every paper into one skeleton. Match the paper's actual core mechanism to one (or a clean hybrid of two) of these **13 distinct topologies**, inspect visual exemplars in [`../references/`](../references/README.md), and confirm layout + micro-adaptations + theme (`../../themes/theme_*.tex`) with the user before coding.
+Never force every paper into one skeleton. Match the paper's actual core mechanism to one (or a clean hybrid of two) of these **14 distinct topologies**, inspect visual exemplars in [`../references/`](../references/README.md), and confirm layout + micro-adaptations + theme (`../../themes/theme_*.tex`) with the user before coding.
 
 | ID | Topology | Best Paper Mechanisms | Key Visual Differentiator |
 | :--- | :--- | :--- | :--- |
@@ -16,7 +16,8 @@ Never force every paper into one skeleton. Match the paper's actual core mechani
 | **`T10`** | [Two-Tier Stacked Loop + Overlapping Bridge](./T10_stacked_loop_with_bridge.tex) | Multi-stage RL / diagnosis / credit pricing with shared weights | Top & bottom bands with `§X.Y` section anchors, center overlapping bridge card, worked step example, outer dashed `Next batch` loop (`ref_04`). |
 | **`T11`** | [Three-Column Dashed Evolution Loop](./T11_three_column_evolution_loop.tex) | Agent safety/harness evolution, iterative self-improvement | 3 equal-height dashed pastel vertical columns (`Interaction | Evolution | Optimization`) closed by a full-width bottom return arrow (`ref_05`). |
 | **`T12`** | [Sandwich: Top Macro Strip + Dual Workspace + Footer](./T12_header_dual_workspace_footer.tex) | Complex dual-module algorithms (alignment + credit assignment) | Compact macro pipeline header + two accent-bar (`┃ Title`) workspaces (heatmap, span curve, tree) + bottom policy loss + right return loop (`ref_06`). |
-| **`T13`** | [Borderless 3-Zone + Micro-Chart Stack + Vector Pillars](./T13_three_zone_microchart_stack.tex) | Multi-turn RL / GRPO + continuous signal-processing distillation | Borderless pastel 3-zone split (Agent loop | 3 white micro-chart cards: decay bars, Gaussian, sigmoid | `τ/R/A` vertical pillars → combined loss) (`ref_07`). |
+| **`T13`** | [Borderless 3-Zone + Micro-Chart Stack + Vector Pillars](./T13_three_zone_microchart_stack.tex) | Multi-turn RL / GRPO + continuous signal-processing distillation | Borderless pastel 3-zone split (Agent loop \| 3 white micro-chart cards: decay bars, Gaussian, sigmoid \| `τ/R/A` vertical pillars → combined loss) (`ref_07`). |
+| **`T14`** | [Nested Outer/Inner Loop + Dual Side-by-Side Unpack](./T14_nested_loop_dual_unpack.tex) | Recursive self-improvement, weight editing / internalization, dual-timescale outer–inner loops | Break-in dashed editorial headers (`§4.1–§4.3` + italic subtitles), generation-by-generation stacked weight cakes + rising progress bars, nested inner/outer loops, and bottom dual unpack panels ① & ② (`ref_08`). |
 
 ## Hybrid Mixing Examples (Encouraged!)
 - **Compact Multimodal Steering Teaser**: Left backbone with hatched visual / solid textual tokens (`T8`) + two exact-origin zoom panels (`T3` / `ref_02`).

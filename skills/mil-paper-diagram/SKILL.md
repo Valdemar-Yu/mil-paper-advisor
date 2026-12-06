@@ -4,7 +4,7 @@ description: >-
   Human-in-the-loop scientific framework diagram, Page-1 teaser & conceptual schematic
   co-designer ("电子美编 · 框架图与Teaser") for top-tier AI/CV/ML papers (CVPR, ICCV, ECCV,
   ICML, NeurIPS, ICLR). Breaks cookie-cutter templates by matching each paper's real
-  mechanism to 13+ combinable layout topologies, a curated visual reference gallery,
+  mechanism to 14+ combinable layout topologies, a curated visual reference gallery,
   5 parameterized 3-tier soft pastel themes, and a shared GitHub-hosted asset library (`mil-paper-assets`), while ALWAYS presenting a
   visual design proposal and proactively asking the user about ambiguous or high-leverage
   details before writing TikZ/SVG code and running render-then-verify QA. Part of the
@@ -28,7 +28,7 @@ Whenever creating a new diagram or making a **major structural edit** (changing 
 
 1. **Mechanism → Topology Match (Never Default Blindly)**:
    - Read `../mil-paper-assets/assets/framework/topologies/catalog_topologies.md`, `../mil-paper-assets/assets/framework/references/README.md`, and `../mil-paper-assets/assets/catalog.yaml`.
-   - Recommend the **best-fit topology** (or hybrid combination of 2 topologies) across all **13 templates (`T1`–`T13`)** and **7 visual references (`ref_01`–`ref_07`)** for *this* paper's real mechanism — e.g., Linear Pipeline (`T1`), Dual-Branch (`T2`), Macro-Micro Zoom (`T3`), Streaming Loop (`T4`), Routing/Pruning Tree (`T5`), Pyramid (`T6`), Train-Infer Lifecycle (`T7`), Two-Stage Contrast/Intervene (`T8`), Init Sidebar + Workspace + Objective (`T9`), Two-Tier Stacked Loop + Bridge + `§` Tags (`T10`), 3-Column Dashed Evolution Loop (`T11`), Sandwich Header + Dual Workspace + Footer (`T12`), or Borderless 3-Zone Micro-Chart Stack + Vector Pillars (`T13`) — plus 1 distinct alternative if close, and explain how you will **micro-adapt** it to the paper's domain.
+   - Recommend the **best-fit topology** (or hybrid combination of 2 topologies) across all **14 templates (`T1`–`T14`)** and **8 visual references (`ref_01`–`ref_08`)** for *this* paper's real mechanism — e.g., Linear Pipeline (`T1`), Dual-Branch (`T2`), Macro-Micro Zoom (`T3`), Streaming Loop (`T4`), Routing/Pruning Tree (`T5`), Pyramid (`T6`), Train-Infer Lifecycle (`T7`), Two-Stage Contrast/Intervene (`T8`), Init Sidebar + Workspace + Objective (`T9`), Two-Tier Stacked Loop + Bridge + `§` Tags (`T10`), 3-Column Dashed Evolution Loop (`T11`), Sandwich Header + Dual Workspace + Footer (`T12`), Borderless 3-Zone Micro-Chart Stack + Vector Pillars (`T13`), or Nested Outer/Inner Loop + Dual Side-by-Side Unpack (`T14`) — plus 1 distinct alternative if close, and explain how you will **micro-adapt** it to the paper's domain.
 2. **Theme & Asset Reuse Plan**:
    - Recommend 1 of the 5 synced 3-tier soft pastel themes in `../mil-paper-assets/assets/themes/` (`sage`, `slate_blue`, `terracotta`, `lavender_teal`, `monochrome_accent`) suited to the paper's topic (or match the paper's already-locked theme), and list the exact icons/primitives to reuse from `assets/framework/` and `assets/custom/framework/`.
 3. **Proactive Detail Questions (3–5 Concrete Decisions with Your Recommendations)**:

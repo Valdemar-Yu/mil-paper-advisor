@@ -1,0 +1,201 @@
+% T14_nested_loop_dual_unpack.tex — Nested Outer/Inner Evolutionary Loop + Dual Side-by-Side Unpack Panels
+% Inspired by ref_08: inline break-in dashed panel headers with §X.Y & italic subtitles, isometric weight stacks
+% with rising progress meters, nested outer/inner loops, and paired bottom unpack cards (① & ②).
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_slate_blue}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % Helper numbered pill badges matching ① / ② style
+  \newcommand{\numBadge}[3]{%
+    \node[circle, fill=#2, text=white, inner sep=1.1pt, font=\sffamily\bfseries\fontsize{5.2}{5.2}\selectfont] at #1 {#3};
+  }
+
+  % ===========================================================================
+  % TOP PANEL (~54% height): Nested Outer Evolutionary Loop + Inner Update Loop
+  % ===========================================================================
+  \milDashedBreakPanel{0.0}{2.60}{13.75}{6.12}{mSlateLine}{mInk}{%
+    \textbf{Outer Recursive Framework} \textbf{\color{mMuted}\S 4.1} $\cdot$ \emph{\color{mMuted}Fast Search Finds Gain, Slow Weights Keep It}}
+
+  % Top-right tiny inline legend tucked into upper border
+  \node[fill=mCanvas, inner xsep=3pt, anchor=east, font=\sffamily\fontsize{5.1}{5.8}\selectfont, text=mMuted]
+    at (13.48,6.12) {%
+      \textcolor{mBaseLine}{\rule{5pt}{4pt}}\,Base Block\enspace
+      \textcolor{mAlertLine}{\rule{5pt}{4pt}}\,Weight Edit};
+
+  % --- Top Row Flow (Left -> Right) ---
+  \milWeightStack{0.28}{5.00}{4}{1}
+  \node[font=\sffamily\fontsize{5.2}{5.8}\selectfont, text=mMuted] at (0.56,5.74) {Weights $\theta_n$};
+  \node[mil card, fill=mCanvas, draw=mAlertLine!75, minimum width=0.40cm, minimum height=0.38cm,
+        font=\sffamily\fontsize{5.2}{5.8}\selectfont, text=mInk] (c1) at (1.18,5.22) {$c_1$};
+  \node[mil card, fill=mCanvas, draw=mAlertLine!75, minimum width=0.40cm, minimum height=0.38cm,
+        font=\sffamily\fontsize{5.2}{5.8}\selectfont, text=mInk] (c2) at (1.66,5.22) {$c_2$};
+
+  \draw[mil flow, draw=mAlertLine] (1.92,5.22) -- (2.36,5.22);
+
+  % Proposer -> Acceptance Test
+  \milAgentBot[0.84]{(2.66,5.25)}
+  \node[font=\sffamily\bfseries\fontsize{5.3}{6.0}\selectfont, text=mInk] at (2.66,4.84) {Proposer};
+  \draw[mil flow, draw=mAlertLine] (2.94,5.22) -- (3.30,5.22);
+
+  \node[mil card, fill=mCanvas, draw=mRule, minimum width=1.45cm, minimum height=0.32cm,
+        font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted] (cand1) at (4.10,5.48) {Cand. A};
+  \milCrossBadge[0.52]{(5.02,5.48)}
+  \node[mil card, fill=mPriBg, draw=mPriLine, minimum width=1.45cm, minimum height=0.32cm,
+        font=\sffamily\bfseries\fontsize{5.0}{5.6}\selectfont, text=mPriDark] (cand2) at (4.10,5.08) {Cand. B ($c^*$)};
+  \milCheckBadge[0.52]{(5.02,5.08)}
+  \node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mInk] at (4.38,4.72) {Acceptance Test};
+
+  \draw[mil flow, draw=mAlertLine, line width=0.78pt] (5.24,5.22) -- (6.26,5.22)
+    node[midway, above=1.5pt, font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mAlertDark] {Accepted $c^*$};
+
+  % Teacher node feeding Inner Loop
+  \milAgentBot[0.84]{(6.58,5.25)}
+  \node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mInk] at (6.58,4.84) {Teacher $\theta_0{+}c^*$};
+  \draw[mil flow, draw=mAlertLine, line width=0.78pt] (6.88,5.22) -- (7.74,5.22)
+    node[midway, above=1.5pt, font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted] {Target};
+
+  % --- Inner Loop (Right Side): ① Module A -> ② Module B -> Decay Bars -> Student ---
+  \fill[mPriBg, draw=mPriLine, rounded corners=2.4pt, line width=0.68pt] (7.78,4.70) rectangle (9.62,5.76);
+  \numBadge{(8.04,5.54)}{mPriLine}{1}
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=mPriDark, anchor=west] at (8.22,5.54) {Module A};
+  \milKvCacheGrid{8.06}{4.82}{4}{0.28}{0.18}{2,3}
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mMuted] at (8.70,5.32) {Block gaps $g_\ell$};
+
+  \draw[mil flow, draw=mPriLine, line width=0.80pt] (9.62,5.22) -- (10.20,5.22);
+
+  \fill[mAlertBg, draw=mAlertLine, rounded corners=2.4pt, line width=0.68pt] (10.24,4.70) rectangle (12.04,5.76);
+  \numBadge{(10.50,5.54)}{mAlertLine}{2}
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=mAlertDark, anchor=west] at (10.68,5.54) {Module B};
+  \node[font=\sffamily\fontsize{5.1}{5.8}\selectfont, text=mAlertDark, align=center] at (11.14,5.04) {Low-rank edit\\few neurons};
+
+  % Updated weights theta_{n+1} on far right (cleanly inside border)
+  \draw[mil flow, draw=mAlertLine, line width=0.80pt] (12.04,5.22) -- (12.64,5.22)
+    node[midway, above=1.5pt, font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mAlertDark] {$e_n$};
+  \milWeightStack{12.74}{5.00}{3}{2}
+  \node[font=\sffamily\fontsize{5.1}{5.8}\selectfont, text=mMuted] at (13.02,5.74) {Weights $\theta_{n+1}$};
+
+  % Inner Loop Student + Decay Divergence Bars (clean vertical clearance from cycle arrow)
+  \milAgentBot[0.82]{(8.62,3.58)}
+  \node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mInk] at (8.62,3.16) {Student $\theta_0 \oplus e$};
+  \node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mPriDark] at (10.52,4.46) {Inner Loop $\cdot$ \normalfont\emph{Internalization}};
+  \milMicroDecayBars{9.58}{3.78}{1.95}{0.50}{mPriFill}{mPriLine}
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mMuted] at (10.55,3.64) {Divergence $\delta_j$ ($1 \dots J$)};
+
+  % Inner Loop cycle arrows (routed cleanly BELOW label at y=3.38)
+  \draw[mil flow, draw=mPriLine, line width=0.80pt] (8.62,3.88) -- (8.62,4.68)
+    node[midway, left=2pt, font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mMuted] {Response $y$};
+  \draw[mil flow, draw=mPriLine, line width=0.80pt] (11.82,4.68) -- (11.82,3.40) -- (8.98,3.40) -- (8.98,3.52);
+
+  % --- Generation-by-Generation Accumulation Strip (Cleanly separated from Outer Loop & Inner Loop) ---
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.4}\selectfont, text=mInk, anchor=west]
+    at (0.76,4.36) {Generation By Generation $\cdot$ \normalfont\emph{\color{mMuted}Edits Accumulate, Accuracy Rises}};
+
+  \milWeightStack{1.05}{3.56}{4}{0}
+  \node[font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted] at (1.33,3.30) {$\theta_{n-1}$};
+  \milProgressPill{1.00}{3.09}{0.66}{0.10}{0.32}{mPriLine}{mPriDark}
+
+  \draw[mil flow, draw=mAlertLine] (1.76,3.76) -- (2.78,3.76)
+    node[midway, above=2pt, fill=mCanvas, draw=mAlertLine!70, rounded corners=1.2pt, inner sep=1.4pt,
+         font=\sffamily\fontsize{4.8}{5.4}\selectfont, text=mAlertDark] {Edit $e_1$};
+
+  \milWeightStack{2.92}{3.56}{3}{1}
+  \node[font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted] at (3.20,3.30) {$\theta_n$};
+  \milProgressPill{2.87}{3.09}{0.66}{0.10}{0.56}{mPriLine}{mPriDark}
+
+  \draw[mil flow, draw=mAlertLine] (3.64,3.76) -- (4.66,3.76)
+    node[midway, above=2pt, fill=mCanvas, draw=mAlertLine!70, rounded corners=1.2pt, inner sep=1.4pt,
+         font=\sffamily\fontsize{4.8}{5.4}\selectfont, text=mAlertDark] {Edit $e_2$};
+
+  \milWeightStack{4.80}{3.56}{2}{2}
+  \node[font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted] at (5.08,3.30) {$\theta_{n+1}$};
+  \milProgressPill{4.75}{3.09}{0.66}{0.10}{0.78}{mPriLine}{mPriDark}
+
+  \draw[mil guide, draw=mAlertLine] (5.52,3.76) -- (6.36,3.76);
+
+  \milWeightStack{6.48}{3.56}{1}{3}
+  \node[font=\sffamily\bfseries\fontsize{5.0}{5.6}\selectfont, text=mPriDark] at (6.76,3.30) {Deployed $\theta_N$};
+  \milProgressPill{6.43}{3.09}{0.66}{0.10}{0.95}{mPriLine}{mPriDark}
+
+  % --- Full-Width Outer Evolutionary Return Arrow ---
+  \draw[mil flow, draw=mAlertLine, line width=0.90pt]
+    (13.02,4.85) -- (13.02,2.80) -- (0.56,2.80) -- (0.56,4.85);
+  \node[fill=mCanvas, inner xsep=3.5pt, font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mAlertDark]
+    at (6.80,2.80) {Outer Loop $\cdot$ \normalfont\emph{Next Generation Evolution}};
+
+  % ===========================================================================
+  % BOTTOM LEFT PANEL (~46% height): ① Module A Unpack (§4.2)
+  % ===========================================================================
+  \milDashedBreakPanel{0.0}{0.0}{6.68}{2.32}{mPriLine}{mPriDark}{%
+    \textbf{\color{mPriLine}(1) Module A} \textbf{\color{mMuted}\S 4.2} $\cdot$ \emph{\color{mMuted}Exact Per-Block Signal}}
+
+  % Paired Replay Matrices -> Block F_l -> Subtract (-) -> g_l
+  \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mInk, anchor=west] at (0.24,1.98) {Paired Replay \normalfont\emph{\color{mMuted}(Forward Only)}};
+  \milAttentionMatrix{0.34}{1.20}{0.14}
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mMuted] at (0.62,1.04) {With $c^*$};
+  \milAttentionMatrix{0.34}{0.32}{0.14}
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mMuted] at (0.62,0.16) {Mixed};
+
+  \milModuleBox{blk1}{at (1.76,1.48)}{0.95cm}{0.36cm}{mBaseBg}{mBaseLine}{mBaseDark}{Block $F_\ell$}
+  \milModuleBox{blk2}{at (1.76,0.60)}{0.95cm}{0.36cm}{mBaseBg}{mBaseLine}{mBaseDark}{Block $F_\ell$}
+  \draw[mil flow] (0.94,1.48) -- (blk1.west);
+  \draw[mil flow] (0.94,0.60) -- (blk2.west);
+
+  % Subtract circle
+  \node[circle, fill=mPriHeader, draw=mPriLine, line width=0.65pt, inner sep=1.2pt,
+        font=\sffamily\bfseries\fontsize{6.6}{6.6}\selectfont, text=mPriDark] (minus) at (2.80,1.04) {$-$};
+  \draw[mil flow, draw=mPriLine] (blk1.east) -| (minus.north);
+  \draw[mil flow, draw=mPriLine] (blk2.east) -| (minus.south);
+
+  % Right side of Bottom-Left: High-Dim Signal -> Low-Dim Update trajectory schematic
+  \draw[mil flow, draw=mPriLine, line width=0.78pt] (minus.east) -- (3.50,1.04)
+    node[midway, above=1.5pt, font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=mPriDark] {$g_\ell$};
+
+  \fill[mPriBg, draw=mPriBorder, rounded corners=2pt, line width=0.55pt] (3.52,0.22) rectangle (6.48,2.00);
+  \node[font=\sffamily\bfseries\fontsize{5.1}{5.8}\selectfont, text=mPriDark] at (5.00,1.82) {High-Dim Signal $\to$ Low-Dim Edit};
+  % Converging multi-round trajectory (clean separation between Teacher and Rank-r caption)
+  \draw[mPriLine, line width=0.92pt, ->] (3.92,1.50) -- (6.02,0.84);
+  \draw[mAlertLine, line width=0.86pt, ->] (6.02,0.84) -- (4.06,0.84);
+  \fill[mPriFill, draw=mPriDark, line width=0.6pt] (3.92,1.50) circle (0.07);
+  \fill[mAlertFill, draw=mAlertDark, line width=0.6pt] (4.06,0.84) circle (0.07);
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mPriDark, anchor=west] at (4.06,1.54) {Student};
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mAlertDark, anchor=south west] at (4.16,0.88) {Teacher};
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mAlertDark] at (5.00,0.44) {Rank-$r$ update $E_\ell$ ($J$ rounds)};
+
+  % ===========================================================================
+  % BOTTOM RIGHT PANEL (~46% height): ② Module B Unpack (§4.3)
+  % ===========================================================================
+  \milDashedBreakPanel{7.04}{0.0}{13.75}{2.32}{mAlertLine}{mAlertDark}{%
+    \textbf{\color{mAlertLine}(2) Module B} \textbf{\color{mMuted}\S 4.3} $\cdot$ \emph{\color{mMuted}Where, What \& How Strongly to Write}}
+
+  % Step 1: Site score eta(c) (cleanly inset inside left dashed border)
+  \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mInk] at (7.96,1.98) {Site $\eta(c)$};
+  \milModuleBox{site1}{at (7.96,1.42)}{1.40cm}{0.36cm}{mAlertBg}{mAlertLine}{mAlertDark}{\fontsize{5.4}{6.0}\selectfont High $\eta$ (MLP)}
+  \milProgressPill{7.26}{1.08}{1.40}{0.10}{0.82}{mAlertLine}{mAlertDark}
+  \milModuleBox{site2}{at (7.96,0.54)}{1.40cm}{0.36cm}{mBaseBg}{mBaseLine}{mBaseDark}{\fontsize{5.4}{6.0}\selectfont Low $\eta$ (Embed)}
+  \milProgressPill{7.26}{0.20}{1.40}{0.10}{0.26}{mBaseLine}{mBaseDark}
+
+  % Step 2: Reading -> Writing Rank-r
+  \draw[mil flow, draw=mAlertLine] (site1.east) -- (9.16,1.42);
+  \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mInk] at (10.08,1.98) {Write $\hat{W}_\ell$ (Rank $r$)};
+  \fill[mAlertFill, draw=mAlertDark, line width=0.52pt] (9.22,0.98) rectangle (9.48,1.70);
+  \node[font=\sffamily\bfseries\fontsize{6.2}{6.2}\selectfont, text=mMuted] at (9.66,1.34) {$\times$};
+  \fill[mAlertFill, draw=mAlertDark, line width=0.52pt] (9.84,1.21) rectangle (10.78,1.47);
+  \node[font=\sffamily\fontsize{5.0}{5.6}\selectfont, text=mMuted] at (10.05,0.78) {$\hat{W}_\ell = (\Sigma_\ell{+}\lambda I)^{-1} C_\ell$};
+
+  % Step 3: Strength gamma_j U-curve -> Checkpoint
+  \draw[mil flow, draw=mAlertLine] (10.84,1.34) -- (11.24,1.34);
+  \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mInk] at (12.35,1.98) {Strength $\gamma_j$};
+  \milMicroUcurve{11.42}{1.10}{1.68}{0.66}{mPriDark}{mAlertFill}{mAlertDark}
+  \node[font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=mMuted] at (12.26,0.96) {$\delta_j(\gamma)$ min};
+
+  % Bottom-right merge into one checkpoint
+  \draw[mil flow, draw=mAlertLine] (site2.east) -- (12.56,0.54)
+    node[midway, below=1.8pt, font=\sffamily\bfseries\fontsize{4.9}{5.5}\selectfont, text=mAlertDark] {All edits add up in one checkpoint};
+  \draw[mil flow, draw=mAlertLine] (12.92,1.06) -- (12.92,0.82);
+  \milWeightStack{12.64}{0.26}{2}{3}
+\end{tikzpicture}
+\end{document}

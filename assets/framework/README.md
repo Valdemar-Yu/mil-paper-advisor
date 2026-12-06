@@ -1,8 +1,8 @@
 # 框架图素材 (`assets/framework/`)
 
-存放用于 **Teaser 与方法架构图** 的可复用矢量图标、参数化 TikZ/SVG 图元、**13 种非模式化架构骨架（`T1`–`T13`）**，以及精选的 **[顶会风格视觉参考库 (`references/`)](./references/README.md)**。所有 TikZ 素材均绑定 `../themes/mil_theme_base.tex` 与任意一套 `theme_*.tex`（一行换色）。
+存放用于 **Teaser 与方法架构图** 的可复用矢量图标、参数化 TikZ/SVG 图元、**14 种非模式化架构骨架（`T1`–`T14`）**，以及精选的 **[顶会风格视觉参考库 (`references/`)](./references/README.md)**。所有 TikZ 素材均绑定 `../themes/mil_theme_base.tex` 与任意一套 `theme_*.tex`（一行换色）。
 
-## 13 种架构骨架预览（点击编号查看 `.tex` 源码）
+## 14 种架构骨架预览（点击编号查看 `.tex` 源码）
 
 | 骨架 | 适用机制 | 渲染预览 |
 | :--- | :--- | :--- |
@@ -19,11 +19,12 @@
 | [`T11_three_column_evolution_loop`](./topologies/T11_three_column_evolution_loop.tex) | 三栏等高虚线演化闭环（交互 \| 演化 \| 优化 + 底部回流） | ![T11](./previews/T11_three_column_evolution_loop.png) |
 | [`T12_header_dual_workspace_footer`](./topologies/T12_header_dual_workspace_footer.tex) | 三明治结构：顶总览条 + 中双粗竖条工作区（热图/变点分段/树）+ 底公式条 | ![T12](./previews/T12_header_dual_workspace_footer.png) |
 | [`T13_three_zone_microchart_stack`](./topologies/T13_three_zone_microchart_stack.tex) | 无边框三区柔和底色 + 中央微图堆叠（衰减柱/高斯/门控）+ 右 `τ/R/A` 向量柱 | ![T13](./previews/T13_three_zone_microchart_stack.png) |
+| [`T14_nested_loop_dual_unpack`](./topologies/T14_nested_loop_dual_unpack.tex) | 嵌套双循环（外演化 + 内更新）+ 代际叠层权重与进度条 + 底部双联 ①② 破线拆解 | ![T14](./previews/T14_nested_loop_dual_unpack.png) |
 
 ## 其他子目录
-- [`references/`](./references/README.md)：**7 张精选顶会风格框架图参考库**（`ref_01`–`ref_07`）与版式亮点拆解。
+- [`references/`](./references/README.md)：**8 张精选顶会风格框架图参考库**（`ref_01`–`ref_08`）与版式亮点拆解。
 - `icons/mil_icons.tex` & `icons/svg/`：**17 个 TikZ 矢量图标宏**（雪花、火焰、勾/叉、锁、剪刀、路由、时钟、GPU、放大锥、Agent 机器人、环境地球、漏斗、奖杯、星标、天平、技能文档）+ 8 个可编辑 SVG 图标。
-- `primitives/mil_primitives.tex` & `svg_defs_template.svg`：**13 类参数化结构图元**（阶段卡片、左竖条标题卡+`§`锚点、虚线竖栏、斜线/纯色模态 Token、轨迹圆点链、KV 槽位格、Patch 掩码网格、对齐热图、向量竖柱、微型 Sigmoid/衰减柱/高斯图、系统页脚条）。
+- `primitives/mil_primitives.tex` & `svg_defs_template.svg`：**17 类参数化结构图元**（阶段卡片、左竖条标题卡+`§`锚点、虚线破线标题框、虚线竖栏、叠层权重块、进度条、斜线/纯色模态 Token、轨迹圆点链、KV 槽位格、Patch 掩码网格、对齐热图、向量竖柱、微型 Sigmoid/衰减柱/高斯/凸 U 曲线图、系统页脚条）。
 - `topologies/catalog_topologies.md`：机制到骨架的选型与混搭建议表。
 
 > 自己新增的框架参考图或常用模块，可以直接放入 `../custom/framework/` 或 `references/`，并在 `../catalog.yaml` 登记。
