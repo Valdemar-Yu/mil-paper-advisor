@@ -1,0 +1,42 @@
+% E5_grouped_regime_bars.tex — Grouped Multi-Regime Bars with Full-Model Reference Line
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_lavender_teal}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  \begin{axis}[
+    mil clean axis,
+    ybar=2.5pt,
+    bar width=9pt,
+    width=8.6cm, height=4.4cm,
+    ymin=65, ymax=104,
+    ylabel={Relative accuracy (\%)},
+    symbolic x coords={Short, Medium, Long, Stress},
+    xtick=data,
+    xmajorgrids=false, ymajorgrids=true,
+    enlarge x limits=0.18,
+    title={Robustness across context regimes},
+    legend style={
+      at={(0.5,-0.22)}, anchor=north, legend columns=3,
+      draw=none, fill=none, font=\sffamily\fontsize{6.2}{7.0}\selectfont,
+      column sep=8pt,
+    },
+  ]
+    % Full upper-bound reference line at 100%
+    \draw[mAlertLine, densely dotted, line width=0.72pt] (axis cs:Short,100) -- (axis cs:Stress,100);
+    \node[font=\sffamily\fontsize{5.4}{6.0}\selectfont, text=mAlertDark, anchor=south east] at (axis cs:Stress,100.3) {Unpruned (100\%)};
+
+    \addplot[fill=mBaseFill, draw=mBaseLine, line width=0.62pt, rounded corners=1pt]
+      coordinates {(Short,94.2) (Medium,87.5) (Long,78.4) (Stress,71.2)};
+    \addplot[fill=mSecFill, draw=mSecLine, line width=0.62pt, rounded corners=1pt]
+      coordinates {(Short,95.8) (Medium,91.0) (Long,84.6) (Stress,79.5)};
+    \addplot[fill=mPriFill, draw=mPriDark, line width=0.75pt, rounded corners=1pt]
+      coordinates {(Short,97.4) (Medium,96.1) (Long,94.8) (Stress,92.3)};
+
+    % Highlight Ours values cleanly above top bars
+    \node[font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=mPriDark, anchor=south] at (axis cs:Short,97.6) {};
+    \legend{Rival A, Rival B, \textbf{Ours}}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

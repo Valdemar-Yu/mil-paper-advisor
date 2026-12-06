@@ -1,0 +1,40 @@
+% T6_multiscale_pyramid.tex — Multi-Scale / Coarse-to-Fine Encoder-Decoder Pyramid Topology
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_slate_blue}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % Left Encoder Pyramid (physically narrows from fine to coarse)
+  \node[font=\sffamily\bfseries\fontsize{7.0}{8.0}\selectfont, text=mBaseDark] at (1.80,3.62) {Multi-Scale Encoder};
+  \milModuleBox{en1}{at (1.80,2.95)}{3.40cm}{0.54cm}{mBaseFill}{mBaseLine}{mBaseDark}{\textbf{Stage 1} ($H/4 \times W/4$)}
+  \milModuleBox{en2}{at (1.80,2.05)}{2.60cm}{0.54cm}{mBaseFill}{mBaseLine}{mBaseDark}{\textbf{Stage 2} ($H/8 \times W/8$)}
+  \milModuleBox{en3}{at (1.80,1.15)}{1.85cm}{0.54cm}{mBaseFill}{mBaseLine}{mBaseDark}{\textbf{Stage 3} ($H/16$)}
+
+  % Bottleneck
+  \milModuleBox{bot}{at (5.25,0.35)}{2.50cm}{0.56cm}{mWarmFill}{mWarmLine}{mWarmDark}{\textbf{Global Context Bottleneck}}
+
+  % Right Decoder Pyramid (physically expands from coarse to fine)
+  \node[font=\sffamily\bfseries\fontsize{7.0}{8.0}\selectfont, text=mPriDark] at (8.70,3.62) {Refinement Decoder};
+  \milModuleBox{de3}{at (8.70,1.15)}{1.85cm}{0.54cm}{mPriFill}{mPriLine}{mPriDark}{\textbf{Up 3} ($H/16$)}
+  \milModuleBox{de2}{at (8.70,2.05)}{2.60cm}{0.54cm}{mPriFill}{mPriLine}{mPriDark}{\textbf{Up 2} ($H/8 \times W/8$)}
+  \milModuleBox{de1}{at (8.70,2.95)}{3.40cm}{0.54cm}{mPriFill}{mPriLine}{mPriDark}{\textbf{Up 1} ($H/4 \times W/4$)}
+
+  % Vertical down/up paths
+  \draw[mil flow] (en1.south) -- (en2.north);
+  \draw[mil flow] (en2.south) -- (en3.north);
+  \draw[mil flow] (en3.south) |- (bot.west);
+  \draw[mil flow, draw=mPriLine] (bot.east) -| (de3.south);
+  \draw[mil flow, draw=mPriLine] (de3.north) -- (de2.south);
+  \draw[mil flow, draw=mPriLine] (de2.north) -- (de1.south);
+
+  % Skip / Cross-scale fusion bridges
+  \foreach \y/\lbl in {2.95/Fine skip, 2.05/Mid fusion, 1.15/Coarse gate}{
+    \draw[mil guide, draw=mSecLine] (3.65,\y) -- (6.85,\y)
+      node[midway, fill=mSecBg, draw=mSecBorder, rounded corners=1.2pt, inner sep=1.6pt,
+           font=\sffamily\bfseries\fontsize{5.2}{6.0}\selectfont, text=mSecDark] {\lbl};
+  }
+\end{tikzpicture}
+\end{document}

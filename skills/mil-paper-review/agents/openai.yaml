@@ -1,0 +1,7 @@
+interface:
+  display_name: "MIL Paper Review"
+  short_description: "Advisor-first academic text critique & pre-submission auditor: diagnoses logic, framing, and style issues with concrete revision directions before any rewriting."
+  default_prompt: "Use $mil-paper-review to diagnose this section or manuscript, suggest concrete revision directions and options, and ask me about any ambiguous claims before rewriting."
+
+policy:
+  allow_implicit_invocation: true

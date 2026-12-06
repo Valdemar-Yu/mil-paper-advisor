@@ -1,0 +1,55 @@
+% E1_scaling_curves.tex — Multi-Curve Budget/Horizon Scaling Plot (Theme-Parameterized)
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_sage}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  \pgfdeclarelayer{bg}
+  \pgfsetlayers{bg,main}
+
+  \begin{axis}[
+    mil clean axis,
+    width=8.4cm, height=4.3cm,
+    xmin=1.55, xmax=9.10, ymin=51.0, ymax=64.8,
+    xlabel={Memory budget $B$ per layer},
+    ylabel={Accuracy (\%, $N{=}1{,}465$)},
+    xtick={2,4,6,8}, xticklabels={2K, 4K, 6K, 8K},
+    ytick={52,55,58,61,64},
+    title={Tight-budget scaling (2K exceeds 8K baselines)},
+  ]
+    \coordinate (zBL) at (axis cs:1.60,51.0);
+    \coordinate (zTR) at (axis cs:2.85,64.8);
+    \draw[mPriBorder!80, densely dashed, line width=0.60pt] (axis cs:2.0,60.14) -- (axis cs:8.22,60.14);
+
+    % Ours: solid primary line + small pastel dots
+    \addplot[color=mPriLine, line width=1.70pt, mil dot, mark size=2.2pt,
+      mark options={solid, fill=mPriFill, draw=mPriDark, line width=0.72pt}]
+      coordinates {(2,60.14) (4,61.16) (6,60.96) (8,62.12)};
+
+    % Baseline A: dashed base blue
+    \addplot[color=mBaseLine, line width=1.38pt, densely dashed, mil dot, mark size=2.05pt,
+      mark options={solid, fill=mBaseFill, draw=mBaseDark, line width=0.66pt}]
+      coordinates {(2,56.59) (4,58.50) (6,59.66) (8,59.39)};
+
+    % Baseline B: dotted alert rose
+    \addplot[color=mAlertLine, line width=1.35pt, densely dotted, mil dot, mark size=2.00pt,
+      mark options={solid, fill=mAlertFill, draw=mAlertDark, line width=0.65pt}]
+      coordinates {(2,53.04) (4,55.77) (6,58.09) (8,58.29)};
+
+    % Direct inline labels (no bulky legend box)
+    \node[font=\sffamily\bfseries\fontsize{6.2}{6.9}\selectfont, text=mPriDark, anchor=south] at (axis cs:5.5,62.3) {Ours};
+    \node[font=\sffamily\bfseries\fontsize{5.9}{6.6}\selectfont, text=mBaseDark, anchor=south] at (axis cs:3.6,58.8) {Baseline A};
+    \node[font=\sffamily\bfseries\fontsize{5.9}{6.6}\selectfont, text=mAlertDark, anchor=north] at (axis cs:5.5,56.4) {Baseline B};
+    \node[font=\sffamily\fontsize{5.5}{6.1}\selectfont, text=mPriLine, anchor=north west] at (axis cs:1.68,64.4) {\emph{2K $>$ 8K rivals}};
+
+    % Right-side vertical margin bracket
+    \draw[<->, >=Stealth, mPriLine, line width=0.75pt] (axis cs:8.25,58.45) -- (axis cs:8.25,61.95);
+    \node[font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=mPriDark, anchor=west] at (axis cs:8.34,60.20) {$+3.8^*$};
+  \end{axis}
+
+  \begin{pgfonlayer}{bg}
+    \fill[mPriBg] (zBL) rectangle (zTR);
+  \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

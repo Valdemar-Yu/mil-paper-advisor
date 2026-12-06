@@ -1,0 +1,52 @@
+% T3_macro_micro_zoom.tex — Backbone Overview + Exact-Origin Macro-to-Micro Zoom Cones
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_sage}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % Left Column: Backbone-Agnostic Overview
+  \milStagePanel{0.0}{0.0}{3.65}{4.85}{mBaseBg}{mBaseFill}{mBaseLine}{mBaseDark}{Frozen Base VLM}
+  \milSnowflake[0.85]{(3.32,4.60)}
+
+  \milModuleBox{enc}{at (1.82,3.45)}{2.95cm}{1.05cm}{mCanvas}{mBaseLine}{mInk}{%
+    \textbf{Vision Encoder}\\[8pt]}
+  \node[mil card, fill=mPriFill, draw=mPriLine, densely dashed, minimum width=2.45cm, minimum height=0.40cm,
+        font=\sffamily\bfseries\fontsize{5.6}{6.3}\selectfont, text=mPriDark]
+        (hook1) at (1.82,3.18) {Stage 1 Hook ($\ell_v$)};
+
+  \milModuleBox{dec}{at (1.82,1.40)}{2.95cm}{1.65cm}{mCanvas}{mBaseLine}{mInk}{%
+    \textbf{LLM Decoder ($\times L$)}\\[18pt]\fontsize{5.4}{6.2}\selectfont\color{mMuted}MHSA $\to$ FFN}
+  \node[mil card, fill=mSecFill, draw=mSecLine, densely dashed, minimum width=2.45cm, minimum height=0.42cm,
+        font=\sffamily\bfseries\fontsize{5.6}{6.3}\selectfont, text=mSecDark]
+        (hook2) at (1.82,1.38) {Stage 2 Hook ($K,V$)};
+
+  \draw[mil flow] (enc.south) -- (dec.north);
+
+  % Right Top: Stage 1 Detail Panel
+  \milStagePanel{5.0}{2.65}{13.1}{4.85}{mPriBg}{mPriHeader}{mPriLine}{mPriDark}{(1) Stage 1: Frontend Visual Selection}
+  \milPatchMaskGrid{5.45}{2.95}{0.26}{1/1,2/3,3/1,4/2,4/3}
+  \draw[mil flow, draw=mPriLine] (6.95,3.42) -- (7.75,3.42);
+  \milTokenStrip{7.95}{3.28}{7}{0.29}{0.28}{2,4,6}
+  \node[font=\sffamily\fontsize{5.8}{6.6}\selectfont, text=mPriDark, anchor=west] at (10.55,3.42) {50\% retained};
+
+  % Right Bottom: Stage 2 Detail Panel + 1-line systems footer
+  \milStagePanel{5.0}{0.0}{13.1}{2.25}{mSecBg}{mSecHeader}{mSecLine}{mSecDark}{(2) Stage 2: Bounded Cache Consolidation}
+  \milKvCacheGrid{5.80}{0.88}{10}{0.33}{0.24}{1,3,4,7,9,10}
+  \node[font=\sffamily\fontsize{5.8}{6.6}\selectfont, text=mSecDark, anchor=west, align=left]
+    at (9.80,1.15) {Joint $K,V$ score\\within fixed budget $B$};
+  \milFooterStrip{5.20}{0.14}{12.90}{0.38}{\fontsize{5.1}{5.8}\selectfont\textbf{Implementation:} Single-layer shared index $\cdot$ Async CUDA overlap $\cdot$ Read-only query snapshot}
+
+  % Inter-stage causal handoff pill
+  \draw[mil flow, draw=mPriLine, line width=0.82pt] (9.05,2.65) -- (9.05,2.25);
+  \node[fill=mCanvas, draw=mPriBorder, rounded corners=1.2pt, inner sep=1.5pt,
+        font=\sffamily\bfseries\fontsize{5.1}{5.8}\selectfont, text=mPriDark]
+        at (10.85,2.45) {Halved inflow $\to$ 2$\times$ span};
+
+  % Exact-Origin Zoom Cones (drawn AFTER left container so they originate INSIDE exact sub-boxes!)
+  \milZoomCone{mPriHeader}{mPriDark}{(hook1.north east)}{(hook1.south east)}{(5.0,4.82)}{(5.0,2.68)}
+  \milZoomCone{mSecHeader}{mSecDark}{(hook2.north east)}{(hook2.south east)}{(5.0,2.22)}{(5.0,0.03)}
+\end{tikzpicture}
+\end{document}

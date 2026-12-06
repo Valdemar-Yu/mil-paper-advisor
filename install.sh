@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# install.sh — Install `mil-paper-writing` + `mil-paper-drawing` companion skills
-# (from the `mil-paper-advisor` suite) via safe idempotent symlinks for
-# Antigravity, Claude Code, and Codex.
+# install.sh — Install the 6 modular `mil-paper-advisor` skills
+# (`mil-paper-story`, `mil-paper-exp`, `mil-paper-review`,
+#  `mil-paper-diagram`, `mil-paper-chart`, `mil-paper-assets`)
+# via safe idempotent symlinks for Antigravity, Claude Code, and Codex.
 #
 # Usage:
-#   ./install.sh             Install both skills to Antigravity, Claude Code, and Codex (default)
+#   ./install.sh             Install all 6 skills to Antigravity, Claude Code, and Codex (default)
 #   ./install.sh --all       Same as default
 #   ./install.sh --agy       Install only to Antigravity (~/.gemini/config/skills)
 #   ./install.sh --claude    Install only to Claude Code (~/.claude/skills)
@@ -13,8 +14,21 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILLS=(mil-paper-writing mil-paper-drawing)
-LEGACY_SKILLS=(mil-paper-advisor mil-paper-figure mil-paper-writer)
+SKILLS=(
+  mil-paper-story
+  mil-paper-exp
+  mil-paper-review
+  mil-paper-diagram
+  mil-paper-chart
+  mil-paper-assets
+)
+LEGACY_SKILLS=(
+  mil-paper-advisor
+  mil-paper-figure
+  mil-paper-writer
+  mil-paper-writing
+  mil-paper-drawing
+)
 
 AGY_DIR="${AGY_SKILLS_DIR:-${HOME}/.gemini/config/skills}"
 CLAUDE_DIR="${CLAUDE_SKILLS_DIR:-${HOME}/.claude/skills}"
@@ -36,7 +50,7 @@ else
       --codex)     DO_CODEX=1 ;;
       --uninstall) UNINSTALL=1 ;;
       -h|--help)
-        sed -n '2,10p' "$0"
+        sed -n '2,13p' "$0"
         exit 0
         ;;
       *)
@@ -115,7 +129,7 @@ cleanup_legacy_one() {
   fi
 }
 
-chmod +x "${REPO}/skills/mil-paper-drawing/scripts/render_and_check.sh" 2>/dev/null || true
+chmod +x "${REPO}/skills/mil-paper-assets/scripts/render_and_check.sh" 2>/dev/null || true
 
 for old_skill in "${LEGACY_SKILLS[@]}"; do
   [[ ${DO_AGY} -eq 1 ]]    && cleanup_legacy_one "Antigravity" "${AGY_DIR}" "${old_skill}"
@@ -137,14 +151,16 @@ done
 
 if [[ ${UNINSTALL} -eq 0 ]]; then
   echo ""
-  echo "Environment check (for mil-paper-drawing):"
+  echo "Environment check (for mil-paper-diagram / mil-paper-chart / mil-paper-assets):"
   if command -v xelatex >/dev/null 2>&1 || [[ -x /Library/TeX/texbin/xelatex ]]; then
     echo "  xelatex    : found"
   else
     echo "  xelatex    : not found (optional; needed for standalone TikZ/PGFPlots PDF builds)"
   fi
-  if command -v pdftoppm >/dev/null 2>&1 || command -v gs >/dev/null 2>&1 || command -v sips >/dev/null 2>&1; then
-    echo "  rasterizer : found (render-and-verify QA ready)"
+  if command -v pdftoppm >/dev/null 2>&1 || command -v gs >/dev/null 2>&1 || [[ "$(uname -s)" == "Darwin" && -x "$(command -v swift || true)" ]]; then
+    echo "  rasterizer : high-DPI ready (render-and-verify QA ready)"
+  elif command -v sips >/dev/null 2>&1; then
+    echo "  rasterizer : sips fallback (72 DPI; install poppler or use swift/PDFKit for crisp QA)"
   else
     echo "  rasterizer : not found (install poppler/ghostscript or PyMuPDF for PNG self-inspection)"
   fi

@@ -1,0 +1,40 @@
+% V4_prompt_template_anatomy.tex — Operating-Table Prompt / Formulation Anatomy Box
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_monochrome_accent}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % Left: Prior Baseline Formulation
+  \fill[mBaseBg, draw=mBaseLine, line width=0.68pt, rounded corners=2.4pt] (0.0,0.0) rectangle (5.45,3.25);
+  \node[font=\sffamily\bfseries\fontsize{7.0}{8.0}\selectfont, text=mBaseDark, anchor=west] at (0.18,2.98) {Prior Paradigm Input Template};
+  \draw[mBaseLine!60, line width=0.45pt] (0.0,2.74) -- (5.45,2.74);
+
+  \node[mil card, fill=mCanvas, draw=mRule, minimum width=4.95cm, minimum height=0.52cm, anchor=west, align=left]
+    at (0.25,2.30) {\textbf{Instruction:} Answer using context below.};
+  \node[mil card, fill=mCanvas, draw=mRule, minimum width=4.95cm, minimum height=0.58cm, anchor=west, align=left]
+    at (0.25,1.58) {\textbf{In-Context Examples:} $(c_i, q_i, a_i)_{i=1}^{N}$};
+  \node[mil card, fill=mAlertBg, draw=mAlertLine, densely dashed, minimum width=4.95cm, minimum height=0.52cm, anchor=west, text=mAlertDark]
+    at (0.25,0.88) {\textbf{Missing:} Task-specific candidate signal};
+  \node[mil card, fill=mCanvas, draw=mRule, minimum width=4.95cm, minimum height=0.46cm, anchor=west]
+    at (0.25,0.28) {\textbf{Test Query:} $(c^*, q^*) \to \hat{a}$};
+
+  % Transition arrow
+  \draw[mil flow, draw=mPriLine, line width=0.95pt] (5.55,1.62) -- (6.55,1.62)
+    node[midway, above=2pt, font=\sffamily\bfseries\fontsize{5.5}{6.2}\selectfont, text=mPriDark] {Inject};
+
+  % Right: Our Upgraded Formulation
+  \fill[mPriBg, draw=mPriLine, line width=0.75pt, rounded corners=2.4pt] (6.65,0.0) rectangle (12.15,3.25);
+  \node[font=\sffamily\bfseries\fontsize{7.0}{8.0}\selectfont, text=mPriDark, anchor=west] at (6.83,2.98) {Ours: Grounded Template Anatomy};
+  \draw[mPriLine!60, line width=0.45pt] (6.65,2.74) -- (12.15,2.74);
+
+  \node[mil card, fill=mCanvas, draw=mRule, minimum width=5.00cm, minimum height=0.52cm, anchor=west]
+    at (6.90,2.30) {\textbf{Instruction:} Weigh evidence \& candidates.};
+  \node[mil card, fill=mSecBg, draw=mSecLine, minimum width=5.00cm, minimum height=0.58cm, anchor=west, text=mSecDark]
+    at (6.90,1.58) {\textbf{Latent-Retrieved Examples:} $(c_i, q_i, \mathcal{H}_i, a_i)$};
+  \node[mil card, fill=mPriFill, draw=mPriDark, line width=0.72pt, minimum width=5.00cm, minimum height=0.54cm, anchor=west, text=mPriDark]
+    at (6.90,0.88) {\textbf{+ Injected Carrier:} Ranked candidates $\mathcal{H}^*$};
+  \node[mil card, fill=mCanvas, draw=mRule, minimum width=5.00cm, minimum height=0.46cm, anchor=west]
+    at (6.90,0.28) {\textbf{Test Query:} $(c^*, q^*, \mathcal{H}^*) \to \hat{a}$};
+\end{tikzpicture}
+\end{document}

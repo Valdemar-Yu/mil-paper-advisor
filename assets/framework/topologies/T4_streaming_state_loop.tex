@@ -1,0 +1,43 @@
+% T4_streaming_state_loop.tex — Online Temporal Stream + Bounded Memory State Update + Async Query
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_monochrome_accent}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % Top Horizontal Temporal Stream
+  \node[font=\sffamily\bfseries\fontsize{6.8}{7.8}\selectfont, text=mMuted, anchor=west] at (0.0,3.55) {Continuous Input Stream};
+  \draw[mil flow, draw=mSpine, line width=0.9pt] (0.0,3.15) -- (7.6,3.15);
+  \foreach \i/\lbl in {1/$t_1$, 2/$t_2$, 3/$t_3$, 4/$t_k$}{
+    \pgfmathsetmacro{\cx}{0.65 + (\i-1)*1.75}
+    \node[mil card, fill=mBaseFill, draw=mBaseLine, minimum width=1.18cm, minimum height=0.58cm, text=mBaseDark]
+      (f\i) at (\cx,3.15) {\textbf{Chunk \lbl}};
+  }
+  \milClock[0.85]{(7.90,3.15)}
+
+  % Bounded Recurrent Memory State Panel
+  \milStagePanel{0.45}{0.25}{7.55}{2.25}{mPriBg}{mPriHeader}{mPriLine}{mPriDark}{Bounded Recurrent State ($O(1)$ Budget $B$)}
+  \milKvCacheGrid{1.25}{0.65}{9}{0.34}{0.26}{1,2,4,6,8,9}
+  \node[mil card, fill=mWarmBg, draw=mWarmLine, text=mWarmDark, minimum width=2.05cm, minimum height=0.86cm]
+    (upd) at (6.20,1.02) {\textbf{State Update}\\[-1pt]\fontsize{5.4}{6.2}\selectfont Merge / Evict};
+
+  % Recurrent loop arrow
+  \draw[mil flow, draw=mPriLine, line width=0.8pt] (f4.south) -- (5.90,2.25);
+  \draw[mil flow, draw=mPriLine] (upd.west) -- (4.85,1.02);
+  \draw[mil guide, draw=mPriDark] (3.0,0.46) to[bend right=20] (6.20,0.52);
+
+  % Query Arrival Divider & Read-Only Snapshot Branch
+  \draw[mAlertLine, densely dashed, line width=0.8pt] (8.35,0.10) -- (8.35,3.70);
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.4}\selectfont, text=mAlertDark, fill=mCanvas, inner sep=1.5pt]
+    at (8.35,3.55) {Query arrives};
+
+  \milStagePanel{8.90}{0.45}{12.55}{3.25}{mSecBg}{mSecHeader}{mSecLine}{mSecDark}{Read-Only QA Path}
+  \milLock[0.82]{(12.22,3.00)}
+  \milModuleBox{qbox}{at (10.72,2.22)}{2.95cm}{0.62cm}{mCanvas}{mSecLine}{mSecDark}{\textbf{User Question $q$}}
+  \milModuleBox{ans}{at (10.72,1.05)}{2.95cm}{0.76cm}{mPriFill}{mPriLine}{mPriDark}{\textbf{Snapshot Decode}\\[-1pt]\fontsize{5.3}{6.0}\selectfont Zero state mutation}
+  \draw[mil flow] (qbox.south) -- (ans.north);
+  \draw[mil flow, draw=mSecLine, line width=0.8pt] (7.55,1.05) -- (ans.west);
+\end{tikzpicture}
+\end{document}

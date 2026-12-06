@@ -1,0 +1,56 @@
+% V2_qualitative_case_grid.tex — 2-Case Contrastive Qualitative Comparison Grid
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_slate_blue}
+\input{../../framework/icons/mil_icons}
+\input{../../framework/primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % Column Headers
+  \node[font=\sffamily\bfseries\fontsize{6.8}{7.6}\selectfont, text=mInk] at (1.55,4.15) {Input \& Question};
+  \node[font=\sffamily\bfseries\fontsize{6.8}{7.6}\selectfont, text=mBaseDark] at (4.75,4.15) {Rival A};
+  \node[font=\sffamily\bfseries\fontsize{6.8}{7.6}\selectfont, text=mSecDark] at (7.95,4.15) {Rival B};
+  \node[font=\sffamily\bfseries\fontsize{6.8}{7.6}\selectfont, text=mPriDark] at (11.15,4.15) {\textbf{Ours}};
+
+  % Row 1: Case 1 (Brief Mid-Sequence Cue)
+  \fill[mPanelBg, draw=mRule, rounded corners=2pt, line width=0.58pt] (0.0,2.15) rectangle (3.10,3.90);
+  \node[font=\sffamily\bfseries\fontsize{5.7}{6.5}\selectfont, text=mInk, anchor=north west, align=left]
+    at (0.14,3.78) {\textbf{Case 1:} Transient cue\\[-1pt]\normalfont\color{mMuted}Q: What briefly appeared?\\GT: \textbf{Red mug}};
+
+  \fill[mAlertBg!65, draw=mAlertLine!70, rounded corners=2pt, line width=0.55pt] (3.30,2.15) rectangle (6.20,3.90);
+  \milPatchMaskGrid{4.10}{2.68}{0.24}{1/2,2/2,3/2,4/2,2/1,3/1}
+  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=mAlertDark, anchor=west] at (3.44,2.38) {Pred: ``Empty table''};
+  \milCrossBadge[0.72]{(5.92,2.38)}
+
+  \fill[mAlertBg!65, draw=mAlertLine!70, rounded corners=2pt, line width=0.55pt] (6.50,2.15) rectangle (9.40,3.90);
+  \milPatchMaskGrid{7.30}{2.68}{0.24}{1/1,1/3,2/2,3/3,4/1,4/3}
+  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=mAlertDark, anchor=west] at (6.64,2.38) {Pred: ``White plate''};
+  \milCrossBadge[0.72]{(9.12,2.38)}
+
+  \fill[mPriBg, draw=mPriLine, rounded corners=2pt, line width=0.72pt] (9.70,2.15) rectangle (12.60,3.90);
+  \milPatchMaskGrid{10.50}{2.68}{0.24}{1/1,4/1,1/3,4/3}
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=mPriDark, anchor=west] at (9.84,2.38) {Pred: ``Red mug''};
+  \milCheckBadge[0.72]{(12.32,2.38)}
+
+  % Row 2: Case 2 (Fine-Grained Grounding)
+  \fill[mPanelBg, draw=mRule, rounded corners=2pt, line width=0.58pt] (0.0,0.15) rectangle (3.10,1.90);
+  \node[font=\sffamily\bfseries\fontsize{5.7}{6.5}\selectfont, text=mInk, anchor=north west, align=left]
+    at (0.14,1.78) {\textbf{Case 2:} Small-object QA\\[-1pt]\normalfont\color{mMuted}Q: Count tools on shelf.\\GT: \textbf{3 wrenches}};
+
+  \fill[mAlertBg!65, draw=mAlertLine!70, rounded corners=2pt, line width=0.55pt] (3.30,0.15) rectangle (6.20,1.90);
+  \milTokenStrip{3.58}{1.02}{7}{0.28}{0.26}{2,3,4,6}
+  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=mAlertDark, anchor=west] at (3.44,0.38) {Pred: ``1 wrench''};
+  \milCrossBadge[0.72]{(5.92,0.38)}
+
+  \fill[mAlertBg!65, draw=mAlertLine!70, rounded corners=2pt, line width=0.55pt] (6.50,0.15) rectangle (9.40,1.90);
+  \milTokenStrip{6.78}{1.02}{7}{0.28}{0.26}{1,3,5}
+  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=mAlertDark, anchor=west] at (6.64,0.38) {Pred: ``2 wrenches''};
+  \milCrossBadge[0.72]{(9.12,0.38)}
+
+  \fill[mPriBg, draw=mPriLine, rounded corners=2pt, line width=0.72pt] (9.70,0.15) rectangle (12.60,1.90);
+  \milTokenStrip{9.98}{1.02}{7}{0.28}{0.26}{1,7}
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=mPriDark, anchor=west] at (9.84,0.38) {Pred: ``3 wrenches''};
+  \milCheckBadge[0.72]{(12.32,0.38)}
+\end{tikzpicture}
+\end{document}

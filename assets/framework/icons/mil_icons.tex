@@ -1,0 +1,105 @@
+% mil_icons.tex — Theme-Parameterized Minimalist Vector Icons for TikZ Diagrams
+% Requires: mil_theme_base.tex + one theme_*.tex loaded first.
+% All icons take coordinate (x,y) and optional scale (default 1.0) so they compose cleanly anywhere.
+
+% 1. Frozen weights snowflake: \milSnowflake{(x,y)}{scale}
+\newcommand{\milSnowflake}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1, draw=mBaseLine, line width=0.55pt, line cap=round]
+    \foreach \ang in {0,60,120,180,240,300}{
+      \draw (\ang:0) -- (\ang:0.18);
+      \draw (\ang:0.11) -- ({\ang+32}:0.16);
+      \draw (\ang:0.11) -- ({\ang-32}:0.16);
+    }
+    \fill[mBaseFill, draw=mBaseLine, line width=0.4pt] (0,0) circle (0.04);
+  \end{scope}%
+}
+
+% 2. Learnable / trainable weights flame: \milFlame[scale]{(x,y)}
+\newcommand{\milFlame}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \fill[mAlertFill, draw=mAlertLine, line width=0.55pt, line join=round]
+      (0,-0.17) .. controls (0.14,-0.16) and (0.17,-0.02) .. (0.08,0.10)
+      .. controls (0.05,0.03) and (0.03,0.12) .. (0.00,0.20)
+      .. controls (-0.11,0.10) and (-0.16,-0.03) .. (-0.11,-0.12)
+      .. controls (-0.08,-0.16) and (-0.04,-0.17) .. (0,-0.17) -- cycle;
+    \fill[mWarmFill]
+      (0,-0.13) .. controls (0.06,-0.12) and (0.07,-0.03) .. (0,0.05)
+      .. controls (-0.06,-0.03) and (-0.06,-0.12) .. (0,-0.13) -- cycle;
+  \end{scope}%
+}
+
+% 3. Kept / Verified checkmark badge: \milCheckBadge[scale]{(x,y)}
+\newcommand{\milCheckBadge}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \fill[mPriLine] (0,0) circle (0.14);
+    \draw[white, line width=0.72pt, line cap=round, line join=round]
+      (-0.06,0.00) -- (-0.015,-0.05) -- (0.07,0.055);
+  \end{scope}%
+}
+
+% 4. Pruned / Evicted cross badge: \milCrossBadge[scale]{(x,y)}
+\newcommand{\milCrossBadge}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \fill[mAlertLine] (0,0) circle (0.14);
+    \draw[white, line width=0.72pt, line cap=round]
+      (-0.055,-0.055) -- (0.055,0.055) (-0.055,0.055) -- (0.055,-0.055);
+  \end{scope}%
+}
+
+% 5. Padlock (read-only snapshot / frozen state): \milLock[scale]{(x,y)}
+\newcommand{\milLock}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \draw[mSecLine, line width=0.65pt] (-0.07,0.02) -- (-0.07,0.11) arc (180:0:0.07) -- (0.07,0.02);
+    \fill[mSecFill, draw=mSecLine, line width=0.55pt, rounded corners=0.8pt]
+      (-0.11,-0.13) rectangle (0.11,0.03);
+    \fill[mSecDark] (0,-0.05) circle (0.024);
+  \end{scope}%
+}
+
+% 6. Scissors (token pruning / trimming): \milScissors[scale]{(x,y)}
+\newcommand{\milScissors}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1, draw=mAlertDark, line width=0.60pt, line cap=round]
+    \draw (-0.09,0.09) circle (0.045);
+    \draw (-0.09,-0.09) circle (0.045);
+    \draw (-0.045,0.07) -- (0.15,-0.07);
+    \draw (-0.045,-0.07) -- (0.15,0.07);
+  \end{scope}%
+}
+
+% 7. Router / Gate switch (MoE / conditional routing): \milRouter[scale]{(x,y)}
+\newcommand{\milRouter}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \fill[mWarmFill, draw=mWarmLine, line width=0.58pt] (0,0) circle (0.16);
+    \draw[mWarmDark, line width=0.62pt, -{Stealth[length=2.3pt,width=1.8pt]}] (-0.11,0) -- (0.09,0.07);
+    \draw[mWarmDark!55, line width=0.50pt, densely dashed] (-0.11,0) -- (0.09,-0.07);
+  \end{scope}%
+}
+
+% 8. Clock (latency / streaming time): \milClock[scale]{(x,y)}
+\newcommand{\milClock}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \fill[mPriBg, draw=mPriLine, line width=0.60pt] (0,0) circle (0.15);
+    \draw[mPriDark, line width=0.62pt, line cap=round] (0,0) -- (0,0.09);
+    \draw[mPriDark, line width=0.58pt, line cap=round] (0,0) -- (0.08,-0.03);
+  \end{scope}%
+}
+
+% 9. GPU / Compute chip: \milGpuChip[scale]{(x,y)}
+\newcommand{\milGpuChip}[2][1.0]{%
+  \begin{scope}[shift={#2}, scale=#1]
+    \fill[mChip, draw=mSlateLine, line width=0.55pt, rounded corners=0.8pt] (-0.12,-0.12) rectangle (0.12,0.12);
+    \fill[mBaseFill, draw=mBaseLine, line width=0.45pt] (-0.06,-0.06) rectangle (0.06,0.06);
+    \foreach \p in {-0.07,0,0.07}{
+      \draw[mSlateLine, line width=0.45pt] (\p,0.12) -- (\p,0.17) (\p,-0.12) -- (\p,-0.17);
+      \draw[mSlateLine, line width=0.45pt] (0.12,\p) -- (0.17,\p) (-0.12,\p) -- (-0.17,\p);
+    }
+  \end{scope}%
+}
+
+% 10. Exact-origin Macro-to-Micro Zoom Cone:
+% \milZoomCone{fillColor}{borderColor}{(srcTop)}{(srcBot)}{(dstTop)}{(dstBot)}
+\newcommand{\milZoomCone}[6]{%
+  \fill[#1!75, opacity=0.42] #3 -- #5 -- #6 -- #4 -- cycle;
+  \draw[#2!90, densely dotted, line width=0.72pt] #3 -- #5;
+  \draw[#2!90, densely dotted, line width=0.72pt] #4 -- #6;
+}

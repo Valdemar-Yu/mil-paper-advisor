@@ -1,0 +1,7 @@
+interface:
+  display_name: "MIL Paper Diagram"
+  short_description: "Human-in-the-loop framework & teaser diagram co-designer: content-driven topologies, shared asset library, proactive detail confirmation, Arial + pastel vector PDF/SVG."
+  default_prompt: "Use $mil-paper-diagram to analyze my method, propose a tailored diagram topology, theme, and key visual details for my confirmation, then build and render-verify the vector figure."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "MIL Paper Exp"
+  short_description: "Interactive experiment, fairness, and consolidated ablation advisor with Figure-vs-Table allocation and theme-synced booktabs blueprints."
+  default_prompt: "Use $mil-paper-exp to audit experimental fairness, plan an aligned ablation matrix, advise on handling ties/trade-offs, or decide Figure vs. Table allocation."
+
+policy:
+  allow_implicit_invocation: true

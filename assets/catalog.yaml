@@ -1,0 +1,169 @@
+# MIL Paper Assets Catalog — Machine-Readable Index for mil-paper-diagram / mil-paper-chart / mil-paper-assets
+version: 2.0
+
+themes:
+  - id: theme_sage
+    path: themes/theme_sage.tex
+    py_name: sage
+    latex_table_row: "#E1F0EA"
+    vibe: "Botanical Sage Green — calm ML, streaming, efficiency, general default"
+  - id: theme_slate_blue
+    path: themes/theme_slate_blue.tex
+    py_name: slate_blue
+    latex_table_row: "#E3EDF7"
+    vibe: "Academic Slate Blue — systems, LLM, NLP, retrieval, theory"
+  - id: theme_terracotta
+    path: themes/theme_terracotta.tex
+    py_name: terracotta
+    latex_table_row: "#F9ECE0"
+    vibe: "Warm Terracotta Amber — computer vision, generative models, robotics, embodied AI"
+  - id: theme_lavender_teal
+    path: themes/theme_lavender_teal.tex
+    py_name: lavender_teal
+    latex_table_row: "#ECE6F7"
+    vibe: "Soft Lavender-Teal — multimodal fusion, cross-attention, reasoning"
+  - id: theme_monochrome_accent
+    path: themes/theme_monochrome_accent.tex
+    py_name: monochrome_accent
+    latex_table_row: "#E6F2F2"
+    vibe: "Minimalist Graphite + Teal Accent — clean ICML/NeurIPS theory & architectural clarity"
+
+framework:
+  icons:
+    - id: tikz_icons
+      path: framework/icons/mil_icons.tex
+      backend: tikz
+      items: [milSnowflake, milFlame, milCheckBadge, milCrossBadge, milLock, milScissors, milRouter, milClock, milGpuChip, milZoomCone]
+    - id: svg_icons
+      path: framework/icons/svg/
+      backend: svg
+      items: [snowflake.svg, flame.svg, check_badge.svg, cross_badge.svg, scissors.svg, router_gate.svg, kv_cache.svg, token_strip.svg]
+  primitives:
+    - id: tikz_primitives
+      path: framework/primitives/mil_primitives.tex
+      backend: tikz
+      items: [milStagePanel, milModuleBox, milTokenStrip, milKvCacheGrid, milPatchMaskGrid, milAttentionMatrix, milFooterStrip]
+    - id: svg_starter
+      path: framework/primitives/svg_defs_template.svg
+      backend: svg
+      summary: "Reusable SVG <defs> arrowheads, Arial typography, and pastel CSS classes on an 8px grid"
+  topologies:
+    - id: T1_linear_pipeline
+      path: framework/topologies/T1_linear_pipeline.tex
+      backend: tikz
+      tags: [pipeline, prompting, retrieval, agent, sequential]
+      summary: "Multi-stage horizontal pipeline with explicit inter-stage causal handoff pills"
+    - id: T2_dual_branch_compare
+      path: framework/topologies/T2_dual_branch_compare.tex
+      backend: tikz
+      tags: [dual-branch, multimodal, contrastive, distillation, alignment]
+      summary: "Symmetric dual-branch encoders converging at a cross-attention/contrastive bridge"
+    - id: T3_macro_micro_zoom
+      path: framework/topologies/T3_macro_micro_zoom.tex
+      backend: tikz
+      tags: [zoom-cone, plugin, backbone, pruning, kv-cache]
+      summary: "Backbone-agnostic left overview with exact-origin dotted zoom cones into detail panels"
+    - id: T4_streaming_state_loop
+      path: framework/topologies/T4_streaming_state_loop.tex
+      backend: tikz
+      tags: [streaming, online, video, state-space, memory, recurrent]
+      summary: "Continuous temporal arrival strip feeding bounded O(1) state loop + read-only query path"
+    - id: T5_routing_pruning_tree
+      path: framework/topologies/T5_routing_pruning_tree.tex
+      backend: tikz
+      tags: [routing, moe, speculative, tree, early-exit, pruning]
+      summary: "Gated router visually contrasting active kept branches (✓) against pruned branches (×)"
+    - id: T6_multiscale_pyramid
+      path: framework/topologies/T6_multiscale_pyramid.tex
+      backend: tikz
+      tags: [pyramid, multiscale, segmentation, encoder-decoder, 3d, diffusion]
+      summary: "Resolution-proportional narrowing encoder + expanding decoder with cross-scale skip bridges"
+    - id: T7_train_infer_lifecycle
+      path: framework/topologies/T7_train_infer_lifecycle.tex
+      backend: tikz
+      tags: [lifecycle, training-vs-inference, 3-panel, speculative]
+      summary: "Equal-height 3-panel lifecycle routing one concrete input across Training and Inference phases"
+
+experiments:
+  - id: E1_scaling_curves
+    path: experiments/tikz/E1_scaling_curves.tex
+    backend: tikz
+    tags: [line, scaling, budget, horizon, direct-labels]
+    summary: "Multi-curve scaling plot with tight y-axis, soft highlight zone, direct inline labels, and margin bracket"
+  - id: E2_pareto_frontier
+    path: experiments/tikz/E2_pareto_frontier.tex
+    backend: tikz
+    tags: [pareto, scatter, latency, efficiency, callout]
+    summary: "Speed-accuracy Pareto scatter with dominance quadrant, progression arc, and curved callout arrows"
+  - id: E3_stacked_latency_bar
+    path: experiments/tikz/E3_stacked_latency_bar.tex
+    backend: tikz
+    tags: [stacked-bar, latency, breakdown, profiling]
+    summary: "Horizontal stage-latency stacked bars with vertical baseline reference and borderless inline chip key"
+  - id: E4_incremental_hbars
+    path: experiments/tikz/E4_incremental_hbars.tex
+    backend: tikz
+    tags: [hbar, ablation, incremental, step-up]
+    summary: "Decluttered ascending horizontal pastel bars for incremental component gains"
+  - id: E5_grouped_regime_bars
+    path: experiments/tikz/E5_grouped_regime_bars.tex
+    backend: tikz
+    tags: [grouped-bar, regime, robustness, reference-line]
+    summary: "Grouped multi-regime vertical bars with dotted unpruned upper-bound reference line"
+  - id: E6_grouped_bars_and_ci
+    path: experiments/matplotlib/E6_grouped_bars_and_ci.py
+    backend: matplotlib
+    tags: [grouped-bar, ci, bootstrap, error-bars]
+    summary: "Grouped pastel bars with paired bootstrap 95% CI whiskers and bold direct top values"
+  - id: E7_radar_and_heatmap_grid
+    path: experiments/matplotlib/E7_radar_and_heatmap_grid.py
+    backend: matplotlib
+    tags: [radar, heatmap, sensitivity, multi-axis]
+    summary: "Dual-panel capability radar chart + 2D hyperparameter sensitivity pastel heatmap"
+
+visualization:
+  - id: V1_dual_query_probe
+    path: visualization/tikz/V1_dual_query_probe.tex
+    backend: tikz
+    tags: [pilot, dual-query, attention, layer-sweep, hybrid]
+    summary: "Hybrid 1-frame dual-query depth tier cards (Shallow/Middle/Deep) paired with layer sweep curve"
+  - id: V2_qualitative_case_grid
+    path: visualization/tikz/V2_qualitative_case_grid.tex
+    backend: tikz
+    tags: [qualitative, case-study, comparison, grid]
+    summary: "2-case contrastive qualitative grid (Input | Rival 1 | Rival 2 | Ours) with explicit ✓/× badges"
+  - id: V3_behavioral_partition
+    path: visualization/tikz/V3_behavioral_partition.tex
+    backend: tikz
+    tags: [behavioral, donut, pie, rescue, error-analysis]
+    summary: "3-slice pastel donut with direct rounded-pill percentages + paired hard-case rescue bar chart"
+  - id: V4_prompt_template_anatomy
+    path: visualization/tikz/V4_prompt_template_anatomy.tex
+    backend: tikz
+    tags: [prompt, template, anatomy, operating-table, nlp]
+    summary: "Operating-table boxed comparison exposing missing baseline slot vs. injected carrier slot"
+  - id: V5_attention_token_overlay
+    path: visualization/matplotlib/V5_attention_token_overlay.py
+    backend: matplotlib
+    tags: [attention, heatmap, patch-mask, pruning, image-overlay]
+    summary: "3-panel real-frame visualization: raw frame, smooth pastel attention density, kept vs. dashed pruned patches"
+  - id: V6_embedding_tsne_clusters
+    path: visualization/matplotlib/V6_embedding_tsne_clusters.py
+    backend: matplotlib
+    tags: [tsne, umap, embedding, clusters, scatter]
+    summary: "Clean pastel t-SNE/UMAP cluster scatter with centroid diamonds and direct rounded labels"
+
+ai_prompts:
+  - id: scene_strip_prompts
+    path: ai_prompts/scene_strip_prompts.md
+    tags: [scene-strip, thumbnail, ideation]
+    summary: "Structured prompts strictly for clean text-free illustrative strips and rough layout ideation"
+
+custom: []
+# Append user-contributed entries under `custom:` via `mil-paper-assets`, e.g.:
+# - id: C_my_custom_module
+#   category: framework # framework | experiments | visualization
+#   path: custom/framework/C_my_custom_module.tex
+#   backend: tikz
+#   tags: [custom]
+#   summary: "Short description of what this module depicts"

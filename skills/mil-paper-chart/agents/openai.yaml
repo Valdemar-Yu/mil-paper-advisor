@@ -1,0 +1,7 @@
+interface:
+  display_name: "MIL Paper Chart"
+  short_description: "Human-in-the-loop data chart & visual analysis co-designer: decluttered pastel PGFPlots/Matplotlib templates, proactive detail confirmation, and 10-point render-verify QA."
+  default_prompt: "Use $mil-paper-chart to recommend the cleanest chart or visual analysis layout for these results, confirm key visual details with me, then generate and render-verify the vector PDF."
+
+policy:
+  allow_implicit_invocation: true

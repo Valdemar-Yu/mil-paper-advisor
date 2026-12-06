@@ -1,7 +1,0 @@
-interface:
-  display_name: "MIL Paper Writing"
-  short_description: "Unified MIL-style paper story architect, pragmatic polisher, ablation planner, and pre-submission auditor."
-  default_prompt: "Use $mil-paper-writing to diagnose this paper's story spine, recommend the best adaptive structure, refine prose, or plan experiments and ablations."
-
-policy:
-  allow_implicit_invocation: true

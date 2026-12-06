@@ -1,0 +1,109 @@
+% mil_primitives.tex — Theme-Parameterized Structural Building Blocks for TikZ Diagrams
+% Requires: mil_theme_base.tex + one theme_*.tex + mil_icons.tex loaded first.
+
+% 1. Stage Panel Container with Tinted Header Pill:
+% \milStagePanel{x1}{y1}{x2}{y2}{bgColor}{headerColor}{borderColor}{titleColor}{Title}
+\newcommand{\milStagePanel}[9]{%
+  \fill[#5, draw=#7, line width=0.68pt, rounded corners=2.6pt] (#1,#2) rectangle (#3,#4);
+  \fill[#6, rounded corners=2.0pt] ({#1+0.04},{#4-0.46}) rectangle ({#3-0.04},{#4-0.04});
+  \draw[#7!70, line width=0.45pt] (#1,{#4-0.46}) -- (#3,{#4-0.46});
+  \node[font=\sffamily\bfseries\fontsize{7.1}{8.0}\selectfont, text=#8, anchor=west]
+    at ({#1+0.14},{#4-0.25}) {#9};
+}
+
+% 2. Clean Transformer / Module Block:
+% \milModuleBox{name}{at=(x,y)}{width}{height}{fillColor}{borderColor}{textColor}{Label}
+\newcommand{\milModuleBox}[8]{%
+  \node[mil card, minimum width=#3, minimum height=#4, fill=#5, draw=#6, text=#7]
+    (#1) #2 {#8};
+}
+
+% 3. Horizontal Token Sequence Strip (showing kept vs pruned tokens):
+% \milTokenStrip{x0}{y0}{nTotal}{cellW}{cellH}{prunedList}
+% Example: \milTokenStrip{0}{0}{8}{0.26}{0.24}{2,5,7}
+\newcommand{\milTokenStrip}[6]{%
+  \foreach \i in {1,...,#3}{%
+    \pgfmathsetmacro{\tx}{#1 + (\i-1)*(#4+0.04)}
+    \def\isPruned{0}%
+    \foreach \p in {#6}{\ifnum\i=\p \xdef\isPruned{1}\fi}%
+    \ifnum\isPruned=1
+      \fill[mAlertBg, draw=mAlertLine, densely dashed, line width=0.48pt, rounded corners=0.7pt, opacity=0.75]
+        (\tx,#2) rectangle ({\tx+#4},{#2+#5});
+      \draw[mAlertDark, line width=0.45pt]
+        ({\tx+0.05},{#2+0.05}) -- ({\tx+#4-0.05},{#2+#5-0.05})
+        ({\tx+0.05},{#2+#5-0.05}) -- ({\tx+#4-0.05},{#2+0.05});
+    \else
+      \fill[mPriFill, draw=mPriLine, line width=0.50pt, rounded corners=0.7pt]
+        (\tx,#2) rectangle ({\tx+#4},{#2+#5});
+    \fi
+  }%
+}
+
+% 4. Bounded KV-Cache / Memory Slot Grid (2 rows: Keys & Values, highlight selected slots):
+% \milKvCacheGrid{x0}{y0}{nSlots}{slotW}{rowH}{activeList}
+\newcommand{\milKvCacheGrid}[6]{%
+  \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mMuted, anchor=east]
+    at ({#1-0.05},{#2+#5*1.55}) {$K$};
+  \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mMuted, anchor=east]
+    at ({#1-0.05},{#2+#5*0.48}) {$V$};
+  \foreach \i in {1,...,#3}{%
+    \pgfmathsetmacro{\sx}{#1 + (\i-1)*(#4+0.035)}
+    \def\isAct{0}%
+    \foreach \a in {#6}{\ifnum\i=\a \xdef\isAct{1}\fi}%
+    \ifnum\isAct=1
+      \fill[mSecFill, draw=mSecLine, line width=0.52pt, rounded corners=0.6pt]
+        (\sx,{#2+#5+0.04}) rectangle ({\sx+#4},{#2+2*#5+0.04});
+      \fill[mPriFill, draw=mPriLine, line width=0.52pt, rounded corners=0.6pt]
+        (\sx,#2) rectangle ({\sx+#4},{#2+#5});
+    \else
+      \fill[mChip, draw=mSpine, line width=0.42pt, rounded corners=0.6pt]
+        (\sx,{#2+#5+0.04}) rectangle ({\sx+#4},{#2+2*#5+0.04});
+      \fill[mChip, draw=mSpine, line width=0.42pt, rounded corners=0.6pt]
+        (\sx,#2) rectangle ({\sx+#4},{#2+#5});
+    \fi
+  }%
+}
+
+% 5. 4x3 Patch Mask Grid (visualizing kept vs pruned image patches):
+% \milPatchMaskGrid{x0}{y0}{cellSize}{prunedPairs}
+% Example: \milPatchMaskGrid{0}{0}{0.24}{1/1,2/3,3/2,4/1,4/3}
+\newcommand{\milPatchMaskGrid}[4]{%
+  \foreach \c in {1,...,4}{%
+    \foreach \r in {1,...,3}{%
+      \pgfmathsetmacro{\px}{#1 + (\c-1)*(#3+0.025)}
+      \pgfmathsetmacro{\py}{#2 + (\r-1)*(#3+0.025)}
+      \def\isDrop{0}%
+      \foreach \pc/\pr in {#4}{%
+        \ifnum\c=\pc \ifnum\r=\pr \xdef\isDrop{1}\fi\fi
+      }%
+      \ifnum\isDrop=1
+        \fill[mAlertBg, draw=mAlertLine, densely dashed, line width=0.42pt, opacity=0.65]
+          (\px,\py) rectangle ({\px+#3},{\py+#3});
+      \else
+        \fill[mPriFill, draw=mPriLine, line width=0.45pt]
+          (\px,\py) rectangle ({\px+#3},{\py+#3});
+      \fi
+    }%
+  }%
+}
+
+% 6. Mini Attention / Affinity Heatmap (4x4 schematic matrix):
+% \milAttentionMatrix{x0}{y0}{cellSize}
+\newcommand{\milAttentionMatrix}[3]{%
+  \foreach \r/\vals in {0/{15,35,85,20}, 1/{25,75,30,15}, 2/{80,25,20,40}, 3/{20,45,30,90}}{%
+    \foreach \v [count=\c from 0] in \vals {%
+      \pgfmathsetmacro{\mx}{#1 + \c*#3}
+      \pgfmathsetmacro{\my}{#2 + (3-\r)*#3}
+      \fill[mPriLine!\v!mPriBg, draw=white, line width=0.35pt] (\mx,\my) rectangle ({\mx+#3},{\my+#3});
+    }%
+  }%
+  \draw[mPriBorder, line width=0.50pt] (#1,#2) rectangle ({#1+4*#3},{#2+4*#3});
+}
+
+% 7. Compact Systems / Implementation Footer Strip (1-line non-sequential badges):
+% \milFooterStrip{x1}{y1}{x2}{height}{Text}
+\newcommand{\milFooterStrip}[5]{%
+  \fill[mPanelBg, draw=mRule, line width=0.52pt, rounded corners=1.8pt] (#1,#2) rectangle (#3,{#2+#4});
+  \node[font=\sffamily\fontsize{5.7}{6.5}\selectfont, text=mMuted, anchor=center]
+    at ({(#1+#3)/2},{#2+#4/2}) {#5};
+}

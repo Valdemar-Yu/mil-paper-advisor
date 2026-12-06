@@ -1,28 +1,25 @@
-# MIL Paper Advisor (`mil-paper-writing` + `mil-paper-drawing`)
+# MIL Paper Advisor (v2 Modular Suite + Categorized Figure Asset Library)
 
-A paired two-skill Agent Suite for top-tier AI/CV/ML papers (CVPR, ICCV, ECCV, ICML, NeurIPS, ICLR, AAAI) — compatible with **Antigravity**, **Claude Code**, and **Codex**:
+A **human-in-the-loop, modular 6-skill Agent Suite + GitHub-hosted Figure Asset Library** for top-tier AI/CV/ML papers (CVPR, ICCV, ECCV, ICML, NeurIPS, ICLR, AAAI) — compatible with **Antigravity**, **Claude Code**, and **Codex**.
 
-1. **`mil-paper-writing`** — Story architecture, Paper-Adaptive structural routing, Level-2 subsection baton chains, pragmatic English/LaTeX polishing (neither defensive nor over-packaged), fairness-hardened experimental & consolidated ablation design, and pre-submission audits.
-2. **`mil-paper-drawing`** — Scientific paper figure studio with locked **`Arial`** typography (verified against TwigVLM/TwigVLM++), a paper-wide **3-tier soft light-pastel palette**, macro-to-micro zoom-cone architecture layouts, decluttered pastel data charts with curved callouts, reproducible **XeLaTeX TikZ/PGFPlots** & **Matplotlib** vector PDF templates, structured AI visual-asset prompts, and a mandatory **render-then-verify** visual QA loop.
+## Core Philosophy (v2 Upgrade)
+
+1. **Advisor First — Never Auto-Rewriting Unasked**: The writing skills (`story`, `exp`, `review`) act strictly as a candid advisor: they diagnose issues, suggest concrete directions & trade-offs, and proactively ask about ambiguous claims/details. Full paragraph rewrites happen **only** when you pick a direction or ask to draft.
+2. **Human-in-the-Loop Co-Design — Never Cookie-Cutter Diagrams**: The figure skills (`diagram`, `chart`) never blindly stamp every paper into one template or one green palette. Before coding, they match your mechanism to **7+ combinable topologies** and **5 synced 3-tier pastel themes**, propose concrete visual details for your approval, and only then assemble vector PDF/SVG figures + inspect rendered high-DPI pixels.
+3. **GitHub-Hosted, Extensible Asset Library (`assets/`)**: Organized into `framework/` (框架图), `experiments/` (实验图), `visualization/` (可视化分析), `themes/` (5 套淡彩主题), and `custom/` (用户个人沉淀区), with one-line theme switching and automatic registration in `assets/catalog.yaml`.
 
 ---
 
-## How the Two Skills Work Together
+## The 6 Modular Skills
 
-```text
-  [mil-paper-writing]                                    [mil-paper-drawing]
-  ──────────────────                                    ───────────────────
-  1. Unified 5-Question Story Gate                      1. Lock Arial font + 3-tier soft pastel palette
-  2. Paper-Adaptive Structural Router                      (synced with writing's LaTeX table highlight)
-     (Pre-Study vs. Anatomy vs. Hybrid;                 2. Pick best backend per figure:
-      Main->Ablation vs. Ablation->Main)                   • XeLaTeX TikZ/PGFPlots (primary vector PDF)
-  3. Pragmatic Prose & Aligned Ablations                   • Matplotlib Vector PDF (CSV/JSON/heatmaps)
-  4. Output Structured Figure Briefs ──── handoff ────►    • Editable SVG / AI visual-asset strips
-                                                        3. Compile -> Rasterize PNG -> 10-Point Visual QA
-```
-
-### Why One Unified Writing School (Instead of Two Split Factions)
-Earlier versions of `mil-paper-advisor` split writing guidance into separate "Prophet" vs. "TwigVLM" templates. Now `mil-paper-writing` fuses both into **one unified causal methodology** (`Arena & Tension → Diagnostic Anchor → Mechanistic Abstraction → Minimal Unified Design → Hypothesis Closure`) with a **Paper-Adaptive Structural Router** that recommends the right section order, probe type, and experiment rhythm based on each paper's actual contribution and where reviewers will push back first.
+| Group | Skill | Core Role | Default Behavior |
+| :--- | :--- | :--- | :--- |
+| **Writing Advisors** | [`mil-paper-story`](./skills/mil-paper-story/SKILL.md) | 故事与结构顾问 | 5-Question Story Gate, Paper-Adaptive section routing, diagnostic probes, subsection baton chains & component naming |
+| | [`mil-paper-exp`](./skills/mil-paper-exp/SKILL.md) | 实验与消融顾问 | Fairness audits, aligned `2×2`/`2×3` ablation design, honest tie/trade-off handling, Figure-vs-Table allocation & Figure Briefs |
+| | [`mil-paper-review`](./skills/mil-paper-review/SKILL.md) | 文本修改建议与审稿顾问 | Pinpoints logic/framing/style flaws with concrete revision directions & A/B options (**no unsolicited full rewrite**); pre-submission mock review |
+| **Figure Co-Design** | [`mil-paper-diagram`](./skills/mil-paper-diagram/SKILL.md) | 框架图与 Teaser 共创 | Matches paper mechanism to `T1`–`T7` topologies + `assets/framework/`, proposes layout & proactive detail questions before coding |
+| | [`mil-paper-chart`](./skills/mil-paper-chart/SKILL.md) | 实验图与可视化分析共创 | Confirms chart archetype, axes, callouts & theme before coding PGFPlots/Matplotlib PDFs from `assets/experiments/` & `assets/visualization/` |
+| **Asset Library** | [`mil-paper-assets`](./skills/mil-paper-assets/SKILL.md) | 科研绘图素材库管理 | Browse `catalog.yaml`, render 240-DPI PNG previews, customize themes, and harvest new personal components into `assets/custom/` |
 
 ---
 
@@ -32,40 +29,34 @@ Earlier versions of `mil-paper-advisor` split writing guidance into separate "Pr
 mil-paper-advisor/
 ├── README.md
 ├── LICENSE
-├── install.sh                                       # Safe idempotent symlink installer
+├── install.sh                                       # Safe idempotent symlink installer (auto-cleans v1 links)
+├── assets/                                          # GitHub-hosted categorized figure asset library
+│   ├── README.md
+│   ├── catalog.yaml                                 # Machine-readable asset index
+│   ├── themes/                                      # Arial lock + 5 synced 3-tier soft pastel themes (TikZ + Matplotlib)
+│   ├── framework/                                   # 框架图素材: icons/ (TikZ+SVG), primitives/, topologies/ (T1–T7)
+│   ├── experiments/                                 # 实验图素材: tikz/ (E1–E5) + matplotlib/ (E6–E7)
+│   ├── visualization/                               # 可视化分析素材: tikz/ (V1–V4) + matplotlib/ (V5–V6)
+│   ├── ai_prompts/                                  # Text-free illustrative scene strip & ideation prompts
+│   └── custom/                                      # 用户自定义沉淀区: framework/, experiments/, visualization/
 └── skills/
-    ├── mil-paper-writing/                            # Skill 1: Story, Prose, Experiments & Tables
-    │   ├── SKILL.md
-    │   ├── agents/openai.yaml
-    │   └── references/
-    │       ├── unified-story-engine.md              # Unified spine + Paper-Adaptive Router + probe archetypes
-    │       ├── writing-style-and-polish.md          # Pragmatic prose, anti-defensive + anti-overpackaging, LaTeX style
-    │       ├── experiment-and-ablation.md           # Fairness controls, aligned 2x2/2x3 ablation rules
-    │       └── figure-handoff-contract.md           # Figure Brief handoff + synchronized booktabs tables
-    └── mil-paper-drawing/                           # Skill 2: Diagrams, Data Charts & Visual QA
-        ├── SKILL.md
-        ├── agents/openai.yaml
-        └── references/
-            ├── visual-identity-and-typography.md    # Arial lock, 3-tier soft pastel palette, iconography
-            ├── framework-and-teaser-blueprints.md   # Macro-to-micro zoom-cone architecture & teaser lanes
-            ├── data-chart-and-pilot-craft.md        # Small pastel dots, curved callouts, decluttering, hybrid pilots
-            ├── tikz-pgfplots-templates.md           # Shared XeLaTeX Arial + pastel common_preamble.tex & build_all.sh
-            └── matplotlib-and-ai-prompts.md         # Vector PDF Matplotlib module, SVG spec, AI asset prompts
-        └── scripts/
-            └── render_and_check.sh                  # Compile .tex / rasterize .pdf -> .png for visual inspection
+    ├── mil-paper-story/
+    ├── mil-paper-exp/
+    ├── mil-paper-review/
+    ├── mil-paper-diagram/
+    ├── mil-paper-chart/
+    └── mil-paper-assets/                            # Links ../../assets + includes render_and_check.sh
 ```
 
 ---
 
 ## Install
 
-Clone the repository and run `./install.sh` to mount both skills cleanly via symlinks:
-
 ```bash
 git clone https://github.com/Valdemar-Yu/mil-paper-advisor.git ~/mil-paper-advisor
 cd ~/mil-paper-advisor
 
-# Install both skills to Antigravity, Claude Code, and Codex (default)
+# Install all 6 modular skills to Antigravity, Claude Code, and Codex (default)
 ./install.sh
 
 # Or target a single tool
@@ -81,21 +72,25 @@ cd ~/mil-paper-advisor
 
 ## Usage Examples
 
-- **Adaptive Story & Subsection Restructuring (`mil-paper-writing`)**
+- **Story & Structure Advice (`mil-paper-story`)**
   ```text
-  用 mil-paper-writing 诊断这篇论文的 story，根据论文类型推荐最合适的章节顺序和实验节奏，梳理二级标题因果链，并把组件收敛到 2–3 个清晰命名。
+  用 mil-paper-story 诊断这篇论文的立意和章节顺序，给我 2 个结构方案并把需要我确认的模糊点列出来。
   ```
-- **Pragmatic Polishing & Aligned Ablations (`mil-paper-writing`)**
+- **Paragraph Critique Without Auto-Rewriting (`mil-paper-review`)**
   ```text
-  用 mil-paper-writing 精简润色 Abstract 和 Introduction（去防御腔也去过度包装），把零散消融整理成一张字体和行数对齐的 2×3 合并消融表，再输出各图的 Figure Brief。
+  用 mil-paper-review 帮我看看这段 Introduction：指出逻辑跳步和过度包装的地方，告诉我建议怎么改（先别直接重写整段）。
   ```
-- **Unified Pastel Vector Figures (`mil-paper-drawing`)**
+- **Human-in-the-Loop Framework Co-Design (`mil-paper-diagram`)**
   ```text
-  用 mil-paper-drawing 按 Figure Brief 生成统一 Arial 字体 + 浅色系三层配色的 TikZ/PGFPlots 源码（含共享 common_preamble.tex），编译并渲染 PNG 自查无遮挡后给我预览。
+  用 mil-paper-diagram 按我 §3 的方法设计主框架图：先结合素材库给我推荐合适的骨架、配色和关键细节选项，我拍板后再写 TikZ 编译预览。
   ```
-- **Polishing Existing Charts (`mil-paper-drawing`)**
+- **Experiment Chart & Visual Analysis (`mil-paper-chart`)**
   ```text
-  用 mil-paper-drawing 优化这组 Pareto 散点图和预算曲线：缩小数据点、用弯曲箭头清晰指向簇内各点、去掉冗余图例和重复涨跌幅标注，并把颜色统一到框架图的浅绿/浅紫/浅蓝色系。
+  用 mil-paper-chart 帮我设计这组帕累托和注意力分析图：先确认图表形态、坐标范围和标注细节，再出矢量 PDF 并渲染自检。
+  ```
+- **Growing Your Asset Library (`mil-paper-assets`)**
+  ```text
+  用 mil-paper-assets 把刚才图里新画的 KV 槽位模块去掉论文专属名字、改成通用主题色，存进 assets/custom/framework/ 并更新索引。
   ```
 
 ---

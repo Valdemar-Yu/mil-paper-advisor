@@ -1,0 +1,56 @@
+% V3_behavioral_partition.tex — Behavioral Partition Donut + Paired Rescue Bar Chart
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_lavender_teal}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % --- Panel (a): 3-Slice Pastel Donut with Direct Pill Percentages ---
+  \node[font=\sffamily\bfseries\fontsize{7.8}{8.8}\selectfont, text=mInk] at (2.15,3.75) {(a) Test-set difficulty buckets};
+
+  \begin{scope}[shift={(2.15,1.80)}]
+    % Slice 1: Easy / Top-1 (52% -> 0 to 187.2 deg)
+    \fill[mBaseFill, draw=mCanvas, line width=1.1pt] (0,0) -- (0:1.35) arc (0:187.2:1.35) -- cycle;
+    % Slice 2: Medium / Top 2-K (31% -> 187.2 to 298.8 deg)
+    \fill[mSecFill, draw=mCanvas, line width=1.1pt] (0,0) -- (187.2:1.35) arc (187.2:298.8:1.35) -- cycle;
+    % Slice 3: Hard / Beyond Top-K (17% -> 298.8 to 360 deg)
+    \fill[mPriFill, draw=mCanvas, line width=1.1pt] (0,0) -- (298.8:1.35) arc (298.8:360:1.35) -- cycle;
+    % Inner donut hole
+    \fill[mCanvas] (0,0) circle (0.58);
+    \node[font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=mMuted, align=center] at (0,0) {100\%\\Test};
+
+    % Direct rounded-pill slice labels (zero legend box)
+    \node[fill=mCanvas, draw=mBaseLine, rounded corners=2pt, inner sep=1.8pt,
+          font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=mBaseDark] at (94:0.98) {Easy 52\%};
+    \node[fill=mCanvas, draw=mSecLine, rounded corners=2pt, inner sep=1.8pt,
+          font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=mSecDark] at (243:1.00) {Med 31\%};
+    \node[fill=mCanvas, draw=mPriLine, rounded corners=2pt, inner sep=1.8pt,
+          font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=mPriDark] at (330:1.05) {Hard 17\%};
+  \end{scope}
+
+  % --- Panel (b): Paired Rescue Accuracy Bar Chart ---
+  \begin{axis}[
+    mil clean axis,
+    at={(4.85cm,0.45cm)},
+    ybar=2.2pt,
+    bar width=9.5pt,
+    width=5.8cm, height=3.45cm,
+    ymin=0, ymax=105,
+    ylabel={Accuracy within bucket (\%)},
+    symbolic x coords={Easy, Medium, Hard},
+    xtick=data,
+    enlarge x limits=0.24,
+    xmajorgrids=false, ymajorgrids=true,
+    title={(b) Gains concentrate on hard rescues},
+    legend style={at={(0.98,0.96)}, anchor=north east, draw=none, fill=none, font=\sffamily\fontsize{5.8}{6.5}\selectfont},
+  ]
+    \addplot[fill=mSlateFill, draw=mSlateLine, line width=0.6pt, rounded corners=1pt]
+      coordinates {(Easy,94.0) (Medium,42.5) (Hard,6.8)};
+    \addplot[fill=mPriFill, draw=mPriDark, line width=0.75pt, rounded corners=1pt]
+      coordinates {(Easy,94.6) (Medium,61.2) (Hard,34.5)};
+
+    \node[font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=mPriDark, anchor=south] at (axis cs:Hard,36.2) {+27.7};
+    \legend{Base, \textbf{Ours}}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

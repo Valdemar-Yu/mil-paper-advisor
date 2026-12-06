@@ -1,0 +1,45 @@
+% T5_routing_pruning_tree.tex — Dynamic Gated Routing / MoE / Speculative Tree Topology
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_terracotta}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % Input token representation
+  \milModuleBox{in}{at (0.0,1.75)}{1.85cm}{1.05cm}{mBaseFill}{mBaseLine}{mBaseDark}{%
+    \textbf{Input State}\\[-1pt]\fontsize{5.5}{6.3}\selectfont $h_\ell \in \mathbb{R}^{N\times d}$}
+
+  % Router Gate
+  \milRouter[1.35]{(2.15,1.75)}
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.6}\selectfont, text=mWarmDark] at (2.15,1.18) {Router $g(\cdot)$};
+  \draw[mil flow] (in.east) -- (1.88,1.75);
+
+  % 3 Branches (2 Active Kept + 1 Pruned)
+  \milModuleBox{e1}{at (5.05,2.95)}{2.55cm}{0.72cm}{mPriFill}{mPriLine}{mPriDark}{\textbf{Active Path 1} ($w_1$)}
+  \milCheckBadge[0.75]{(6.55,2.95)}
+
+  \milModuleBox{e2}{at (5.05,1.75)}{2.55cm}{0.72cm}{mSecFill}{mSecLine}{mSecDark}{\textbf{Active Path 2} ($w_2$)}
+  \milCheckBadge[0.75]{(6.55,1.75)}
+
+  \node[mil card, fill=mAlertBg, draw=mAlertLine, densely dashed, opacity=0.72,
+        minimum width=2.55cm, minimum height=0.72cm, text=mAlertDark]
+    (e3) at (5.05,0.55) {\textbf{Pruned Path 3} (skip)};
+  \milCrossBadge[0.75]{(6.55,0.55)}
+  \milScissors[0.85]{(3.22,0.88)}
+
+  % Tree edges
+  \draw[mil flow, draw=mPriLine, line width=0.88pt] (2.42,1.88) to[out=25,in=180] (e1.west);
+  \draw[mil flow, draw=mSecLine, line width=0.82pt] (2.42,1.75) -- (e2.west);
+  \draw[mil guide, draw=mAlertLine] (2.42,1.62) to[out=-25,in=180] (e3.west);
+
+  % Aggregation / Verification Node
+  \milStagePanel{7.45}{0.65}{10.95}{2.85}{mPriBg}{mPriHeader}{mPriLine}{mPriDark}{Weighted Merge / Verify}
+  \milModuleBox{agg}{at (9.20,1.50)}{2.85cm}{1.05cm}{mCanvas}{mPriLine}{mPriDark}{%
+    \textbf{Sparse Aggregate}\\[-1pt]\fontsize{5.4}{6.2}\selectfont $\sum_{i \in \mathcal{A}} w_i f_i(h_\ell)$}
+
+  \draw[mil flow, draw=mPriLine] (6.80,2.95) to[out=0,in=155] (7.45,1.95);
+  \draw[mil flow, draw=mSecLine] (6.80,1.75) -- (7.45,1.75);
+\end{tikzpicture}
+\end{document}

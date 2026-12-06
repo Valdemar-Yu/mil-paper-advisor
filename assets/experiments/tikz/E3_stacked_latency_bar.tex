@@ -1,0 +1,68 @@
+% E3_stacked_latency_bar.tex — Horizontal Stage-Latency Stacked Bar + Baseline Reference Line
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_sage}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  \pgfdeclarelayer{bg}
+  \pgfsetlayers{bg,main}
+
+  \begin{axis}[
+    mil clean axis,
+    xbar stacked,
+    width=8.6cm, height=4.2cm,
+    bar width=8.5pt,
+    xmin=0, xmax=72,
+    ymin=0.35, ymax=4.75,
+    xlabel={Ingestion latency (ms / video-s, $\downarrow$ faster)},
+    ytick={1,2,3,4},
+    yticklabels={\textbf{Ours (0.50)}, Ours (0.75), Rival A, Rival B},
+    ytick style={draw=none},
+    xmajorgrids=true, ymajorgrids=false,
+    title={Wall-clock latency breakdown by stage},
+    legend style={
+      at={(0.5,-0.28)}, anchor=north, legend columns=3,
+      draw=none, fill=none, font=\sffamily\fontsize{5.9}{6.6}\selectfont,
+      column sep=8pt,
+    },
+  ]
+    % Soft band & baseline reference guide coordinates (drawn in bg layer behind bars & text)
+    \coordinate (bandBL) at (axis cs:0,0.45);
+    \coordinate (bandTR) at (axis cs:72,2.48);
+    \coordinate (refBot) at (axis cs:45.6,0.35);
+    \coordinate (refTop) at (axis cs:45.6,4.55);
+
+    % Stage 1: Vision Encoder (Base Blue)
+    \addplot[fill=mBaseFill, draw=mBaseLine, line width=0.55pt]
+      coordinates {(13.8,1) (14.0,2) (14.2,3) (14.2,4)};
+    % Stage 2: Prefill (Secondary Lavender)
+    \addplot[fill=mSecFill, draw=mSecLine, line width=0.55pt]
+      coordinates {(17.5,1) (21.2,2) (28.6,3) (29.8,4)};
+    % Stage 3: Cache Ops (Warm Amber)
+    \addplot[fill=mWarmFill, draw=mWarmLine, line width=0.55pt]
+      coordinates {(2.4,1) (2.5,2) (2.8,3) (13.4,4)};
+
+    % Baseline label at top
+    \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=mAlertDark, anchor=south]
+      at (axis cs:45.6,4.58) {Rival A: 45.6};
+
+    % Right-end total callouts (with opaque fill masks so dashed guide never crosses digits)
+    \node[font=\sffamily\bfseries\fontsize{5.9}{6.5}\selectfont, text=mPriDark, anchor=west, fill=mPriBg, inner sep=1.2pt]
+      at (axis cs:34.7,1) {33.7 (1.35$\times$)};
+    \node[font=\sffamily\bfseries\fontsize{5.9}{6.5}\selectfont, text=mPriDark, anchor=west, fill=mPriBg, inner sep=1.2pt]
+      at (axis cs:38.7,2) {37.7 (1.21$\times$)};
+    \node[font=\sffamily\fontsize{5.8}{6.4}\selectfont, text=mMuted, anchor=west, fill=mCanvas, inner sep=1.2pt]
+      at (axis cs:46.8,3) {45.6};
+    \node[font=\sffamily\fontsize{5.8}{6.4}\selectfont, text=mMuted, anchor=west]
+      at (axis cs:58.4,4) {57.4};
+
+    \legend{Encoder, Prefill, Cache}
+  \end{axis}
+
+  \begin{pgfonlayer}{bg}
+    \fill[mPriBg] (bandBL) rectangle (bandTR);
+    \draw[mAlertLine, densely dashed, line width=0.72pt] (refBot) -- (refTop);
+  \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

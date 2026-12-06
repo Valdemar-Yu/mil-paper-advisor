@@ -1,0 +1,7 @@
+interface:
+  display_name: "MIL Paper Assets"
+  short_description: "Browse, preview, theme-customize, and collect reusable framework, experiment, and visual-analysis figure assets in the shared GitHub library."
+  default_prompt: "Use $mil-paper-assets to browse available framework/experiment/visualization assets, preview templates, switch pastel themes, or save a new reusable component into the custom asset library."
+
+policy:
+  allow_implicit_invocation: true

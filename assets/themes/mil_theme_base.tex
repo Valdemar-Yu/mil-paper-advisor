@@ -1,0 +1,96 @@
+% mil_theme_base.tex — Shared XeLaTeX Arial Typography Lock & Clean PGFPlots Base
+% Usage inside any standalone figure .tex:
+%   \input{../../themes/mil_theme_base}
+%   \input{../../themes/theme_sage}          % swap to slate_blue | terracotta | lavender_teal | monochrome_accent
+%
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{mathspec}
+\usepackage{xspace}
+
+% --- Cross-platform Arial sans-serif lock (TwigVLM / TwigVLM++ verified) ---
+\IfFileExists{/System/Library/Fonts/Supplemental/Arial.ttf}{
+  \setmainfont{Arial}[
+    Path = /System/Library/Fonts/Supplemental/,
+    UprightFont = {Arial.ttf},
+    BoldFont = {Arial Bold.ttf},
+    ItalicFont = {Arial Italic.ttf},
+    BoldItalicFont = {Arial Bold Italic.ttf}
+  ]
+  \setsansfont{Arial}[
+    Path = /System/Library/Fonts/Supplemental/,
+    UprightFont = {Arial.ttf},
+    BoldFont = {Arial Bold.ttf},
+    ItalicFont = {Arial Italic.ttf},
+    BoldItalicFont = {Arial Bold Italic.ttf}
+  ]
+  \setmathsfont(Digits,Latin)[
+    Path = /System/Library/Fonts/Supplemental/,
+    UprightFont = {Arial.ttf},
+    BoldFont = {Arial Bold.ttf},
+    ItalicFont = {Arial Italic.ttf},
+    BoldItalicFont = {Arial Bold Italic.ttf}
+  ]{Arial}
+}{
+  \IfFileExists{/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf}{
+    \setmainfont{Liberation Sans}
+    \setsansfont{Liberation Sans}
+    \setmathsfont(Digits,Latin){Liberation Sans}
+  }{
+    \setmainfont{TeX Gyre Heros}
+    \setsansfont{TeX Gyre Heros}
+    \setmathsfont(Digits,Latin){TeX Gyre Heros}
+  }
+}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,fit,backgrounds}
+
+% --- Core Structural Neutrals (shared across all 5 pastel themes) ---
+\definecolor{mCanvas}{HTML}{FFFFFF}
+\definecolor{mInk}{HTML}{1E2430}
+\definecolor{mMuted}{HTML}{556070}
+\definecolor{mSpine}{HTML}{C4CCD8}
+\definecolor{mGrid}{HTML}{E8ECF1}
+\definecolor{mRule}{HTML}{CFD5E0}
+\definecolor{mChip}{HTML}{EEF2F8}
+\definecolor{mPanelBg}{HTML}{F7FAFE}
+
+% Neutral Secondary Baselines
+\definecolor{mSandFill}{HTML}{EAE2D8}
+\definecolor{mSandLine}{HTML}{7F6F62}
+\definecolor{mSandDark}{HTML}{5E5247}
+\definecolor{mSlateFill}{HTML}{DFE5EE}
+\definecolor{mSlateLine}{HTML}{7A8396}
+\definecolor{mSlateDark}{HTML}{4A5568}
+
+% --- Shared Minimalist PGFPlots & Arrow Styles ---
+\pgfplotsset{
+  mil clean axis/.style={
+    font=\sffamily,
+    axis lines*=left,
+    axis line style={draw=mSpine, line width=0.60pt},
+    tick style={draw=mSpine, line width=0.46pt},
+    major tick length=2.4pt,
+    grid=major,
+    major grid style={draw=mGrid, line width=0.44pt},
+    label style={font=\sffamily\fontsize{7.4}{8.4}\selectfont, text=mInk},
+    tick label style={font=\sffamily\fontsize{6.8}{7.8}\selectfont, text=mMuted},
+    title style={font=\sffamily\bfseries\fontsize{8.2}{9.2}\selectfont, text=mInk, yshift=3pt},
+    clip=false,
+  },
+  mil dot/.style={
+    mark=*,
+    mark size=2.1pt,
+  },
+}
+
+\tikzset{
+  mil flow/.style={->,>={Stealth[length=3.6pt,width=2.7pt]},draw=mInk,line width=0.68pt,line cap=round},
+  mil guide/.style={->,>={Stealth[length=3.4pt,width=2.5pt]},densely dashed,draw=mMuted,line width=0.60pt,line cap=round},
+  mil callout/.style={->,>={Stealth[length=3.2pt,width=2.3pt]},line width=0.55pt,line cap=round},
+  mil card/.style={rounded corners=2.2pt,line width=0.65pt,align=center,font=\sffamily\fontsize{6.6}{7.8}\selectfont,text=mInk},
+}

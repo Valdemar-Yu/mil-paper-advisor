@@ -1,0 +1,7 @@
+interface:
+  display_name: "MIL Paper Story"
+  short_description: "Interactive MIL-style story & structure advisor: adaptive section routing, diagnostic probes, subsection baton chains, and component naming."
+  default_prompt: "Use $mil-paper-story to diagnose this paper's story spine, recommend the best adaptive structure and diagnostic anchor, and surface key framing decisions for me to confirm."
+
+policy:
+  allow_implicit_invocation: true

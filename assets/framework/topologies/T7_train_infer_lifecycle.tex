@@ -1,0 +1,38 @@
+% T7_train_infer_lifecycle.tex — 3-Panel Lifecycle (Training -> Inference Stage 1 -> Inference Stage 2)
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_sage}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % Panel (a): Training
+  \milStagePanel{0.0}{0.0}{3.95}{3.65}{mBaseBg}{mBaseFill}{mBaseLine}{mBaseDark}{(a) Lightweight Training}
+  \milModuleBox{tr1}{at (1.98,2.45)}{3.1cm}{0.64cm}{mCanvas}{mBaseLine}{mBaseDark}{\textbf{Frozen Base Model}}
+  \milSnowflake[0.78]{(3.38,2.65)}
+  \milModuleBox{tr2}{at (1.98,1.35)}{3.1cm}{0.68cm}{mPriFill}{mPriLine}{mPriDark}{\textbf{Trainable Module} ($\mathcal{L}$)}
+  \milFlame[0.78]{(3.38,1.58)}
+  \draw[mil flow] (tr1.south) -- (tr2.north);
+  \node[font=\sffamily\fontsize{5.5}{6.4}\selectfont, text=mMuted] at (1.98,0.42) {Shared concrete input $(I, Q)$};
+
+  % Panel (b): Inference Stage 1
+  \milStagePanel{4.35}{0.0}{8.30}{3.65}{mPriBg}{mPriHeader}{mPriLine}{mPriDark}{(b) Inference: Prefill / Prune}
+  \milModuleBox{in1}{at (6.32,2.45)}{3.1cm}{0.64cm}{mPriFill}{mPriLine}{mPriDark}{\textbf{Guided Selection}}
+  \milTokenStrip{4.90}{1.20}{8}{0.30}{0.26}{2,5,7}
+  \draw[mil flow, draw=mPriLine] (in1.south) -- (6.32,1.60);
+  \node[font=\sffamily\fontsize{5.5}{6.4}\selectfont, text=mPriDark] at (6.32,0.42) {Compact retained tokens};
+
+  % Panel (c): Inference Stage 2
+  \milStagePanel{8.70}{0.0}{12.65}{3.65}{mSecBg}{mSecHeader}{mSecLine}{mSecDark}{(c) Inference: Fast Decode}
+  \milModuleBox{in2}{at (10.68,2.45)}{3.1cm}{0.64cm}{mSecFill}{mSecLine}{mSecDark}{\textbf{Parallel Verification}}
+  \milModuleBox{out}{at (10.68,1.30)}{3.1cm}{0.62cm}{mWarmBg}{mWarmLine}{mWarmDark}{\textbf{Verified Output Tokens}}
+  \milCheckBadge[0.78]{(12.05,1.30)}
+  \draw[mil flow, draw=mSecLine] (in2.south) -- (out.north);
+  \node[font=\sffamily\fontsize{5.5}{6.4}\selectfont, text=mSecDark] at (10.68,0.42) {Lossless exact output};
+
+  % Cross-panel weight copy & handoff arrows
+  \draw[mil guide, draw=mPriLine, line width=0.75pt] (3.95,1.82) -- (4.35,1.82);
+  \draw[mil flow, draw=mSecLine, line width=0.80pt] (8.30,1.82) -- (8.70,1.82);
+\end{tikzpicture}
+\end{document}

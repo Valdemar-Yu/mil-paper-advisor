@@ -1,0 +1,42 @@
+% T1_linear_pipeline.tex — Multi-Stage Sequential Pipeline with Explicit Handoff Pills
+% Swap theme on line 4 to re-skin cleanly (sage | slate_blue | terracotta | lavender_teal | monochrome_accent)
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_slate_blue}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % Input artifact card
+  \milModuleBox{inp}{at (0,1.45)}{2.1cm}{1.35cm}{mBaseBg}{mBaseLine}{mBaseDark}{%
+    \textbf{Input Query}\\[2pt]\fontsize{5.6}{6.6}\selectfont\color{mMuted}Image + Question}
+
+  % Stage 1 panel
+  \milStagePanel{1.65}{0.25}{5.45}{2.65}{mPriBg}{mPriHeader}{mPriLine}{mPriDark}{(1) Stage 1: Signal Extraction}
+  \milModuleBox{s1a}{at (3.55,1.52)}{3.1cm}{0.78cm}{mPriFill}{mPriLine}{mPriDark}{%
+    \textbf{Candidate Scorer}\\[-1pt]\fontsize{5.4}{6.2}\selectfont Latent features $h(x,q)$}
+  \milTokenStrip{2.15}{0.52}{8}{0.28}{0.24}{2,6}
+  \node[font=\sffamily\fontsize{5.2}{6.0}\selectfont, text=mMuted, anchor=west] at (4.72,0.64) {Top-$K$};
+
+  % Stage 2 panel
+  \milStagePanel{6.35}{0.25}{10.25}{2.65}{mSecBg}{mSecHeader}{mSecLine}{mSecDark}{(2) Stage 2: Structured Fusion}
+  \milModuleBox{s2a}{at (8.30,1.58)}{3.2cm}{0.82cm}{mSecFill}{mSecLine}{mSecDark}{%
+    \textbf{Context Composer}\\[-1pt]\fontsize{5.4}{6.2}\selectfont Grounded prompt slot}
+  \milAttentionMatrix{7.72}{0.44}{0.14}
+  \node[font=\sffamily\fontsize{5.4}{6.2}\selectfont, text=mSecDark, anchor=west] at (8.40,0.72) {Aligned weights};
+
+  % Output card
+  \milModuleBox{out}{at (12.05,1.45)}{2.15cm}{1.35cm}{mWarmBg}{mWarmLine}{mWarmDark}{%
+    \textbf{Final Output}\\[2pt]\fontsize{5.6}{6.6}\selectfont\color{mWarmDark}Verified Answer}
+  \milCheckBadge[0.82]{(12.92,1.98)}
+
+  % Explicit flow arrows + inter-stage causal handoff pill
+  \draw[mil flow] (inp.east) -- (1.65,1.45);
+  \draw[mil flow, draw=mPriLine, line width=0.85pt] (5.45,1.45) -- (6.35,1.45);
+  \node[fill=mCanvas, draw=mPriBorder, rounded corners=1.4pt, inner sep=1.8pt,
+        font=\sffamily\bfseries\fontsize{5.1}{5.8}\selectfont, text=mPriDark]
+        at (5.90,2.10) {Top-$K$};
+  \draw[mil flow] (10.25,1.45) -- (out.west);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,39 @@
+% T2_dual_branch_compare.tex — Symmetric Dual-Branch Alignment / Contrastive Topology
+\documentclass[border=3pt]{standalone}
+\input{../../themes/mil_theme_base}
+\input{../../themes/theme_lavender_teal}
+\input{../icons/mil_icons}
+\input{../primitives/mil_primitives}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+  % Top Branch (Modality A / Teacher / Stream 1)
+  \milStagePanel{0.0}{2.05}{6.4}{3.65}{mPriBg}{mPriHeader}{mPriLine}{mPriDark}{Branch A: Visual / Context Encoder}
+  \milModuleBox{a1}{at (1.25,2.62)}{1.95cm}{0.68cm}{mPriFill}{mPriLine}{mPriDark}{\textbf{Patch Embed}}
+  \milModuleBox{a2}{at (4.55,2.62)}{2.45cm}{0.68cm}{mPriFill}{mPriLine}{mPriDark}{\textbf{Transformer ($\times L$)}}
+  \milSnowflake[0.85]{(5.95,3.40)}
+  \draw[mil flow] (a1.east) -- (a2.west);
+
+  % Bottom Branch (Modality B / Student / Query Stream)
+  \milStagePanel{0.0}{0.00}{6.4}{1.60}{mSecBg}{mSecHeader}{mSecLine}{mSecDark}{Branch B: Text / Target Branch}
+  \milModuleBox{b1}{at (1.25,0.58)}{1.95cm}{0.68cm}{mSecFill}{mSecLine}{mSecDark}{\textbf{Token Embed}}
+  \milModuleBox{b2}{at (4.55,0.58)}{2.45cm}{0.68cm}{mSecFill}{mSecLine}{mSecDark}{\textbf{Lightweight Adapter}}
+  \milFlame[0.85]{(5.95,1.35)}
+  \draw[mil flow] (b1.east) -- (b2.west);
+
+  % Cross-Interaction Bridge (Right)
+  \milStagePanel{7.25}{0.30}{11.35}{3.35}{mWarmBg}{mWarmFill}{mWarmLine}{mWarmDark}{Cross-Branch Bridge}
+  \milAttentionMatrix{7.72}{1.15}{0.28}
+  \node[font=\sffamily\bfseries\fontsize{6.1}{7.0}\selectfont, text=mWarmDark, anchor=west, align=left]
+    at (9.12,2.05) {Contrastive /\\Cross-Attn\\$\mathcal{L}_{\text{align}}$};
+  \node[font=\sffamily\fontsize{5.5}{6.4}\selectfont, text=mMuted, anchor=west, align=left]
+    at (9.12,1.10) {Pull matched\\Push distractors};
+
+  % Connecting arrows
+  \draw[mil flow, draw=mPriLine, line width=0.8pt] (6.40,2.62) -- (7.25,2.15);
+  \draw[mil flow, draw=mSecLine, line width=0.8pt] (6.40,0.58) -- (7.25,1.45);
+  \draw[mil guide, <->, draw=mWarmLine] (4.55,2.24) -- (4.55,0.96);
+  \node[fill=mCanvas, inner sep=1.2pt, font=\sffamily\fontsize{5.4}{6.2}\selectfont, text=mWarmDark, anchor=west]
+    at (4.68,1.82) {shared space};
+\end{tikzpicture}
+\end{document}
