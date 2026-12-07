@@ -120,3 +120,32 @@ Every `§X.Y` must follow **Catch → Do → Pass Baton**:
 - **Introduction (~1.2–1.5 pages + Page-1 Teaser)**: Tension → prior paradigms → 1–2 crisp gaps `(i), (ii)` → standalone italicized `We ask: *...*` → 1-to-1 unified method summary → verified results & scope (**avoid repetitive contribution bullets** unless venue requires them).
 - **Related Work (2–3 bold-lead thematic paragraphs)**: Group by mechanism, never chronologically; end each paragraph on the structural gap we resolve.
 - **Conclusion (~90–120 words, 1 paragraph)**: Core mechanism, verified headline gains, practical scope, and grounded outlook (put mandatory Limitations in its own clean neutral section, never as an apologetic dump in Conclusion).
+
+---
+
+## 8. Lightweight Multi-Session Anchor (`PAPER-STATE.md`, Strictly Optional)
+
+Create or update a 1-page `PAPER-STATE.md` in the manuscript root **only** when the same paper spans multiple sessions or multi-section edits (never for quick single-passage queries). It is a compact regression guard shared across `mil-paper-story`, `mil-paper-exp`, and `mil-paper-review` — never copy long prose or chat transcripts into it:
+
+```markdown
+# Paper State — [Working Title / Venue]
+
+## 1. Canonical Naming & Symbols
+| Concept | Locked Term | Allowed Alias | Do Not Merge With |
+| :--- | :--- | :--- | :--- |
+| Core Stage 1 | Complementary Token Pruning | Comp. Prune | KV eviction |
+
+## 2. Scientific Position Ledger (Keep Observations Separate From Decisions)
+- [observation] Verified measurement + exact source path/table (never auto-upgrades to mechanism).
+- [working] Position currently in draft (editing baseline; no confirmation needed for minor prose fixes).
+- [accepted] Author-approved arena, mechanism framing, or scope boundary (cite when decided).
+- [provisional] AI suggestion awaiting author approval (must NOT enter committed prose silently).
+
+## 3. Superseded / Do Not Reintroduce (Auto-Checked by `tex_lint.py`)
+- `old retired term` -> `locked canonical term` (reason/date)
+
+## 4. Open Decisions & [TODO] Evidence Gaps
+- [TODO] Missing probe / ablation / citation check + exact control needed.
+```
+
+**Precedence when sources disagree:** Primary logs/tables/code govern all facts and numbers; the author's latest explicit `[accepted]` decision governs framing and terminology within that evidence boundary; `PAPER-STATE.md` never overrides primary data.

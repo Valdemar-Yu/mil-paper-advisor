@@ -45,15 +45,25 @@ Run this audit first whenever a user brings an idea, rough outline, or strugglin
 
 ---
 
-## Mandatory Interactive Decision Gate
+## Mandatory Interactive Decision Gate (Minimal-Frontier Asking)
 
-Before finalizing any major story restructure (changing the opening arena, merging/renaming core modules, moving Related Work, or adding/removing a Diagnostic Study), **pause and proactively ask the user** with clear recommended defaults:
+**Facts are your job; framing decisions are the author's job.** Read supplied sections, figures, logs, code, and any existing project `PAPER-STATE.md` *before* asking the user anything — never ask the author to restate facts already present in the repo.
 
-- *"核心卖点我建议聚焦在 [A] 而不是 [B]，因为 [理由]；你更倾向哪种立意？"*
-- *"前置诊断你是打算用现有的 [数据/现象] 做 1 个轻探针，还是直接在 §3.1 做 baseline 公式解剖？"*
+Before finalizing any consequential story restructure (changing the opening arena, merging/renaming core modules, moving Related Work, or adding/removing a Diagnostic Study), **pause and ask ONLY the smallest frontier of open choices that actually change the downstream plan** — bundle independent choices into one concise round, defer follow-ups that depend on an earlier answer, and attach your evidence-backed recommendation + consequence to each option:
+
+- *"核心卖点我建议聚焦在 [A] 而不是 [B]，因为 [证据/理由]；选 A 会让 Abstract/Intro 紧扣长视频定长显存，选 B 则需要补跑短延迟压测。你更倾向哪种？"*
+- *"前置诊断是用现有 [数据/现象] 做 1 个轻探针，还是直接在 §3.1 做 baseline 公式解剖？（我推荐前者，因为审稿人需要看到延迟分解）"*
 - *"模块 X 和 Y 其实是同一个机制的两步，要不要合并命名成 [名称]，把工程加速项收进 Implementation Details？"*
 
 *(If the user explicitly writes "直接出大纲/直接帮我重排不用问", skip confirmation and deliver directly.)*
+
+---
+
+## Optional Multi-Session Anchor (`PAPER-STATE.md`)
+
+For one-off snippets or single-session advice, **do NOT create extra state files**. When iterating on the same manuscript across multiple sessions or coordinating multiple sections, maintain a compact 1-page `PAPER-STATE.md` in the manuscript root (template in [unified-story-engine.md](./references/unified-story-engine.md)):
+- Separate verified **observations** from **scientific positions** (`working` current-draft baseline, `accepted` explicitly approved by user, `provisional` AI proposal awaiting decision, `superseded` rejected old terms/framings kept solely as a regression guard).
+- Any backticked entry under `## Superseded / Do Not Reintroduce` is automatically enforced by `mil-paper-review/scripts/tex_lint.py` so retired concepts never creep back into `.tex` drafts.
 
 ---
 

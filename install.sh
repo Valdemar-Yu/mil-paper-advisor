@@ -130,6 +130,7 @@ cleanup_legacy_one() {
 }
 
 chmod +x "${REPO}/skills/mil-paper-assets/scripts/render_and_check.sh" 2>/dev/null || true
+chmod +x "${REPO}/skills/mil-paper-review/scripts/tex_lint.py" 2>/dev/null || true
 
 for old_skill in "${LEGACY_SKILLS[@]}"; do
   [[ ${DO_AGY} -eq 1 ]]    && cleanup_legacy_one "Antigravity" "${AGY_DIR}" "${old_skill}"

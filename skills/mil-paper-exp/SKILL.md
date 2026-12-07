@@ -42,9 +42,11 @@ Every experiment, table, or plot in the paper must serve at least one explicit d
 
 ---
 
-## Mandatory Interactive Decision Gate
+## Mandatory Interactive Decision Gate (Minimal-Frontier Asking)
 
-Before finalizing an ablation layout, dropping/moving a benchmark, or locking a Figure-vs-Table split, **proactively ask the user** with concrete recommendations:
+**Recover facts first**: inspect existing logs, tables, code, and any project `PAPER-STATE.md` (to keep locked `§3` names, superseded exclusions, and `[TODO]` gaps aligned) before asking the author anything.
+
+Before finalizing an ablation layout, dropping/moving a benchmark, or locking a Figure-vs-Table split, **ask only the consequential unresolved choices** bundled in one concise round with concrete recommendations and trade-offs:
 
 - *"消融实验里 [X] 和 [Y] 这两组差异不到 0.2%，我建议把 [Y] 移进附录、把正文 2×3 的宝贵坑位留给 [Z]，你同意吗？"*
 - *"这部分增量收益结果既可以放进合并消融表 (a)，也可以画成横向柱状图+预算缩放曲线双联图（省正文文字且更有视觉节奏），你更偏好哪种？"*

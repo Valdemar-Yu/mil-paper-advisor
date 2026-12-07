@@ -14,9 +14,9 @@ A **human-in-the-loop, modular 6-skill Agent Suite + GitHub-hosted Figure Asset 
 
 | Group | Skill | Core Role | Default Behavior |
 | :--- | :--- | :--- | :--- |
-| **Writing Advisors** | [`mil-paper-story`](./skills/mil-paper-story/SKILL.md) | 故事与结构顾问 | 5-Question Story Gate, Paper-Adaptive section routing, diagnostic probes, subsection baton chains & component naming |
+| **Writing Advisors** | [`mil-paper-story`](./skills/mil-paper-story/SKILL.md) | 故事与结构顾问 | 5-Question Story Gate, Paper-Adaptive section routing, diagnostic probes, minimal-frontier asking & optional `PAPER-STATE.md` multi-session anchor |
 | | [`mil-paper-exp`](./skills/mil-paper-exp/SKILL.md) | 实验与消融顾问 | Fairness audits, aligned `2×2`/`2×3` ablation design, honest tie/trade-off handling, Figure-vs-Table allocation & Figure Briefs |
-| | [`mil-paper-review`](./skills/mil-paper-review/SKILL.md) | 文本修改建议与审稿顾问 | Pinpoints logic/framing/style flaws with concrete revision directions & A/B options (**no unsolicited full rewrite**); pre-submission mock review |
+| | [`mil-paper-review`](./skills/mil-paper-review/SKILL.md) | 文本修改建议与审稿顾问 | Two-axis diagnosis (Scientific Fidelity → Argument/Rhythm), connector-removal bridge audit, function-first protection (**no unsolicited full rewrite**), plus `scripts/tex_lint.py` (`--style-audit` & post-edit fidelity `compare`) |
 | **Figure Co-Design** | [`mil-paper-diagram`](./skills/mil-paper-diagram/SKILL.md) | 框架图与 Teaser 共创 | Matches paper mechanism to `T1`–`T14` topologies + `assets/framework/references/`, proposes layout & proactive detail questions before coding |
 | | [`mil-paper-chart`](./skills/mil-paper-chart/SKILL.md) | 实验图与可视化分析共创 | Confirms chart archetype, axes, callouts & theme before coding PGFPlots/Matplotlib PDFs from `assets/experiments/` & `assets/visualization/` |
 | **Asset Library** | [`mil-paper-assets`](./skills/mil-paper-assets/SKILL.md) | 科研绘图素材库管理 | Browse `catalog.yaml`, render 240-DPI PNG previews, customize themes, and harvest new personal components into `assets/custom/` |
@@ -42,7 +42,7 @@ mil-paper-advisor/
 └── skills/
     ├── mil-paper-story/
     ├── mil-paper-exp/
-    ├── mil-paper-review/
+    ├── mil-paper-review/                            # Includes zero-dep scripts/tex_lint.py (--style-audit & compare gate)
     ├── mil-paper-diagram/
     ├── mil-paper-chart/
     └── mil-paper-assets/                            # Links ../../assets + includes render_and_check.sh
