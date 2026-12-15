@@ -18,24 +18,38 @@
 
 ---
 
-## 2. Structured Figure Brief (Handoff Payload)
+## 2. Structured Figure Briefs (Isolated Handoff Payloads)
 
-Pass one concise **Figure Brief** per figure to `mil-paper-diagram` or `mil-paper-chart` (note: do **not** lock layout topology or theme blindly — let the drawing skill co-design topology, theme, and details with the user!):
+Keep **framework diagrams** and **experimental charts** strictly separated at handoff so raw experiment numbers, hyperparameters, and math derivations never leak into framework figures (and never lock layout topology or theme blindly — let the drawing skill co-design with the user!):
+
+### Payload A — Clean Design Spec Handoff (to `mil-paper-diagram`)
+*Strip out all experimental metrics, ablation tables, hyperparameters, code specifics, and formula derivations before passing this payload.*
 
 ```markdown
-### Figure Brief — Fig. X: [Short Descriptive Title]
-- **Target Skill**: [`mil-paper-diagram` | `mil-paper-chart`]
-- **Story Duty**: [Which §X.Y claim, gap, or hypothesis this figure proves]
+### Framework Design Spec — Fig. X: [Short Descriptive Title]
+- **Target Skill**: `mil-paper-diagram`
 - **Suggested Span & Placement**: [Page N | 1-col (~84 mm) OR 2-col (~178 mm) — confirm with user]
 - **Paper Theme Reference**: [Chosen theme from `assets/themes/` if already locked, else "Co-decide with user"]
-- **Concrete Grounding Sample** *(for Diagram / Qualitative)*: [Exact scenario, Q1/Q2 text, concrete objects, baseline `✗` vs. ours `✓`]
-- **Mechanism Scope** *(for Diagram)*:
-  - Primary (~85–90% visual focus): [Exact 2–3 named mechanisms from §3]
-  - Secondary (compact footer/badge): [Engineering helpers]
-- **Verified Data & Controls** *(for Chart)*:
+- **Pipeline Skeleton (High-Level Flow Only)**:
+  - Input → [Stage / Module 1 (1–4 words)] → [Stage / Module 2 (1–4 words)] → Output
+  - Key Arrows / Feedback Loops: [Concise flow directions only; no explanatory sentences]
+- **Visual Metaphor / Grounding** *(optional)*: [e.g., 3-frame strip, token grid, memory slots; no raw prose]
+- **Explicitly Excluded**: No experimental scores, no hyperparameters, no math derivations, no implementation details. *(For a hybrid Page-1 Teaser mini-card only: list the 1–2 author-approved headline numbers explicitly here.)*
+- **Open Visual Decisions to Confirm with User**: [e.g., real frames vs. schematic blocks; visually unpack Module B vs. keep as clean block]
+```
+
+### Payload B — Quantitative Chart Brief (to `mil-paper-chart`)
+
+```markdown
+### Chart Brief — Fig. X: [Short Descriptive Title]
+- **Target Skill**: `mil-paper-chart`
+- **Story Duty**: [Which §X.Y claim, gap, or hypothesis this plot proves]
+- **Suggested Span & Placement**: [Page N | 1-col (~84 mm) OR 2-col (~178 mm) — confirm with user]
+- **Paper Theme Reference**: [Chosen theme from `assets/themes/` if already locked, else "Co-decide with user"]
+- **Verified Data & Controls**:
   - [Exact verified numbers, axis units, N, hardware/protocol note, exact §3/Table method names]
   - [Any excluded / incomparable rows explicitly flagged]
-- **Open Visual Decisions to Confirm with User**: [e.g., real frames vs. schematic blocks; unpack Module B internally or not; show progression arrow or minimal scatter]
+- **Open Visual Decisions to Confirm with User**: [e.g., axis bounds, direct labels vs. legend, reference dashed line]
 ```
 
 ---

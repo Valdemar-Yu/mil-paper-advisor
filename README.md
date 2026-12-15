@@ -5,7 +5,7 @@ A **human-in-the-loop, modular 6-skill Agent Suite + GitHub-hosted Figure Asset 
 ## Core Philosophy (v2 Upgrade)
 
 1. **Advisor First — Never Auto-Rewriting Unasked**: The writing skills (`story`, `exp`, `review`) act strictly as a candid advisor: they diagnose issues, suggest concrete directions & trade-offs, and proactively ask about ambiguous claims/details. Full paragraph rewrites happen **only** when you pick a direction or ask to draft.
-2. **Human-in-the-Loop Co-Design — Never Cookie-Cutter Diagrams**: The figure skills (`diagram`, `chart`) never blindly stamp every paper into one template or one green palette. Before coding, they match your mechanism to **14+ combinable topologies** (plus a curated visual reference gallery in `assets/framework/references/`) and **5 synced 3-tier pastel themes**, propose concrete visual details for your approval, and only then assemble vector PDF/SVG figures + inspect rendered high-DPI pixels.
+2. **Human-in-the-Loop, Design-Spec-First Diagrams — Never Cookie-Cutter or Text-Bloated**: Framework diagrams (`mil-paper-diagram`) act strictly as clean visual pipeline scaffolds driven by a stripped-down Design Spec (isolated from experiment results, hyperparameters, code specifics, and math derivations, with zero explanatory mini-sentences), while quantitative plots (`mil-paper-chart`) bind tightly to verified logs. Before coding, both skills match your spec to **14+ combinable topologies** / curated visual references and **5 synced 3-tier pastel themes**, propose concrete visual choices for approval, and inspect rendered high-DPI pixels.
 3. **GitHub-Hosted, Extensible Asset Library (`assets/`)**: Organized into `framework/` (框架图), `experiments/` (实验图), `visualization/` (可视化分析), `themes/` (5 套淡彩主题), and `custom/` (用户个人沉淀区), with one-line theme switching and automatic registration in `assets/catalog.yaml`.
 
 ---
@@ -17,7 +17,7 @@ A **human-in-the-loop, modular 6-skill Agent Suite + GitHub-hosted Figure Asset 
 | **Writing Advisors** | [`mil-paper-story`](./skills/mil-paper-story/SKILL.md) | 故事与结构顾问 | 5-Question Story Gate, Paper-Adaptive section routing, diagnostic probes, minimal-frontier asking & optional `PAPER-STATE.md` multi-session anchor |
 | | [`mil-paper-exp`](./skills/mil-paper-exp/SKILL.md) | 实验与消融顾问 | Fairness audits, aligned `2×2`/`2×3` ablation design, honest tie/trade-off handling, Figure-vs-Table allocation & Figure Briefs |
 | | [`mil-paper-review`](./skills/mil-paper-review/SKILL.md) | 文本修改建议与审稿顾问 | Two-axis diagnosis (Scientific Fidelity → Argument/Rhythm), connector-removal bridge audit, function-first protection (**no unsolicited full rewrite**), plus `scripts/tex_lint.py` (`--style-audit` & post-edit fidelity `compare`) |
-| **Figure Co-Design** | [`mil-paper-diagram`](./skills/mil-paper-diagram/SKILL.md) | 框架图与 Teaser 共创 | Matches paper mechanism to `T1`–`T14` topologies + `assets/framework/references/`, proposes layout & proactive detail questions before coding |
+| **Figure Co-Design** | [`mil-paper-diagram`](./skills/mil-paper-diagram/SKILL.md) | 框架图与 Teaser 共创 | Design-spec-first pipeline schematics (isolated from experiments/hyperparams/derivations, zero prose clutter); matches `T1`–`T14` + `references/` and confirms details before coding |
 | | [`mil-paper-chart`](./skills/mil-paper-chart/SKILL.md) | 实验图与可视化分析共创 | Confirms chart archetype, axes, callouts & theme before coding PGFPlots/Matplotlib PDFs from `assets/experiments/` & `assets/visualization/` |
 | **Asset Library** | [`mil-paper-assets`](./skills/mil-paper-assets/SKILL.md) | 科研绘图素材库管理 | Browse `catalog.yaml`, render 240-DPI PNG previews, customize themes, and harvest new personal components into `assets/custom/` |
 
@@ -82,7 +82,7 @@ cd ~/mil-paper-advisor
   ```
 - **Human-in-the-Loop Framework Co-Design (`mil-paper-diagram`)**
   ```text
-  用 mil-paper-diagram 按我 §3 的方法设计主框架图：先结合素材库给我推荐合适的骨架、配色和关键细节选项，我拍板后再写 TikZ 编译预览。
+  用 mil-paper-diagram 按这份框架设计稿画主框架图（不带实验数据和公式推导）：先结合素材库推荐骨架、配色和排版选项，我确认后再写 TikZ 编译预览。
   ```
 - **Experiment Chart & Visual Analysis (`mil-paper-chart`)**
   ```text

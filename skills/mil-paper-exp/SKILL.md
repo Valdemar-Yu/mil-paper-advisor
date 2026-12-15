@@ -63,5 +63,5 @@ Load **only** what the current task requires:
 ## Suite Handoffs
 - Story gaps or unaligned diagnostic hypotheses → **`mil-paper-story`**.
 - Polishing experiment prose / auditing overclaims → **`mil-paper-review`**.
-- Executing Teaser / Framework diagrams → pass Figure Brief to **`mil-paper-diagram`**.
-- Executing quantitative plots / visual analysis figures → pass Figure Brief + verified numbers to **`mil-paper-chart`**.
+- Executing Teaser / Framework diagrams → pass a clean **Framework Design Spec** (stripped of experiment numbers, hyperparams, and math derivations) to **`mil-paper-diagram`**.
+- Executing quantitative plots / visual analysis figures → pass **Chart Brief** + verified numbers to **`mil-paper-chart`**.
